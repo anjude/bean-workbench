@@ -94,3 +94,9 @@ local-config/
 # 公众号本机凭证与旧 token 缓存
 .wechat_pub_key
 token.json
+
+# 投资任务的公开来源缓存与私有记录
+/task/daily/QBK1_investment/data/
+/task/daily/QBK1_investment/private/
+/task/daily/QBK1_investment/manifest.json
+/task/daily/QBK1_investment/manifest.backup-*.json

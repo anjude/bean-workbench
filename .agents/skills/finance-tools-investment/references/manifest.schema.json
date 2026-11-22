@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "投资任务 Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "currency",
+    "as_of",
+    "source",
+    "snapshot_complete",
+    "account",
+    "holdings"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "currency": {
+      "const": "USD"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "snapshot_complete": {
+      "type": "boolean"
+    },
+    "account": {
+      "type": "object",
+      "required": [
+        "total_capital_reference",
+        "max_account_borrowing_ratio",
+        "max_account_borrowing_reference",
+        "max_funding_reference",
+        "product_internal_leverage_counts_toward_limit"
+      ],
+      "properties": {
+        "total_capital_reference": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$"
+        },
+        "max_account_borrowing_ratio": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$"
+        },
+        "max_account_borrowing_reference": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$"
+        },
+        "max_funding_reference": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$"
+        },
+        "product_internal_leverage_counts_toward_limit": {
+          "type": "boolean"
+        }
+      }
+    },
+    "holdings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "stock",
+          "options",
+          "underlying_price"
+        ],
+        "properties": {
+          "stock": {
+            "anyOf": [
+              {
+                "allOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "symbol",
+                      "quantity",
+                      "asset",
+                      "side"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "symbol": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "quantity": {
+                        "type": "string",
+                        "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                      },
+                      "asset": {
+                        "enum": [
+                          "stock",
+                          "option"
+                        ]
+                      },
+                      "side": {
+                        "enum": [
+                          "long",
+                          "short"
+                        ]
+                      },
+                      "strike": {
+                        "type": "string",
+                        "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                      },
+                      "right": {
+                        "enum": [
+                          "P",
+                          "C"
+                        ]
+                      },
+                      "expiry": {
+                        "type": "string",
+                        "format": "date"
+                      },
+                      "multiplier": {
+                        "type": "string",
+                        "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                      }
+                    },
+                    "if": {
+                      "properties": {
+                        "asset": {
+                          "const": "option"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "right",
+                        "strike",
+                        "expiry",
+                        "multiplier"
+                      ],
+                      "properties": {
+                        "side": {
+                          "const": "short"
+                        }
+                      }
+                    },
+                    "else": {
+                      "properties": {
+                        "side": {
+                          "const": "long"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "asset": {
+                        "const": "stock"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "allOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "symbol",
+                    "quantity",
+                    "asset",
+                    "side"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "symbol": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "quantity": {
+                      "type": "string",
+                      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                    },
+                    "asset": {
+                      "enum": [
+                        "stock",
+                        "option"
+                      ]
+                    },
+                    "side": {
+                      "enum": [
+                        "long",
+                        "short"
+                      ]
+                    },
+                    "strike": {
+                      "type": "string",
+                      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                    },
+                    "right": {
+                      "enum": [
+                        "P",
+                        "C"
+                      ]
+                    },
+                    "expiry": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "multiplier": {
+                      "type": "string",
+                      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                    }
+                  },
+                  "if": {
+                    "properties": {
+                      "asset": {
+                        "const": "option"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "right",
+                      "strike",
+                      "expiry",
+                      "multiplier"
+                    ],
+                    "properties": {
+                      "side": {
+                        "const": "short"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "side": {
+                        "const": "long"
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "asset": {
+                      "const": "option"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "underlying_price": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "value",
+                  "source",
+                  "observed_at",
+                  "as_of"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "observed_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "as_of": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
