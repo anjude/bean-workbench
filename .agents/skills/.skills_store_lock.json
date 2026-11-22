@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "skills": {
+    "@tencent-adm/weixin-docs": {
+      "name": "微信开放文档",
+      "zip_url": "https://api.skillhub.cn/api/v1/download?slug=weixin-docs&namespace=tencent-adm",
+      "source": "enterprise",
+      "version": "1.2.0",
+      "namespace": {
+        "canonicalName": "@tencent-adm/weixin-docs",
+        "displayName": "tencent-adm",
+        "handle": "tencent-adm",
+        "publicSlug": "weixin-docs"
+      },
+      "internalSlug": "weixin-docs",
+      "publicSlug": "weixin-docs",
+      "installDir": "/Users/bean/workspace/bean-workbench/.agents/skills/tools-weixin-docs"
+    }
+  }
+}

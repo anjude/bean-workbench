@@ -1,0 +1,16 @@
+interface:
+  display_name: "微信开放文档"
+  short_description: "检索微信开放文档与官方 FAQ，覆盖小程序、小游戏、公众号、视频号等，回答附官方链接"
+  brand_color: "#07C160"
+  default_prompt: "用 $tools-weixin-docs 查微信开放文档，回答下面的问题并附官方链接："
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "wx-doc"
+      description: "微信开放文档 MCP（只读，无需鉴权）"
+      transport: "streamable_http"
+      url: "https://developers.weixin.qq.com/doc/mcp"
+
+policy:
+  allow_implicit_invocation: true
