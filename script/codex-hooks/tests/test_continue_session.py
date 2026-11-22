@@ -1,4 +1,4 @@
-"""验证续接事件、首轮分叉、最小消息、去重和失败恢复；不创建真实会话。"""
+"""验证续接事件、空白会话、最小消息、去重和失败恢复；不创建真实会话。"""
 import contextlib
 import importlib.util
 import io
@@ -19,7 +19,6 @@ SPEC.loader.exec_module(flow)
 class FakeProxy:
     def __init__(self):
         self.calls = []
-        self.first_statuses = ["completed"]
         self.bootstrap_statuses = ["completed"]
         self.standalone = False
         self.fail_method = None
@@ -32,11 +31,8 @@ class FakeProxy:
             if params["threadId"] == "new-session":
                 status = self.bootstrap_statuses.pop(0) if len(self.bootstrap_statuses) > 1 else self.bootstrap_statuses[0]
                 return {"data": [{"id": "seed", "status": status}]}
-            if params["sortDirection"] == "asc":
-                status = self.first_statuses.pop(0) if len(self.first_statuses) > 1 else self.first_statuses[0]
-                return {"data": [{"id": "first", "status": status}]}
             return {"data": [{"id": "current", "status": "inProgress"}]}
-        if method == "thread/fork":
+        if method == "thread/start":
             return {"thread": {"id": "new-session"}}
         if method == "thread/read":
             return {"thread": {"name": "工作台维护"}}
@@ -142,28 +138,26 @@ class ContinuationTests(unittest.TestCase):
             self.assertEqual(flow.request_continuation("old", "/repo", "manual")["forked_thread_id"], "new")
             start.assert_not_called()
 
-    def test_fork_uses_first_turn_while_current_turn_is_running(self):
+    def test_new_session_starts_clean_with_only_source_id(self):
         path = flow.state_path("old")
         state = {}
         with patch.object(flow, "AppServerProxy", return_value=self.proxy):
-            flow.make_branch("old", "/repo", state, path)
-        fork = next(p for m, p in self.proxy.calls if m == "thread/fork")
-        self.assertEqual(fork["lastTurnId"], "first")
+            flow.make_continuation("old", "/repo", state, path)
+        started = next(p for m, p in self.proxy.calls if m == "thread/start")
+        self.assertEqual(started, {"cwd": "/repo"})
+        self.assertFalse(any(m in {"thread/fork", "thread/turns/list", "thread/items/list"} for m, _ in self.proxy.calls))
         seed = next(p for m, p in self.proxy.calls if m == "turn/start")
         self.assertEqual(seed["input"], [{"type": "text", "text": flow.continuation_prompt("old")}])
         self.assertEqual(seed["input"][0]["text"], "来源会话 ID：old")
         self.assertNotIn("handoff", seed["input"][0]["text"])
         self.assertNotIn("读取", seed["input"][0]["text"])
-        self.assertNotIn("不应复制", seed["input"][0]["text"])
-        self.assertNotIn("调整钩子规则", seed["input"][0]["text"])
         self.assertNotIn("/repo", seed["input"][0]["text"])
-        self.assertEqual(state["new_thread_name"], "工作台维护-调整钩子规则-03")
+        self.assertEqual(state["new_thread_name"], "工作台维护-续接-02")
 
-    def test_only_first_turn_may_require_waiting(self):
-        self.proxy.first_statuses = ["inProgress", "completed"]
+    def test_new_session_does_not_wait_for_source_turn(self):
         with patch.object(flow, "AppServerProxy", return_value=self.proxy), patch.object(flow.time, "sleep") as sleep:
-            flow.make_branch("old", "/repo", {}, flow.state_path("old"))
-        sleep.assert_called_once_with(flow.POLL_SECONDS)
+            flow.make_continuation("old", "/repo", {}, flow.state_path("old"))
+        sleep.assert_not_called()
 
     def test_name_failure_resumes_existing_child_instead_of_forking_again(self):
         self.proxy.fail_method = "thread/name/set"
@@ -171,7 +165,7 @@ class ContinuationTests(unittest.TestCase):
             self.assertEqual(flow.worker("old", "/repo"), 1)
             self.proxy.fail_method = None
             self.assertEqual(flow.worker("old", "/repo"), 0)
-        self.assertEqual(sum(m == "thread/fork" for m, _ in self.proxy.calls), 1)
+        self.assertEqual(sum(m == "thread/start" for m, _ in self.proxy.calls), 1)
         self.assertTrue(flow.load_state(flow.state_path("old"))["context_seeded"])
 
     def test_uncertain_seed_does_not_resend_or_create_another_child(self):
@@ -181,7 +175,7 @@ class ContinuationTests(unittest.TestCase):
         with patch.object(flow, "start_worker") as start:
             result = flow.request_continuation("old", "/repo", "manual")
             self.assertEqual(result["status"], "needs_review")
-            self.assertEqual(result["forked_thread_id"], "new-session")
+            self.assertEqual(result["new_thread_id"], "new-session")
             start.assert_not_called()
 
     def test_private_server_stays_alive_until_bootstrap_finishes(self):
@@ -189,7 +183,7 @@ class ContinuationTests(unittest.TestCase):
         self.proxy.bootstrap_statuses = ["inProgress", "completed"]
         state = {}
         with patch.object(flow, "AppServerProxy", return_value=self.proxy), patch.object(flow.time, "sleep") as sleep:
-            flow.make_branch("old", "/repo", state, flow.state_path("old"))
+            flow.make_continuation("old", "/repo", state, flow.state_path("old"))
         sleep.assert_called_once_with(flow.POLL_SECONDS)
         self.assertEqual(state["bootstrap_status"], "completed")
 

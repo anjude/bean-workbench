@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""上下文达到阈值或手动请求时，从首轮末尾创建续接会话。"""
+"""上下文达到阈值或手动请求时，创建只携带来源会话 ID 的空白续接会话。"""
 
 from __future__ import annotations
 
@@ -155,16 +155,6 @@ class AppServerProxy:
             self.process.terminate()
 
 
-def text_from_item(item: dict[str, Any]) -> str:
-    content = item.get("content")
-    if isinstance(content, list):
-        return "\n".join(str(part.get("text", "")) for part in content if isinstance(part, dict))
-    for key in ("text", "message", "summary"):
-        if isinstance(item.get(key), str):
-            return item[key]
-    return ""
-
-
 def compact_title(text: str, fallback: str) -> str:
     value = re.sub(r"\s+", " ", text).strip()
     value = re.sub(r"[`*_#]", "", value)
@@ -220,28 +210,6 @@ def continuation_prompt(session_id: str) -> str:
     return f"来源会话 ID：{session_id}"
 
 
-def recent_summary(proxy: AppServerProxy, session_id: str) -> str:
-    """近期请求仅用于保留命名习惯，不写入新会话的消息。"""
-    try:
-        turns = proxy.request("thread/turns/list", {
-            "threadId": session_id, "limit": 1, "sortDirection": "desc"
-        }).get("data", [])
-        if not turns or not turns[0].get("id"):
-            return "续接"
-        items = proxy.request("thread/items/list", {
-            "threadId": session_id, "turnId": turns[0]["id"], "limit": 1000
-        }).get("data", [])
-        for item in reversed(items):
-            role = str(item.get("type", item.get("role", ""))).lower()
-            if role in {"user_message", "usermessage", "user", "input"}:
-                value = text_from_item(item)
-                if value:
-                    return compact_title(value, "续接")
-    except RuntimeError:
-        pass
-    return "续接"
-
-
 def list_threads(proxy: AppServerProxy) -> list[dict[str, Any]]:
     """读取本地会话列表，支持分页以发现 Pinned 分区 ID。"""
     result: list[dict[str, Any]] = []
@@ -291,31 +259,19 @@ def pin_thread(proxy: AppServerProxy, thread_id: str) -> str:
     return pinned_section_id
 
 
-def make_branch(session_id: str, cwd: str, state: dict[str, Any], path: Path) -> str:
+def make_continuation(session_id: str, cwd: str, state: dict[str, Any], path: Path) -> str:
     proxy = AppServerProxy()
     try:
-        new_id = state.get("forked_thread_id")
+        new_id = state.get("new_thread_id") or state.get("forked_thread_id")
         if not new_id:
-            deadline = time.monotonic() + MAX_WAIT_SECONDS
-            while True:
-                first = proxy.request("thread/turns/list", {
-                    "threadId": session_id, "limit": 1, "sortDirection": "asc"
-                }).get("data", [])
-                # 首轮已结束即可分叉，不等待当前轮结束，也不阻断当前轮。
-                if first and first[0].get("id") and first[0].get("status") in {"completed", "interrupted", "failed"}:
-                    first_turn_id = first[0]["id"]
-                    break
-                if time.monotonic() >= deadline:
-                    raise RuntimeError("first turn did not finish before timeout")
-                time.sleep(POLL_SECONDS)
-            fork = proxy.request("thread/fork", {
-                "threadId": session_id, "lastTurnId": first_turn_id, "cwd": cwd
-            })
-            new_id = fork.get("thread", {}).get("id")
+            # thread/start 创建空白会话。thread/fork 会复制来源会话的首轮上下文，
+            # 其中可能含有很长的 AGENTS.md 或用户提供的背景，导致新会话一开始就占满窗口。
+            started = proxy.request("thread/start", {"cwd": cwd})
+            new_id = started.get("thread", {}).get("id")
             if not new_id:
-                raise RuntimeError("fork did not return a thread id")
-            # 先持久化子会话 ID；改名或启动失败时复用，避免重复分叉。
-            state["forked_thread_id"] = new_id
+                raise RuntimeError("thread/start did not return a thread id")
+            # 先持久化新会话 ID；改名或启动失败时复用，避免重复创建。
+            state["new_thread_id"] = new_id
             save_state(path, state)
 
         if not state.get("new_thread_name"):
@@ -323,7 +279,7 @@ def make_branch(session_id: str, cwd: str, state: dict[str, Any], path: Path) ->
             task_name = task_name_from_title(
                 str(old_thread.get("name") or old_thread.get("title") or "任务"), cwd, "任务"
             )
-            name = next_name(proxy, task_name, recent_summary(proxy, session_id))
+            name = next_name(proxy, task_name, "续接")
             proxy.request("thread/name/set", {"threadId": new_id, "name": name})
             state["new_thread_name"] = name
             save_state(path, state)
@@ -386,7 +342,7 @@ def worker(session_id: str, cwd: str) -> int:
         if state.get("context_seeded"):
             return 0
         try:
-            new_id = make_branch(session_id, cwd, state, path)
+            new_id = make_continuation(session_id, cwd, state, path)
             state.pop("worker_error", None)
             print(f"新会话已创建：{state.get('new_thread_name')} ({new_id})")
             return 0

@@ -29,7 +29,7 @@ REQUIRED_FILES = [
     "kb/common/README.md",
     "task/registry.md",
     "task/daily/README.md",
-    "task/workbench/Q6E3_workbench-init/README.md",
+    "task/archive/workbench/Q6E3_workbench-init/README.md",
     ".agents/skills/wb-router/SKILL.md",
     ".agents/skills/wb-router/references/business-request-loop.md",
     ".agents/skills/wb-router/references/business-generation-checklist.md",

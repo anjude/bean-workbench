@@ -27,9 +27,10 @@ description: 当用户主要需要建立工作台上下文、定位任务/知识
 | `素材库`、`原始素材`、`local-source` | `source/README.md`，需要二次开发时先复制素材到目标任务或业务仓 |
 | 后端上传图片、图片转 URL | 使用 `tools-image-upload`；公众号专属素材与发布仍走 `bn-tools-publish-flow` |
 | IMA 笔记或知识库 | 使用 `tools-ima`；读取对应 notes 或 knowledge-base 模块说明后操作 |
+| 微信生态 API、接入、错误码、审核规范或资质 | 使用 `tools-weixin-docs` 检索微信官方文档，回答附官方链接 |
 | 鹅懂个啥测试、副本内容或素材维护 | 进入 `task/daily/QBF1_gknow-content-maintenance/` 并使用 `tools-content-maintenance`；内容与素材备份在 `business-repo/uni-gknow/docs/content/`，功能改造仍走 `dev-flow` |
-| `鹅懂个啥`、`uni-gknow`、`gknow` | `business-repo/uni-gknow`；长期产品上下文见 `business-repo/uni-gknow/docs/README.md`；功能日常入口见 `task/daily/QB81_gknow/README.md`，内容维护见 `task/daily/QBF1_gknow-content-maintenance/README.md`；管理员内容工具见 `task/dev-flow/QAA1_gknow-content-studio/`，产品视频见 `task/dev-flow/QAF1_gknow-product-video/` |
-| `小红书内容研究`、`小红书帖子预发布`、`MediaCrawler`、`XHS-Downloader` | 使用 `xhs-tools-content-research`；鹅懂个啥图文生成与样本学习上下文见 `task/dev-flow/QAA1_gknow-content-studio/` |
+| `鹅懂个啥`、`uni-gknow`、`gknow` | `business-repo/uni-gknow`；长期产品上下文见 `business-repo/uni-gknow/docs/README.md`；功能日常入口见 `task/daily/QB81_gknow/README.md`，内容维护见 `task/daily/QBF1_gknow-content-maintenance/README.md`；管理员内容工具见 `task/archive/dev-flow/QAA1_gknow-content-studio/`，产品视频见 `task/archive/dev-flow/QAF1_gknow-product-video/` |
+| `小红书内容研究`、`小红书帖子预发布`、`MediaCrawler`、`XHS-Downloader` | 使用 `xhs-tools-content-research`；鹅懂个啥图文生成与样本学习上下文见 `task/archive/dev-flow/QAA1_gknow-content-studio/` |
 | `疯狂大鹅`、`crazy-goose` | 任务入口 `task/dev-flow/QB12_gknow-minigame/README.md`；Cocos Creator 客户端在 `business-repo/crazy-goose`，后端用 `business-repo/backend-superone` |
 | `superone` | 先到 `business-repo/`，再按需求判断 `backend-superone`、`uni-superone`、`uni-carbon-space`、`frontend-superone`、`miniprogram-superone`、`frontend-contracts` 或 uTools 端 |
 | Superone MCP 安装、扫码登录或私有 Skill 同步 | 使用 `superone-mcp-install`；服务端功能开发仍进入 `task/dev-flow/QB71_backend-superone-mcp/` |
@@ -38,12 +39,12 @@ description: 当用户主要需要建立工作台上下文、定位任务/知识
 | `Web`、`H5`、`Nuxt` | `business-repo/frontend-superone` |
 | `原生小程序`、`微信小程序原生` | `business-repo/miniprogram-superone` |
 | `投资平台`、`investment platform` | `business-repo/frontend-investment-platform` |
-| 个人理财、仓位健康、投资日报、sell put、滚仓或权利金周目标 | 使用 `finance-tools-investment`；当前上下文为 `task/daily/QAQ1_health-sleep-sell-put/`。与理财内容创作、投资平台开发区分，不改业务仓或自动交易 |
+| 个人理财、仓位健康、投资日报、sell put、滚仓或权利金流水 | 使用 `finance-tools-investment`；当前上下文为 `task/daily/QBK1_investment/`。与理财内容创作、投资平台开发区分，不改业务仓或自动交易 |
 | `uTools`、`桌面工具` | 按语义到 `business-repo/utools-superone`、`utools-bean-note` 或 `utools-bean-option` |
 | `carbon`、`uni-carbon-space` | `business-repo/uni-carbon-space`；开发流程内读取 Carbon 品牌 references，SVG 资产按需调用 `dev-flow-tools-svg-assets` |
 | `宣传片`、`功能演示视频`、`版本更新视频`、`产品视频` | 先定位产品仓与任务目录，再用 `dev-flow-tools-product-video` 制作；不因制作视频直接改业务代码 |
 | `OpenAPI`、`契约`、`frontend-contracts`、`DTO 同步` | `business-repo/frontend-contracts` |
-| `beannote`、`豆小匠 Note`、`理财自媒体`、`内容创作`、`选题池`、`文章复盘` | 内容主题进入 `task/beannote/topics/{主题编号}_主题/`，新主题按 `task/beannote/README.md` 的日期码加当日序号规则建题，旧目录保留原名；续写时按选题目录名绑定、自动改当前会话名；选题不登记开发任务。发布工具等日常代码需求进入 `task/dev-flow/QAH2_beannote-daily/`，可复用代码随 `.agents/skills/bn-tools-*/scripts/` 管理，主题产物仍在 `task/beannote`。辅助编辑与长期写作规则维护统一走 `bn-tools-edit-flow`，排版走 `bn-tools-format-flow`，素材上传、草稿箱和按授权发布走 `bn-tools-publish-flow`；内容决策层 skill 已归档 |
+| `beannote`、`豆小匠 Note`、`理财自媒体`、`内容创作`、`选题池`、`文章复盘` | 内容主题进入 `task/beannote/topics/{主题编号}_主题/`，新主题按 `task/beannote/README.md` 的日期码加当日序号规则建题，旧目录保留原名；续写时按选题目录名绑定、自动改当前会话名；选题不登记开发任务。发布工具等日常代码需求进入 `task/archive/dev-flow/QAH2_beannote-daily/`，可复用代码随 `.agents/skills/bn-tools-*/scripts/` 管理，主题产物仍在 `task/beannote`。辅助编辑与长期写作规则维护统一走 `bn-tools-edit-flow`，排版走 `bn-tools-format-flow`，素材上传、草稿箱和按授权发布走 `bn-tools-publish-flow`；内容决策层 skill 已归档 |
 | 长期日常事项、持续跟进、非代码工作 | 先查 `task/daily/README.md` 与 `task/registry.md`，进入对应 `task/daily/{任务编号}_{slug}/`；小型连续开发可在 daily 上下文推进，专项项目可衍生或转入 `task/dev-flow/` 并互链 |
 | `handoff`、`交接`、`收工`、`下次继续`、`换会话接着做`、`切新会话` | 对应任务目录的 `handoff/`（包括 `task/daily/{任务编号}_{slug}/handoff/`），走 `wb-handoff` |
 | 查找或总结本机微信联系人、群聊、关键词和指定时间段的聊天记录 | 走 `wb-wechat-local`，只读本机数据源 |

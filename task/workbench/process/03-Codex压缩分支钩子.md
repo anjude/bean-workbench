@@ -60,3 +60,25 @@
 ### 待核
 
 - 真实首次压缩的 hook 信任与事件触发、新会话的桌面应用工具置顶/打开、自动化授权迁移仍需实际链路验收；桌面工具只读调用本次未在等待窗口内返回，未据此宣称桌面操作成功。
+
+## 2026-11-18：改为空白续接会话
+
+### 做了什么
+
+- 将新会话创建方式从 `thread/fork` 改为 `thread/start`。新会话不再继承来源会话首轮和大段指令，直接可启动，无需等待来源会话首轮结束：`script/codex-hooks/continue-session.py`。
+- 保留单行启动消息 `来源会话 ID：{旧会话 ID}`，移除从旧会话读取最近用户请求并用作标题摘要的逻辑。标题只使用原任务名和通用「续接」摘要。
+- 续接状态改存 `new_thread_id`，并兼容读取旧字段 `forked_thread_id`，使已有状态可按原 ID 继续。
+- 同步续接规则与工作台索引：`.agents/skills/wb-handoff/references/session-continuation.md`、`.agents/skills/wb-handoff/SKILL.md`、`task/workbench/README.md`。
+
+### 得到的结论
+
+- 本机 `codex app-server` 生成的协议 schema 包含 `thread/start`，其 `ThreadStartParams` 支持传入工作目录：`/tmp/codex-app-server-schema/v2/ThreadStartParams.json`。
+- 新会话不复制旧会话正文。它只通过启动消息获得来源 ID，接手后再按 ID 查询旧会话。
+
+### 被推翻的判断
+
+- 「fork 首轮后只注入来源 ID 就足够轻量」→ fork 同时复制首轮历史，可能包含很长的用户指令，导致新会话上下文膨胀；改成独立创建空白会话。
+
+### 待核 / 没答上来
+
+- 未创建真实续接会话验证桌面端效果；本轮未运行测试。

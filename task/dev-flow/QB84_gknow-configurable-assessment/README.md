@@ -29,7 +29,7 @@
 - [方案过程](process/02-功能与系统设计.md)
 - [开发过程](process/03-开发与迭代.md)
 - [部署与验收](process/04-部署与验收.md)
-- 原日常任务：[鹅懂个啥日常开发](../QA92_gknow-daily/README.md)
+- 原日常任务：[鹅懂个啥日常开发](../../archive/dev-flow/QA92_gknow-daily/README.md)
 - 文章主题：[怎么挣到股市的钱](../../beannote/topics/QB83_怎么挣到股市的钱/README.md)
 
 ## 沉淀候选

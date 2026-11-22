@@ -69,6 +69,7 @@ tools-{能力后缀}                             新增的可独立调用工具�
 | [tools-content-maintenance](.agents/skills/tools-content-maintenance/SKILL.md) | 鹅懂个啥测试、副本内容与素材维护，项目内备份、预览及按授权更新 |
 | [tools-backend-auth](.agents/skills/tools-backend-auth/SKILL.md) | 按授权读取 backend-superone 环境配置，短时签发 JWT 并安全调用 test/live API |
 | [tools-ima](.agents/skills/tools-ima/SKILL.md) | 管理 IMA 笔记和知识库；凭证从本机环境变量或权限受限的配置文件读取 |
+| [tools-weixin-docs](.agents/skills/tools-weixin-docs/SKILL.md) | 只读检索微信官方开发文档与 FAQ，回答附官方链接 |
 
 ### dev-flow 开发流程
 
@@ -121,6 +122,18 @@ tools-{能力后缀}                             新增的可独立调用工具�
 | --- | --- |
 | [xhs-tools-content-research](.agents/skills/xhs-tools-content-research/SKILL.md) | 使用公开内容做小规模形式研究、保存人工挑选素材、整理预发布内容包；不自动公开发布 |
 
+### 星耀数智金融数据工具
+
+| Skill | 职责 |
+| --- | --- |
+| [tools-xingyao-api](.agents/skills/tools-xingyao-api/SKILL.md) | 查询星耀数智金融数据 API 与接口参数 |
+| [tools-xingyao-announcement-analysis](.agents/skills/tools-xingyao-announcement-analysis/SKILL.md) | 搜索公告、下载 PDF 并转换为 Markdown |
+| [tools-xingyao-etf-dca](.agents/skills/tools-xingyao-etf-dca/SKILL.md) | ETF 定投测算、历史回测与报告生成 |
+| [tools-xingyao-factor-analysis](.agents/skills/tools-xingyao-factor-analysis/SKILL.md) | 单因子分析与多因子合成 |
+| [tools-xingyao-fundamental-analysis](.agents/skills/tools-xingyao-fundamental-analysis/SKILL.md) | A 股基本面指标计算与分析 |
+| [tools-xingyao-technical-analysis](.agents/skills/tools-xingyao-technical-analysis/SKILL.md) | A 股技术指标计算 |
+| [tools-xingyao-watchlist](.agents/skills/tools-xingyao-watchlist/SKILL.md) | 管理本地自选股和分组并生成展示页 |
+
 ### Superone MCP 接入
 
 | skill | 职责 |
@@ -161,6 +174,7 @@ tools-{能力后缀}                             新增的可独立调用工具�
 ## 设计方案存放
 
 - 专项和日常任务的设计方案统一放在任务目录 `plans/` 下的独立文档中，任务 README 维护目标、状态、待办和方案索引。已有方案按需迁移。
+- 开发方案交付前的完整检查清单必须由子 Agent 独立执行；主 Agent 提供材料、修正问题并核验结论，不把清单检查交给用户。
 
 ## 定时任务
 
@@ -169,6 +183,7 @@ tools-{能力后缀}                             新增的可独立调用工具�
 ## 面向读者的写作
 
 - 回答以现有证据和用户明确给出的分析前提为依据；允许在这些范围内作合理推论，并先直接给出当前可确认的判断。推论要用「根据当前配置」「在模型按规则执行的前提下」等必要定语标明依据，不把推论写成已观测事实。只说明会实质改变结论的证据缺口或不确定性，不罗列无关假设；关键前提不清且无法合理确定时，向用户求证。
+- 分析、评审和复盘遇到会改变结论的关键前提时，先核对能自行查证的信息。涉及用户的意图、接受条件或判断依据，现有上下文无法确认时，直接问用户。需要交互确认时优先用弹窗问题框，每个问题对应一个具体决定或判断条件，例如「SOXX 跌到 120，你还愿意按 140 接股并持有 200 股吗？」。收到回答后继续完成判断；仍缺信息时，明确说明在什么条件下结论成立、条件不成立时结论如何变化。不能只列「待核」就结束。
 - 先回答读者最关心的问题，再按理解顺序展开背景、原因、动作与影响；标题尽量表达结论或读者的问题。
 - 句子写清谁做什么、对象发生什么变化。优先使用具体动词，避免连续堆叠抽象名词、压缩必要关系的生造短语。
 - 产品界面文案优先说明内容、动作、范围或结果。不要为了营造氛围擅自加温柔抒情、人生感悟、拟人陪伴或空泛口号；沉浸感应由具体场景、内容节奏和交互产生，不靠「慢慢走进去」「开启一段旅程」这类通用引导句。

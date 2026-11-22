@@ -7,6 +7,7 @@
 - `task/registry.md`：热任务、冷任务、任务目录和资源范围索引。
 - `task/daily/`：长期日常任务的常驻上下文；事项可持续记录、直接开发，或转入 / 衍生为 `dev-flow` 项目。
 - `task/workbench/`：工作台固定长期维护上下文，`README.md`、`process/`、`handoff/` 等直接放在此目录下。
+- `task/archive/dev-flow/`：归档的业务开发任务；归档时状态与资源范围见 `task/registry.md`，恢复时按登记路径读取。
 - `task/archive/workbench/`：已归档的工作台专项任务，保留原任务目录和记录；需要恢复时按 `task/registry.md` 定位。
 - `task/dev-flow/`：业务仓开发 / 接入类任务。
 - `task/beannote`：豆小匠内容与工具代码子模块；其中 `topics/` 的选题目录是内容工作单元，不按工作台任务目录管理。

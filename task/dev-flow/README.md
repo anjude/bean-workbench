@@ -8,20 +8,9 @@
 
 | 任务 | 目录 | 资源范围 | 状态 |
 | --- | --- | --- | --- |
-| Superone 后端重构（下线老功能） | `task/dev-flow/Q9R1_superone-backend-refactor/` | `business-repo/backend-superone`、`release-260927` tag | 进行中 |
-| Superone 多仓规则完善 | `task/dev-flow/Q6E1_superone-workbench-migration/` | `business-repo/` 路由、Superone skills、协议仓路径、知识库索引 | 进行中 |
-| uni-carbon-space 接入 | `task/dev-flow/Q6E2_uni-carbon-space-onboarding/` | `business-repo/uni-carbon-space`、uni 路由、品牌特化 skill、知识库索引 | 进行中 |
-| Superone 前端模块设计（topic/checklist/plan 等） | `task/dev-flow/QA21_superone-modules/` | `business-repo/uni-superone`、`business-repo/frontend-contracts` | 进行中 |
-| uni-superone 日常优化 | `task/dev-flow/QA71_uni-superone-daily-optimization/` | `business-repo/uni-superone`（日常体验、交互、样式与维护优化） | 进行中 |
-| Topic 记录嵌套（log 的 log，parent_log_id） | `task/dev-flow/QA23_topic-log-nesting/` | `business-repo/backend-superone`、`business-repo/frontend-contracts` | 已完成 |
-| uTools Superone 重构 | `task/dev-flow/QA72_utools-refactor/` | 一级辅助文件精简、死文件清理、Topic 页面 UI/UX 与通用右键菜单 | Topic 页面第一版已实现，待后续验收 |
-| 前端引入子日志（跟进，记录详情页） | `task/dev-flow/QA22_superone-sub-log/` | `business-repo/uni-superone`、`business-repo/frontend-contracts` | 进行中 |
-| topic 模块 P0 闭环（增删改 + 级联删除） | `task/dev-flow/QA31_topic-crud/` | `business-repo/backend-superone`、`business-repo/uni-superone` | 进行中 |
-| 鹅懂个啥日常开发 | `task/dev-flow/QA92_gknow-daily/` | `business-repo/uni-gknow`（日常优化、修复与开发记录；长期产品文档在业务仓 docs） | 进行中 |
-| 鹅懂个啥管理员内容工具 | `task/dev-flow/QAA1_gknow-content-studio/` | 管理员海报与贴图内容生产工具 | 方案待确认 |
-| 鹅懂个啥产品宣传样片 | `task/dev-flow/QAF1_gknow-product-video/` | 转盘宣传样片、渲染工程与审片记录 | 样片待反馈 |
-| 本机微信聊天读取与总结 | `task/dev-flow/QAV2_wechat-local-chat/` | `wb-wechat-local`、本机微信数据库的指定范围只读查询与总结流程 | 流程已建立；首次本机读取器准备待完成 |
+| 工作台管理界面 | `task/dev-flow/QBL2_workbench-admin-ui/` | 工作台级可扩展图形界面；包括自媒体生产、关注人物公开动态与持仓披露跟踪 | 自媒体模块进行中；关注动态方案待确认 |
 | 鹅游戏方向重选 | `task/dev-flow/QBE1_gknow-game-direction/` | 「疯狂大鹅」方向评估与新玩法需求；旧人生模拟任务保留历史 | 进行中：新方向与首发范围待沟通 |
+| 鹅的默契大作战优化 | `task/dev-flow/QBJ1_gknow-matching-game/` | `business-repo/uni-gknow`「鹅懂个啥」小程序；日常上下文见 `task/daily/QB81_gknow/` | 通过规则与热选项已实现并构建通过，待微信双客户端验收 |
 
 ## 约定
 
