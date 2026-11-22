@@ -12,6 +12,7 @@ hr collect youtube 'https://www.youtube.com/watch?v=qU3fmidNbJE'
 hr collect youtube qU3fmidNbJE
 hr collect xhs 'https://xhslink.com/分享码'
 hr collect video 'https://公开页面上的视频链接'
+hr video download 'https://公开页面上的视频链接' --output-dir '/绝对路径/保存目录'
 hr collect file '/绝对路径/本地视频.mp4'
 hr collect bilibili BV1yUHP6rEYD --model whisper-large-v3-turbo --language Chinese
 hr collect jobs
@@ -26,7 +27,9 @@ hr models download qwen3-forced-aligner-0.6b-8bit
 
 本地视频可在网页中选择上传，也可运行 `hr collect file <文件路径>`。支持 FFmpeg 能解码的常见视频容器，单个文件最多 2 GB、时长最多 2 小时；只抽取音轨并在本机 ASR，不上传到云端。网页上传副本保存在 Git 忽略的本机运行目录。
 
-公开视频链接优先由 B 站、YouTube 或小红书专用适配器处理；其他 HTTP/HTTPS 链接交给 `yt-dlp`，仅支持其当前 extractor 能访问的页面。通用下载器本轮直接做本地 ASR，不采集平台字幕。登录、验证码、付费/私密权限、DRM、直播和网站策略变更都可能导致链接不可用。
+公开视频链接优先由 B 站、YouTube 或小红书专用适配器处理；其他 HTTP/HTTPS 链接交给 `yt-dlp`，仅支持其当前 extractor 能访问的页面。通用采集命令下载音频并在本地 ASR，不采集平台字幕。登录、验证码、付费/私密权限、DRM、直播和网站策略变更都可能导致链接不可用。
+
+需要保存完整公开视频时使用 `hr video download <链接> --output-dir <目录>`。命令复用采集器内的 `yt-dlp`，选择不高于 1080p 的可用视频并输出 MP4；仅接受单个公开视频链接，不处理播放列表、直播或需要登录的内容。`--output-dir` 由调用者指定，便于将素材保存到当前主题的 `source/videos/`；视频文件不会进入来源采集器任务库。
 
 小红书链接由已接入的 `tools/xhs-research/XHS-Downloader/` 子模块下载，再使用 FFmpeg 抽取音轨。该上游工具作为独立子模块和独立 Python 环境运行，不把其依赖混装进采集器。首次安装：
 
@@ -60,7 +63,7 @@ python3 task/beannote/script/import-source.py '/来源包完整路径' --topic '
 
 ## 安装
 
-基础能力需要 Python 3.9+。YouTube 与 yt-dlp 通用链接需要 Python 3.10+；YouTube 可能需要 Node.js 处理平台脚本挑战。本地视频和小红书音频提取需要 FFmpeg；XHS-Downloader 单独需要 Python 3.12+；MLX 需要 Apple Silicon、Python 3.10+ 和 FFmpeg。当前本机使用 Python 3.12，完整环境已安装：
+基础能力需要 Python 3.9+。YouTube 与 yt-dlp 通用链接需要 Python 3.10+；YouTube 可能需要 Node.js 处理平台脚本挑战。本地视频和小红书音频提取、合并分离的视频/音频流需要 FFmpeg；XHS-Downloader 单独需要 Python 3.12+；MLX 需要 Apple Silicon、Python 3.10+ 和 FFmpeg。当前本机使用 Python 3.12，完整环境已安装：
 
 ```sh
 cd tools/source-collector
@@ -116,7 +119,7 @@ hr models download qwen3-forced-aligner-0.6b-8bit
 hr models list
 ```
 
-按需把下载命令中的模型 ID 替换成 Whisper 模型。也可以在工作台根目录设置 `HR_MODEL_CACHE_DIR` 指向容量充足的本机磁盘。Qwen 的样本对比记录见任务 `task/dev-flow/QAO3_beannote-source-collector/process/03-本地模型对比.md`；目前优先依据中文样本抽查选择默认模型，不能据此宣称跨语言或所有场景的普遍准确性。
+按需把下载命令中的模型 ID 替换成 Whisper 模型。也可以在工作台根目录设置 `HR_MODEL_CACHE_DIR` 指向容量充足的本机磁盘。Qwen 的样本对比记录见任务 `task/archive/dev-flow/QAO3_beannote-source-collector/process/03-本地模型对比.md`；目前优先依据中文样本抽查选择默认模型，不能据此宣称跨语言或所有场景的普遍准确性。
 
 ## 数据迁移
 

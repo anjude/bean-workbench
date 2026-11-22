@@ -16,10 +16,13 @@ def main():
     collect.add_argument("url", help="视频链接或平台视频 ID")
     collect.add_argument("--retry", action="store_true", help="重试该来源的失败或受限任务")
     collect.add_argument("--platform", choices=["bilibili", "youtube", "xiaohongshu", "generic_video", "local_file"])
-    from . import transcribe
     collect.add_argument("--model", default=None,
                          help="无平台字幕时使用的 ASR 模型；默认 Qwen3-ASR")
     collect.add_argument("--language", choices=["Chinese", "English"], default=None, help="ASR 语言提示；默认由模型自动判断")
+    from . import transcribe
+    download = sub.add_parser("download-video", help="下载 yt-dlp 可访问的公开视频文件")
+    download.add_argument("url", help="单个公开视频链接")
+    download.add_argument("--output-dir", required=True, help="视频保存目录")
     models = sub.add_parser("models", help="查看、下载与校验本机 ASR/时间轴模型")
     models.add_argument("action", choices=["list", "download"])
     models.add_argument("model_id", nargs="?")
@@ -36,6 +39,14 @@ def main():
     args = parser.parse_args()
     if args.command == "serve":
         serve(args.host, args.port)
+        return
+    if args.command == "download-video":
+        from .video_download import download_video_file
+        try:
+            result = download_video_file(args.url, args.output_dir)
+        except (OSError, RuntimeError, ValueError) as exc:
+            parser.exit(1, "视频下载失败：{}\n".format(exc))
+        print(json.dumps(result, ensure_ascii=False, indent=2))
         return
     if args.command == "migrate-legacy":
         from .migration import migrate_legacy
