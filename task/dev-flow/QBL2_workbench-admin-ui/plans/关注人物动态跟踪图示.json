@@ -1,0 +1,70 @@
+{
+  "version": 2,
+  "title": "关注人物动态跟踪",
+  "description": "方案辅助图，主交付图另提供可编辑 Draw.io 泳道与时序图。",
+  "diagrams": [
+    {
+      "id": "watch_business_flow",
+      "title": "关注人物动态业务流程",
+      "kind": "flowchart",
+      "description": "用户登记并确认来源，定时脚本采集公开动态后进入本机时间线。",
+      "accessibility": "从用户配置关注对象开始，按来源拉取原文并去重存储，最后在工作台查看；来源失败独立显示。",
+      "data": {
+        "direction": "TB",
+        "nodes": [
+          {"id": "subject", "label": "用户添加关注人物"},
+          {"id": "source", "label": "用户确认平台主页或披露管理人"},
+          {"id": "trigger", "label": "手动刷新或 launchd 定时触发"},
+          {"id": "adapter", "label": "平台适配器读取新增公开记录"},
+          {"id": "access", "label": "访问受限？"},
+          {"id": "store", "label": "保存原文、来源链接和采集时间"},
+          {"id": "failed", "label": "记录来源错误并保留历史数据"},
+          {"id": "timeline", "label": "工作台时间线查看与打开原文"},
+          {"id": "holdings", "label": "13F 展示报告期持仓及申报原文"}
+        ],
+        "edges": [
+          {"from": "subject", "to": "source", "arrow": "-->"},
+          {"from": "source", "to": "trigger", "arrow": "-->"},
+          {"from": "trigger", "to": "adapter", "arrow": "-->"},
+          {"from": "adapter", "to": "access", "arrow": "-->"},
+          {"from": "access", "to": "store", "label": "正常", "arrow": "-->"},
+          {"from": "access", "to": "failed", "label": "拒绝/异常", "arrow": "-->"},
+          {"from": "store", "to": "timeline", "arrow": "-->"},
+          {"from": "store", "to": "holdings", "label": "13F 来源", "arrow": "-->"}
+        ]
+      }
+    },
+    {
+      "id": "watch_system_sequence",
+      "title": "关注人物动态系统时序",
+      "kind": "sequence",
+      "description": "手动和定时触发共用同步服务，适配器分别写入数据并回传运行状态。",
+      "accessibility": "调度器或浏览器调用本机同步服务；服务读取来源配置，调用平台适配器，写入 SQLite 和原文文件，最后返回统计与错误状态。",
+      "data": {
+        "participants": [
+          {"id": "user", "label": "用户", "actor": true},
+          {"id": "browser", "label": "工作台页面"},
+          {"id": "scheduler", "label": "launchd / CLI"},
+          {"id": "service", "label": "本机同步服务"},
+          {"id": "adapter", "label": "平台适配器"},
+          {"id": "upstream", "label": "社交平台 / SEC EDGAR"},
+          {"id": "store", "label": "SQLite + 原文文件"}
+        ],
+        "messages": [
+          {"from": "user", "to": "browser", "text": "添加并确认来源账号", "kind": "sync"},
+          {"from": "browser", "to": "service", "text": "POST 来源配置", "kind": "sync"},
+          {"from": "service", "to": "store", "text": "保存来源与启用状态", "kind": "sync"},
+          {"from": "scheduler", "to": "service", "text": "定时或手动启动同步", "kind": "async"},
+          {"from": "service", "to": "store", "text": "读取来源与游标", "kind": "sync"},
+          {"from": "service", "to": "adapter", "text": "按来源分派", "kind": "async"},
+          {"from": "adapter", "to": "upstream", "text": "读取公开新增记录/申报", "kind": "sync"},
+          {"from": "upstream", "to": "adapter", "text": "原文、元数据或访问错误", "kind": "reply"},
+          {"from": "adapter", "to": "store", "text": "去重后写入原文与状态", "kind": "sync"},
+          {"from": "store", "to": "service", "text": "新增数与失败数", "kind": "reply"},
+          {"from": "service", "to": "browser", "text": "时间线/运行状态可查询", "kind": "reply"},
+          {"from": "browser", "to": "user", "text": "查看原文并打开来源链接", "kind": "reply"}
+        ]
+      }
+    }
+  ]
+}

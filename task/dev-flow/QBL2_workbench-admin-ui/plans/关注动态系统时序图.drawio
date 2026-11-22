@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-11-21T00:00:00.000Z" agent="Codex" version="26.0.16" type="device">
+  <diagram id="diagram" name="系统时序">
+    <mxGraphModel dx="1480" dy="850" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1480" pageHeight="850">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" value="关注人物动态跟踪 · 系统时序（拟建）" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#203040;" vertex="1">
+          <mxGeometry x="20" y="18" width="1000" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="p0" parent="1" value="用户" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E0EBFA;strokeColor=#8AACC9;fontSize=14;fontStyle=1;" vertex="1">
+          <mxGeometry x="8" y="78" width="184" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="l0" parent="1" value="" style="shape=line;html=1;strokeColor=#9AABBA;dashed=1;dashPattern=5 5;" vertex="1">
+          <mxGeometry x="100" y="122" width="0" height="690" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="1" value="工作台页面" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E0EBFA;strokeColor=#8AACC9;fontSize=14;fontStyle=1;" vertex="1">
+          <mxGeometry x="248" y="78" width="184" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" parent="1" value="" style="shape=line;html=1;strokeColor=#9AABBA;dashed=1;dashPattern=5 5;" vertex="1">
+          <mxGeometry x="340" y="122" width="0" height="690" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" parent="1" value="launchd / CLI" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E0EBFA;strokeColor=#8AACC9;fontSize=14;fontStyle=1;" vertex="1">
+          <mxGeometry x="493" y="78" width="184" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" parent="1" value="" style="shape=line;html=1;strokeColor=#9AABBA;dashed=1;dashPattern=5 5;" vertex="1">
+          <mxGeometry x="585" y="122" width="0" height="690" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" parent="1" value="本机同步服务" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E0EBFA;strokeColor=#8AACC9;fontSize=14;fontStyle=1;" vertex="1">
+          <mxGeometry x="738" y="78" width="184" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" parent="1" value="" style="shape=line;html=1;strokeColor=#9AABBA;dashed=1;dashPattern=5 5;" vertex="1">
+          <mxGeometry x="830" y="122" width="0" height="690" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" parent="1" value="平台 / EDGAR" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E0EBFA;strokeColor=#8AACC9;fontSize=14;fontStyle=1;" vertex="1">
+          <mxGeometry x="988" y="78" width="184" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" parent="1" value="" style="shape=line;html=1;strokeColor=#9AABBA;dashed=1;dashPattern=5 5;" vertex="1">
+          <mxGeometry x="1080" y="122" width="0" height="690" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" parent="1" value="SQLite / 原文" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E0EBFA;strokeColor=#8AACC9;fontSize=14;fontStyle=1;" vertex="1">
+          <mxGeometry x="1238" y="78" width="184" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" parent="1" value="" style="shape=line;html=1;strokeColor=#9AABBA;dashed=1;dashPattern=5 5;" vertex="1">
+          <mxGeometry x="1330" y="122" width="0" height="690" as="geometry" />
+        </mxCell>
+        <mxCell id="m0" parent="1" value="添加并确认来源" style="shape=mxgraph.basic.arrow;direction=east;fillColor=#536E8A;strokeColor=#536E8A;fontColor=#26384A;fontSize=12;html=1;align=center;verticalAlign=middle;" vertex="1">
+          <mxGeometry x="100" y="152" width="240" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" parent="1" value="POST 来源配置" style="shape=mxgraph.basic.arrow;direction=east;fillColor=#536E8A;strokeColor=#536E8A;fontColor=#26384A;fontSize=12;html=1;align=center;verticalAlign=middle;" vertex="1">
+          <mxGeometry x="340" y="197" width="490" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" parent="1" value="保存来源配置" style="shape=mxgraph.basic.arrow;direction=east;fillColor=#536E8A;strokeColor=#536E8A;fontColor=#26384A;fontSize=12;html=1;align=center;verticalAlign=middle;" vertex="1">
+          <mxGeometry x="830" y="242" width="500" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" parent="1" value="保存成功" style="shape=mxgraph.basic.arrow;direction=west;fillColor=#536E8A;dashed=1;dashPattern=7 5;strokeColor=#536E8A;fontColor=#26384A;fontSize=12;html=1;align=center;verticalAlign=middle;" vertex="1">
+          <mxGeometry x="830" y="287" width="500" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" parent="1" value="返回来源状态" style="shape=mxgraph.basic.arrow;direction=west;fillColor=#536E8A;dashed=1;dashPattern=7 5;strokeColor=#536E8A;fontColor=#26384A;fontSize=12;html=1;align=center;verticalAlign=middle;" vertex="1">
+          <mxGeometry x="340" y="332" width="490" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="m5" parent="1" value="定时/手动启动同步" style="shape=mxgraph.basic.arrow;direction=east;fillColor=#536E8A;strokeColor=#536E8A;fontColor=#26384A;fontSize=12;html=1;align=center;verticalAlign=middle;" vertex="1">
+          <mxGeometry x="585" y="377" width="245" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="m6" parent="1" value="读取来源与游标" style="shape=mxgraph.basic.arrow;direction=east;fillColor=#536E8A;strokeColor=#536E8A;fontColor=#26384A;fontSize=12;html=1;align=center;verticalAlign=middle;" vertex="1">
+          <mxGeometry x="830" y="422" width="500" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="m7" parent="1" value="来源列表" style="shape=mxgraph.basic.arrow;direction=west;fillColor=#536E8A;dashed=1;dashPattern=7 5;strokeColor=#536E8A;fontColor=#26384A;fontSize=12;html=1;align=center;verticalAlign=middle;" vertex="1">
+          <mxGeometry x="830" y="467" width="500" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="m8" parent="1" value="调用平台适配器" style="shape=mxgraph.basic.arrow;direction=east;fillColor=#536E8A;strokeColor=#536E8A;fontColor=#26384A;fontSize=12;html=1;align=center;verticalAlign=middle;" vertex="1">
+          <mxGeometry x="830" y="512" width="250" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="m9" parent="1" value="原文/申报或访问错误" style="shape=mxgraph.basic.arrow;direction=west;fillColor=#536E8A;dashed=1;dashPattern=7 5;strokeColor=#536E8A;fontColor=#26384A;fontSize=12;html=1;align=center;verticalAlign=middle;" vertex="1">
+          <mxGeometry x="830" y="557" width="250" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="m10" parent="1" value="去重并写入原文/持仓/状态" style="shape=mxgraph.basic.arrow;direction=east;fillColor=#536E8A;strokeColor=#536E8A;fontColor=#26384A;fontSize=12;html=1;align=center;verticalAlign=middle;" vertex="1">
+          <mxGeometry x="830" y="602" width="500" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="m11" parent="1" value="新增数与失败数" style="shape=mxgraph.basic.arrow;direction=west;fillColor=#536E8A;dashed=1;dashPattern=7 5;strokeColor=#536E8A;fontColor=#26384A;fontSize=12;html=1;align=center;verticalAlign=middle;" vertex="1">
+          <mxGeometry x="830" y="647" width="500" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="m12" parent="1" value="返回运行结果" style="shape=mxgraph.basic.arrow;direction=west;fillColor=#536E8A;dashed=1;dashPattern=7 5;strokeColor=#536E8A;fontColor=#26384A;fontSize=12;html=1;align=center;verticalAlign=middle;" vertex="1">
+          <mxGeometry x="340" y="692" width="490" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="m13" parent="1" value="展示动态与原文链接" style="shape=mxgraph.basic.arrow;direction=west;fillColor=#536E8A;dashed=1;dashPattern=7 5;strokeColor=#536E8A;fontColor=#26384A;fontSize=12;html=1;align=center;verticalAlign=middle;" vertex="1">
+          <mxGeometry x="100" y="737" width="240" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
