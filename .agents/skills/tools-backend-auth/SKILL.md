@@ -14,6 +14,7 @@ description: 使用 backend-superone 的环境配置为已授权操作生成短�
 - JWT 默认 15 分钟，仅在内存中签发和使用；禁止打印、落盘、写入命令参数、日志、过程记录或 Git。响应输出会对 token、secret、password 等字段脱敏。
 - 管理员 claim 默认关闭。创建、更新、发布等管理员操作须经用户授权，并显式使用 `-admin`；JWT 只使用配置中的 `app.gknow_app_id`，不可为其他 App 生成。
 - OpenID 从权限受限的本地文件读取，不放在命令参数或内容仓。确有需要时生成临时文件，用完立即删除。
+- 已有后端签发且仍有效、含 `exp` 的 JWT 可通过 `-identity-token-file` 提供身份：helper 使用目标环境的 JWT key 验证 HS256 签名和标准有效期 claim 后，从 claim 读取 OpenID；token 不写日志、不传命令参数。`-openid-file` 与该选项必须且只能指定一个。该方式适合已有本机服务自动调用，不需要把 OpenID 临时落盘。
 - 不用配置里的 AppSecret 生成 JWT。微信 AppSecret 只用于对应微信登录或服务流程，不是后端 JWT 签名密钥。
 
 ## 调用
@@ -26,6 +27,8 @@ go run /Users/bean/workspace/bean-workbench/.agents/skills/tools-backend-auth/sc
   -method POST -path /api/so/gknow/assessment/list \
   -body-file /secure/path/request.json
 ```
+
+已有且未过期的签名身份 JWT 时，可改用 `-identity-token-file /secure/path/identity.jwt`；签名和有效期会按所选环境配置验证，helper 只提取其中的 OpenID 并重新签发短时请求 JWT。
 
 - `-env` 必须显式指定 `test` 或 `live`。
 - `-admin` 默认关闭；仅用户授权的管理员 API 操作才启用。

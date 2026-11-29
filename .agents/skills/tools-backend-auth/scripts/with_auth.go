@@ -42,6 +42,7 @@ func main() {
 	env := flag.String("env", "", "target environment: test or live")
 	admin := flag.Bool("admin", false, "sign an admin claim; only use for an explicitly authorized admin API operation")
 	openidFile := flag.String("openid-file", "", "local file containing one OpenID line")
+	identityTokenFile := flag.String("identity-token-file", "", "local signed JWT whose OpenID claim supplies the request identity")
 	method := flag.String("method", "GET", "HTTP method: GET or POST")
 	apiPath := flag.String("path", "", "relative API path under /api/so/")
 	bodyFile := flag.String("body-file", "", "optional JSON request body file")
@@ -50,13 +51,13 @@ func main() {
 	ttlMinutes := flag.Int("ttl-minutes", 15, "JWT lifetime in minutes (1-60)")
 	flag.Parse()
 
-	if err := run(*env, *admin, *openidFile, *method, *apiPath, *bodyFile, *uploadFile, *configDir, *ttlMinutes); err != nil {
+	if err := run(*env, *admin, *openidFile, *identityTokenFile, *method, *apiPath, *bodyFile, *uploadFile, *configDir, *ttlMinutes); err != nil {
 		fmt.Fprintln(os.Stderr, "backend API request failed:", err)
 		os.Exit(1)
 	}
 }
 
-func run(env string, admin bool, openidFile, method, apiPath, bodyFile, uploadFile, configDir string, ttlMinutes int) error {
+func run(env string, admin bool, openidFile, identityTokenFile, method, apiPath, bodyFile, uploadFile, configDir string, ttlMinutes int) error {
 	if env != "test" && env != "live" {
 		return errors.New("-env must be explicitly set to test or live")
 	}
@@ -76,27 +77,22 @@ func run(env string, admin bool, openidFile, method, apiPath, bodyFile, uploadFi
 			return errors.New("API path may not traverse directories")
 		}
 	}
-	if openidFile == "" {
-		return errors.New("-openid-file is required")
+	if (openidFile == "") == (identityTokenFile == "") {
+		return errors.New("specify exactly one of -openid-file or -identity-token-file")
 	}
 	if bodyFile != "" && uploadFile != "" {
 		return errors.New("-body-file and -upload-file cannot be used together")
 	}
-	openidBytes, err := os.ReadFile(openidFile)
-	if err != nil {
-		return fmt.Errorf("cannot read local OpenID file: %w", err)
-	}
-	openid := strings.TrimSpace(string(openidBytes))
-	if openid == "" || strings.ContainsAny(openid, "\r\n") {
-		return errors.New("OpenID file must contain exactly one non-empty line")
-	}
-
 	cfg, err := loadConfig(configDir, env)
 	if err != nil {
 		return err
 	}
 	if cfg.App.JWTKey == "" || cfg.App.GknowAppID == "" {
 		return errors.New("environment config is missing app.jwt_key or app.gknow_app_id")
+	}
+	openid, err := requestOpenID(openidFile, identityTokenFile, cfg.App.JWTKey)
+	if err != nil {
+		return err
 	}
 	adminClaim := int8(0)
 	if admin {
@@ -219,6 +215,40 @@ func run(env string, admin bool, openidFile, method, apiPath, bodyFile, uploadFi
 		}
 	}
 	return nil
+}
+
+func requestOpenID(openidFile, identityTokenFile, jwtKey string) (string, error) {
+	if openidFile != "" {
+		openidBytes, err := os.ReadFile(openidFile)
+		if err != nil {
+			return "", fmt.Errorf("cannot read local OpenID file: %w", err)
+		}
+		openid := strings.TrimSpace(string(openidBytes))
+		if openid == "" || strings.ContainsAny(openid, "\r\n") {
+			return "", errors.New("OpenID file must contain exactly one non-empty line")
+		}
+		return openid, nil
+	}
+
+	data, err := os.ReadFile(identityTokenFile)
+	if err != nil {
+		return "", errors.New("cannot read local identity token file")
+	}
+	var claims apiClaims
+	parsed, err := jwt.ParseWithClaims(strings.TrimSpace(string(data)), &claims, func(token *jwt.Token) (any, error) {
+		if token.Method != jwt.SigningMethodHS256 {
+			return nil, errors.New("identity token must use HS256")
+		}
+		return []byte(jwtKey), nil
+	})
+	if err != nil || parsed == nil || !parsed.Valid || claims.Openid == nil || claims.ExpiresAt == nil {
+		return "", errors.New("local identity token signature, expiration, or OpenID claim is invalid")
+	}
+	openid := strings.TrimSpace(*claims.Openid)
+	if openid == "" || strings.ContainsAny(openid, "\r\n") {
+		return "", errors.New("local identity token has no valid OpenID claim")
+	}
+	return openid, nil
 }
 
 func loadConfig(configDir, env string) (*appConfig, error) {

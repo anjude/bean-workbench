@@ -7,9 +7,11 @@ import base64
 import html as html_lib
 import json
 import mimetypes
+import os
 import re
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import webbrowser
@@ -21,7 +23,9 @@ ROOT = Path(__file__).resolve().parents[3]
 APP_DIR = Path(__file__).resolve().parent
 TOPICS = ROOT / "task" / "beannote" / "topics"
 FORMATTER = ROOT / ".agents/skills/bn-tools-format-flow/scripts/formatter.py"
-PUBLISHER = ROOT / ".agents/skills/bn-tools-publish-flow/scripts/publish.py"
+BACKEND_AUTH = ROOT / ".agents/skills/tools-backend-auth/scripts/with_auth.go"
+BACKEND_DIR = ROOT / "business-repo/backend-superone"
+IDENTITY_TOKEN = ROOT / ".agents/local-config/image-upload/admin.jwt"
 PLATFORM_FILES = {
     "wechat": ("发布稿_公众号.md", "发布稿.md"),
     "xhs": ("发布稿_小红书.md",),
@@ -228,6 +232,40 @@ class Handler(SimpleHTTPRequestHandler):
             saved.append(path.name)
         return self.send_json(200, {"ok": True, "files": saved, "path": str(out)})
 
+    def backend_request(self, api_path: str, *, upload: Path | None = None, payload: dict | None = None) -> dict:
+        command = [
+            "go", "run", str(BACKEND_AUTH), "-env", "live", "-admin",
+            "-identity-token-file", str(IDENTITY_TOKEN), "-method", "POST", "-path", api_path,
+        ]
+        with tempfile.TemporaryDirectory(prefix="media-workbench-") as temp_dir:
+            os.chmod(temp_dir, 0o700)
+            if upload is not None:
+                command.extend(["-upload-file", str(upload)])
+            elif payload is not None:
+                body_file = Path(temp_dir) / "request.json"
+                body_file.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+                os.chmod(body_file, 0o600)
+                command.extend(["-body-file", str(body_file)])
+            else:
+                raise ValueError("后端请求缺少文件或 JSON 内容")
+            result = subprocess.run(command, cwd=BACKEND_DIR, capture_output=True, text=True, timeout=120)
+        try:
+            envelope = json.loads(result.stdout)
+        except json.JSONDecodeError:
+            detail = (result.stderr or "Superone 后端没有返回可读结果")[-500:]
+            raise ValueError(detail) from None
+        response = envelope.get("response") if isinstance(envelope, dict) else None
+        if result.returncode or not isinstance(response, dict):
+            detail = response.get("msg") or response.get("detail") if isinstance(response, dict) else None
+            detail = detail or (result.stderr or "Superone 后端请求失败")[-500:]
+            raise ValueError(str(detail))
+        if response.get("err_code", 0) != 0:
+            raise ValueError(str(response.get("msg") or response.get("detail") or "Superone 后端返回业务错误"))
+        data = response.get("data", response)
+        if not isinstance(data, dict):
+            raise ValueError("Superone 后端返回数据格式无效")
+        return data
+
     def create_wechat_draft(self, data: dict):
         if not DRAFT_LOCK.acquire(blocking=False):
             return self.send_json(409, {"error": "已有公众号草稿提交正在处理，请等待当前结果"})
@@ -278,18 +316,17 @@ class Handler(SimpleHTTPRequestHandler):
             if topic.resolve() not in image_path.parents or not image_path.is_file():
                 return self.send_json(400, {"error": f"正文图片不存在或路径不在主题内：{src}"})
             images.append((match.group(0), image_path))
-        # 先完成本地素材路径校验，再逐张上传并将返回的微信 URL 回填 HTML。
+        # 先完成本地素材路径校验，再通过图片 URL 能力上传并回填微信图床地址。
         replacements = {}
         for original, image_path in images:
             if original in replacements:
                 continue
-            uploaded_image = subprocess.run([sys.executable, str(PUBLISHER), "upload", str(image_path), "--kind", "body"], cwd=ROOT, capture_output=True, text=True, timeout=90)
-            if uploaded_image.returncode:
-                return self.send_json(502, {"error": (uploaded_image.stderr or uploaded_image.stdout)[-800:]})
-            try:
-                image_url = json.loads(uploaded_image.stdout)["url"]
-            except (json.JSONDecodeError, KeyError):
-                return self.send_json(502, {"error": "正文图片上传未返回微信图片 URL"})
+            if image_path.stat().st_size > 4 * 1024 * 1024:
+                return self.send_json(400, {"error": f"正文图片超过 Superone 上传接口的 4 MiB 上限：{image_path.name}"})
+            uploaded_image = self.backend_request("/api/so/common/wx_upload", upload=image_path)
+            image_url = uploaded_image.get("url")
+            if not isinstance(image_url, str) or not image_url.startswith("https://"):
+                return self.send_json(502, {"error": "正文图片上传未返回 HTTPS 图片 URL"})
             replacements[original] = image_url
 
         def replace_image(match):
@@ -306,35 +343,41 @@ class Handler(SimpleHTTPRequestHandler):
         ext = ".png" if image.startswith(b"\x89PNG") else ".jpg"
         cover = publish / f"media-workbench-cover{ext}"
         cover.write_bytes(image)
-        stamp = time.strftime("%Y%m%d-%H%M%S")
-        receipt = publish / f"media-workbench-draft-{stamp}.json"
-        dry_run = subprocess.run([sys.executable, str(PUBLISHER), "draft", "--title", title, "--content-file", str(html), "--digest", digest, "--thumb-media-id", "media-workbench-cover-placeholder", "--receipt", str(receipt), "--dry-run"], cwd=ROOT, capture_output=True, text=True, timeout=60)
-        if dry_run.returncode:
-            return self.send_json(400, {"error": (dry_run.stderr or dry_run.stdout)[-800:]})
-        upload = subprocess.run([sys.executable, str(PUBLISHER), "upload", str(cover), "--kind", "cover"], cwd=ROOT, capture_output=True, text=True, timeout=90)
-        if upload.returncode:
-            return self.send_json(400, {"error": (upload.stderr or upload.stdout)[-800:]})
-        uploaded = json.loads(upload.stdout)
+        uploaded = self.backend_request("/api/so/wechat/material/image", upload=cover)
         media_id = uploaded.get("media_id")
         if not media_id:
-            return self.send_json(400, {"error": "封面上传未返回 media_id"})
-        command = [sys.executable, str(PUBLISHER), "draft", "--title", title, "--content-file", str(html), "--digest", digest, "--thumb-media-id", media_id, "--receipt", str(receipt)]
+            return self.send_json(502, {"error": "Superone 后端未返回封面素材 ID"})
+        stamp = time.strftime("%Y%m%d-%H%M%S")
+        receipt = publish / f"media-workbench-draft-{stamp}.json"
+        receipt_data = {"state": "pending", "created_at": time.strftime("%Y-%m-%d %H:%M:%S"), "title": title, "cover_media_id": media_id}
         try:
-            result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=120)
-        except subprocess.TimeoutExpired:
-            return self.send_json(504, {"ok": False, "status": "结果待核", "receipt": str(receipt), "error": "草稿请求超时；请先核对回执与公众号后台，不要重复提交"})
-        response = {"ok": result.returncode == 0, "receipt": str(receipt), "output": (result.stdout or result.stderr)[-1000:]}
-        if result.returncode == 0:
-            try:
-                parsed = json.loads(result.stdout)
-                response["media_id"] = parsed.get("media_id")
-                response["status"] = parsed.get("status")
-            except json.JSONDecodeError:
-                response["status"] = "结果待核"
-        else:
-            # publish.py 的 pending 回执意味着远端结果未确定；界面不得提供自动重试。
-            response["status"] = "结果待核" if receipt.exists() else "失败"
-        return self.send_json(200 if result.returncode == 0 else 502, response)
+            with receipt.open("x", encoding="utf-8") as receipt_file:
+                json.dump(receipt_data, receipt_file, ensure_ascii=False, indent=2)
+                receipt_file.write("\n")
+                receipt_file.flush()
+                os.fsync(receipt_file.fileno())
+        except FileExistsError:
+            return self.send_json(409, {"error": "草稿回执文件名冲突；请稍后重试并先核对草稿箱"})
+        payload = {
+            "title": title,
+            "author": "豆小匠",
+            "digest": digest,
+            "content": source_html,
+            "thumb_media_id": media_id,
+            "need_open_comment": 1,
+            "only_fans_can_comment": 0,
+            "auto_upload_images": False,
+        }
+        try:
+            response = self.backend_request("/api/so/wechat/article/draft", payload=payload)
+        except (ValueError, subprocess.TimeoutExpired) as exc:
+            return self.send_json(504, {"ok": False, "status": "结果待核", "receipt": str(receipt), "error": f"草稿请求未确认成功：{str(exc)[:350]}；请先核对回执与公众号后台，不要重复提交"})
+        draft_id = response.get("media_id")
+        if not draft_id:
+            return self.send_json(504, {"ok": False, "status": "结果待核", "receipt": str(receipt), "error": "后端响应未包含草稿 ID；请先核对公众号后台，不要重复提交"})
+        receipt_data.update({"state": "accepted", "media_id": draft_id, "accepted_at": time.strftime("%Y-%m-%d %H:%M:%S")})
+        receipt.write_text(json.dumps(receipt_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return self.send_json(200, {"ok": True, "status": "已受理", "receipt": str(receipt), "media_id": draft_id})
 
 
 def main():

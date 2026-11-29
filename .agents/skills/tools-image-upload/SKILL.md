@@ -21,6 +21,10 @@ python3 .agents/skills/tools-image-upload/scripts/upload.py /absolute/path/image
 
 4. 将 URL 用于配置或内容前，按实际用途验证读取、目标客户端及域名许可；需要 Canvas、分享卡、公众号正文或长期引用时分别验证。HTTP 能下载不代表这些场景或长期访问均已通过。失败时保留本地素材，说明失败步骤，不编造 URL。
 
+## 自媒体工作台接入
+
+`tools/media-workbench` 的公众号草稿入口复用本 skill 的 `/api/so/common/wx_upload` 图片转 URL 接口。工作台读取本机 `.agents/local-config/image-upload/admin.jwt` 作为身份凭证，由 `tools-backend-auth` helper 验签后生成短时 live JWT；浏览器不会接触凭证。正文图片上传后将 HTTPS URL 回填 HTML；封面走 `/api/so/wechat/material/image` 获取永久素材 ID，最后调用 `/api/so/wechat/article/draft` 创建草稿。失败或超时留下 pending 回执，不自动重复提交。
+
 ## 账号与环境
 
 `test` 为 `https://api.beanflow.top:8080`，`live` 为 `https://api.beanflow.top`。当前 test 已验证接口上传成功且普通 HTTP 下载的内容与原图一致；公众号封面或正文的微信专属上传、发布及素材回执仍由 `bn-tools-publish-flow` 负责。
