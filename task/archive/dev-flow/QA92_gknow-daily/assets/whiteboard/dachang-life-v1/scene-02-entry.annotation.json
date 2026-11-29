@@ -1,0 +1,107 @@
+{
+  "sceneId": "scene-02-entry",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "入职：收入、带教与深圳租屋",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "element-01",
+      "label": "新员工与老张",
+      "sequence": 1,
+      "narrativeRole": "老张带主角熟悉接口，工牌和文件代表入职与周五前的上线任务。",
+      "subtitle": "你把工资、年终奖和股票算了三遍。老张带你熟悉接口，周五上线的需求已经排满日历。",
+      "type": "structure",
+      "region": {
+        "x": 60,
+        "y": 300,
+        "width": 1080,
+        "height": 640
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 300,
+        "durationMs": 9766,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          600,
+          308
+        ],
+        "end": [
+          600,
+          932
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-02",
+      "label": "城中村隔断间",
+      "sequence": 2,
+      "narrativeRole": "上方的窄巷与租屋交代主角的居住环境。",
+      "subtitle": "你住在城中村的隔断间，窗外修路，晚上十一点坐末班车回家。",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 390
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 10166,
+        "durationMs": 9766,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          560,
+          8
+        ],
+        "end": [
+          560,
+          382
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-03",
+      "label": "施工围挡",
+      "sequence": 3,
+      "narrativeRole": "右上方施工现场表现窗外长期修路。",
+      "subtitle": "窗外修路",
+      "type": "structure",
+      "region": {
+        "x": 1120,
+        "y": 0,
+        "width": 552,
+        "height": 390
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 20032,
+        "durationMs": 9766,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1396,
+          8
+        ],
+        "end": [
+          1396,
+          382
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "sceneId": "scene-08-ai-change-v2",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "技术变化：新人方法与 AI 工作流",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "element-01",
+      "label": "新人提出并发改法",
+      "sequence": 1,
+      "narrativeRole": "年轻工程师展示并发节点，资深主角听取新方法。",
+      "subtitle": "三十一岁那年，新同事提出换一种并发处理方式。",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 130,
+        "width": 900,
+        "height": 810
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 300,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          450,
+          138
+        ],
+        "end": [
+          450,
+          932
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-02",
+      "label": "AI 读取代码仓库",
+      "sequence": 2,
+      "narrativeRole": "右侧上方文件夹与工具表示 AI 读取仓库内容。",
+      "subtitle": "随后会上，AI 读完整个仓库、拆任务",
+      "type": "structure",
+      "region": {
+        "x": 930,
+        "y": 0,
+        "width": 742,
+        "height": 350
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 7700,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1301,
+          8
+        ],
+        "end": [
+          1301,
+          342
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-03",
+      "label": "拆分任务",
+      "sequence": 3,
+      "narrativeRole": "三张并列空白卡片表现模型拆解工作。",
+      "subtitle": "AI 读完整个仓库、拆任务",
+      "type": "structure",
+      "region": {
+        "x": 930,
+        "y": 350,
+        "width": 742,
+        "height": 250
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 15100,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1301,
+          358
+        ],
+        "end": [
+          1301,
+          592
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-04",
+      "label": "生成代码并执行测试",
+      "sequence": 4,
+      "narrativeRole": "空白代码窗口与下方仪表盘代表改代码、跑测试。",
+      "subtitle": "改代码、跑测试，还能根据日志定位问题。几个月间，它从常常答非所问，变成十几分钟交出第一版。",
+      "type": "structure",
+      "region": {
+        "x": 1050,
+        "y": 600,
+        "width": 622,
+        "height": 341
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 22500,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1361,
+          608
+        ],
+        "end": [
+          1361,
+          933
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

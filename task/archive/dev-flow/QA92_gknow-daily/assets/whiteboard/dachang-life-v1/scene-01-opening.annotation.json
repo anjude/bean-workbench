@@ -1,0 +1,75 @@
+{
+  "sceneId": "scene-01-opening",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "开场：日历切回十二年前",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "element-01",
+      "label": "现在的主角与组织调整日历",
+      "sequence": 1,
+      "narrativeRole": "故事先从离开前一周开始，主角接受组织调整会议并回望过去。",
+      "subtitle": "离开前一周，日历里只剩一场会：组织调整沟通。你点了接受，关掉日历。",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 830,
+        "height": 920
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 300,
+        "durationMs": 14700,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          415,
+          108
+        ],
+        "end": [
+          415,
+          912
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-02",
+      "label": "时间线与年轻的自己",
+      "sequence": 2,
+      "narrativeRole": "橙色时间线把叙事从离开前倒回二十二岁。",
+      "subtitle": "十二年前，你二十二岁，拿到深圳技术岗 P4 的录用通知，月薪两万五千四。",
+      "type": "structure",
+      "region": {
+        "x": 800,
+        "y": 0,
+        "width": 872,
+        "height": 780
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 15100,
+        "durationMs": 14700,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1236,
+          8
+        ],
+        "end": [
+          1236,
+          772
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

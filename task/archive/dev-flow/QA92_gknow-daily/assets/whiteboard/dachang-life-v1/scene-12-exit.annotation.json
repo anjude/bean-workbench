@@ -1,0 +1,171 @@
+{
+  "sceneId": "scene-12-exit",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "协商离开：交电脑、留下工牌",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "element-01",
+      "label": "HR 协商离开",
+      "sequence": 1,
+      "narrativeRole": "左上会议桌前的两人表现 HR 沟通和协商补偿。",
+      "subtitle": "两种回答都没改变组织调整。改善计划期间，你每天八点一刻到公司，尽量十点四十前做完事项；计划结束前，HR 找你协商离开，补偿约十个月工资。",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 40,
+        "width": 600,
+        "height": 410
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 300,
+        "durationMs": 5820,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          300,
+          48
+        ],
+        "end": [
+          300,
+          442
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-02",
+      "label": "交还电脑",
+      "sequence": 2,
+      "narrativeRole": "中上主角把笔记本交回前台。",
+      "subtitle": "最后一天，电脑留在工位，",
+      "type": "structure",
+      "region": {
+        "x": 600,
+        "y": 40,
+        "width": 570,
+        "height": 410
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 6220,
+        "durationMs": 5820,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          885,
+          48
+        ],
+        "end": [
+          885,
+          442
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-03",
+      "label": "收好旧工牌",
+      "sequence": 3,
+      "narrativeRole": "右上主角把旧工牌放进包里。",
+      "subtitle": "旧工牌放进包里。",
+      "type": "structure",
+      "region": {
+        "x": 1170,
+        "y": 0,
+        "width": 502,
+        "height": 470
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 12140,
+        "durationMs": 5820,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1421,
+          8
+        ],
+        "end": [
+          1421,
+          462
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-04",
+      "label": "走出办公楼",
+      "sequence": 4,
+      "narrativeRole": "左下主角走出大楼，抬头迎向晨光。",
+      "subtitle": "离职一周后，上午的阳光照进客厅",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 450,
+        "width": 820,
+        "height": 491
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 18060,
+        "durationMs": 5820,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          410,
+          458
+        ],
+        "end": [
+          410,
+          933
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-05",
+      "label": "家庭账目与剩余房贷",
+      "sequence": 5,
+      "narrativeRole": "右下妻儿、账单和钥匙代表离职后的开支压力。",
+      "subtitle": "存款不到二十万，房贷还要还十八年。",
+      "type": "structure",
+      "region": {
+        "x": 820,
+        "y": 450,
+        "width": 852,
+        "height": 491
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 23980,
+        "durationMs": 5820,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1246,
+          458
+        ],
+        "end": [
+          1246,
+          933
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

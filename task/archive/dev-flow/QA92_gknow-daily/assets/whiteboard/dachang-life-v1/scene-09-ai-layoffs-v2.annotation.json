@@ -1,0 +1,139 @@
+{
+  "sceneId": "scene-09-ai-layoffs-v2",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "提效之后：孩子急诊与老张离开",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "element-01",
+      "label": "团队提效与新基准",
+      "sequence": 1,
+      "narrativeRole": "左上年轻工程师快速完成工作，主角观察交付速度变化。",
+      "subtitle": "团队开始按周统计 AI 使用率和提效比例，交付目标跟着提高。",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 850,
+        "height": 470
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 300,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          425,
+          8
+        ],
+        "end": [
+          425,
+          462
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-02",
+      "label": "孩子发烧时还在学工具",
+      "sequence": 2,
+      "narrativeRole": "右上主角陪孩子坐在急诊候诊区，手机显示他仍在看更新。",
+      "subtitle": "你周末学新工具，孩子发烧时还在急诊看更新说明。",
+      "type": "structure",
+      "region": {
+        "x": 850,
+        "y": 0,
+        "width": 822,
+        "height": 470
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 7700,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1261,
+          8
+        ],
+        "end": [
+          1261,
+          462
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-03",
+      "label": "老张交接服务链路",
+      "sequence": 3,
+      "narrativeRole": "下方左侧老张把无字服务图交给主角。",
+      "subtitle": "最先离开的是老张；测试同事和资深工程师也陆续走了。",
+      "type": "structure",
+      "region": {
+        "x": 180,
+        "y": 490,
+        "width": 970,
+        "height": 451
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 15100,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          665,
+          498
+        ],
+        "end": [
+          665,
+          933
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-04",
+      "label": "老张离开",
+      "sequence": 4,
+      "narrativeRole": "老张抱着物品独自走远，表现同事陆续离开后的分别。",
+      "subtitle": "老张说，借你的钱不急着还。",
+      "type": "structure",
+      "region": {
+        "x": 1150,
+        "y": 490,
+        "width": 522,
+        "height": 451
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 22500,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1411,
+          498
+        ],
+        "end": [
+          1411,
+          933
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

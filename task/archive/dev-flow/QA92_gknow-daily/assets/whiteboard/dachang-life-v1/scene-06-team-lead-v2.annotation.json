@@ -1,0 +1,75 @@
+{
+  "sceneId": "scene-06-team-lead-v2",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "第五年：从写代码转向带组",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "element-01",
+      "label": "主角面对排期板",
+      "sequence": 1,
+      "narrativeRole": "主角手抱文件夹、站在空白排期板前，表现工作从编码转为安排和协调。",
+      "subtitle": "第五年，你开始排期、评审、协调，手上大半时间不再写代码。",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 50,
+        "width": 900,
+        "height": 890
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 300,
+        "durationMs": 14700,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          450,
+          58
+        ],
+        "end": [
+          450,
+          932
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-02",
+      "label": "新人听安排",
+      "sequence": 2,
+      "narrativeRole": "三位新人面向主角，其中一人拿着笔记本，表现新人询问和主角复述旧话。",
+      "subtitle": "新人问需求能不能下周做，你说先接下来，完整跟完，晋升材料也有东西写。说完，你想起当年别人也这样劝过你。",
+      "type": "structure",
+      "region": {
+        "x": 900,
+        "y": 300,
+        "width": 772,
+        "height": 641
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 15100,
+        "durationMs": 14700,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1286,
+          308
+        ],
+        "end": [
+          1286,
+          933
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

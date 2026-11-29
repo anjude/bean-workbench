@@ -1,0 +1,139 @@
+{
+  "sceneId": "scene-03-outage",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "第一次故障：回应分支与修复",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "element-01",
+      "label": "告警与积压请求",
+      "sequence": 1,
+      "narrativeRole": "告警灯和堆积队列交代线上故障。",
+      "subtitle": "入职第四个月，线上告警响了，支付请求卡在队列。",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 900,
+        "height": 460
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 300,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          450,
+          8
+        ],
+        "end": [
+          450,
+          452
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-02",
+      "label": "两种回应",
+      "sequence": 2,
+      "narrativeRole": "上方两幅小场景表现推回责任或主动排查的两种回应。",
+      "subtitle": "你可以说这不是自己负责，也可以先帮忙查。",
+      "type": "structure",
+      "region": {
+        "x": 900,
+        "y": 0,
+        "width": 772,
+        "height": 500
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 7700,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1286,
+          8
+        ],
+        "end": [
+          1286,
+          492
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-03",
+      "label": "老张与主角排查",
+      "sequence": 3,
+      "narrativeRole": "两人一起定位超时重试，并为次数加上限制。",
+      "subtitle": "凌晨两点前，你和老张找到超时重试，给次数加上限，补好故障文档。",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 520,
+        "width": 820,
+        "height": 421
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 15100,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          410,
+          528
+        ],
+        "end": [
+          410,
+          933
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-04",
+      "label": "恢复后的请求队列",
+      "sequence": 4,
+      "narrativeRole": "闸门和顺畅队列表现修复效果。",
+      "subtitle": "给次数加上限",
+      "type": "structure",
+      "region": {
+        "x": 820,
+        "y": 520,
+        "width": 852,
+        "height": 421
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 22500,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1246,
+          528
+        ],
+        "end": [
+          1246,
+          933
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

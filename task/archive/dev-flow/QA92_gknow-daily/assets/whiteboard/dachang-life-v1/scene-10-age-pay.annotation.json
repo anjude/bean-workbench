@@ -1,0 +1,107 @@
+{
+  "sceneId": "scene-10-age-pay",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "三十四岁：招聘门槛与薪酬收缩",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "element-01",
+      "label": "查看招聘机会",
+      "sequence": 1,
+      "narrativeRole": "主角在手机上寻找工作，代表看到岗位年龄要求。",
+      "subtitle": "三十四岁，你看到招聘写着“35 岁以内”，安慰自己按虚岁还有一年。",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 120,
+        "width": 640,
+        "height": 821
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 300,
+        "durationMs": 9766,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          320,
+          128
+        ],
+        "end": [
+          320,
+          933
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-02",
+      "label": "升到 P6",
+      "sequence": 2,
+      "narrativeRole": "桌面上的上升徽章表现晋升到 P6。",
+      "subtitle": "你升到 P6，月薪三万六千五；",
+      "type": "structure",
+      "region": {
+        "x": 640,
+        "y": 360,
+        "width": 250,
+        "height": 500
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 10166,
+        "durationMs": 9766,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          765,
+          368
+        ],
+        "end": [
+          765,
+          852
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-03",
+      "label": "降薪与收入缩水",
+      "sequence": 3,
+      "narrativeRole": "缩小的文件夹、下行图表和缩水的奖励代表公司调整薪酬。",
+      "subtitle": "公司随后降薪百分之八，股票估值约减半，奖金只发六成。",
+      "type": "structure",
+      "region": {
+        "x": 890,
+        "y": 350,
+        "width": 782,
+        "height": 510
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 20032,
+        "durationMs": 9766,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1281,
+          358
+        ],
+        "end": [
+          1281,
+          852
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

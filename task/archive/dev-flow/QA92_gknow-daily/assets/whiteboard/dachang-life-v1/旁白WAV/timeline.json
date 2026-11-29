@@ -1,0 +1,372 @@
+{
+  "timestamp_quality": "word_aligned",
+  "alignment_options": {
+    "alignment_status": "aligned",
+    "aligner_model": "mlx-community/Qwen3-ForcedAligner-0.6B-8bit",
+    "aligner_revision": "0e1a68e91d815300c7c9754b2a7639378b23db15",
+    "alignment_unit": "word_or_cjk_character"
+  },
+  "sample_rate": 24000,
+  "duration_seconds": 282.56,
+  "scenes": [
+    {
+      "scene": 1,
+      "video": "/Users/bean/workspace/bean-workbench/task/archive/dev-flow/QA92_gknow-daily/assets/whiteboard/dachang-life-v1/scene-01-opening-whiteboard.mp4",
+      "source_duration": 30.3,
+      "voice_duration": 17.6,
+      "target_duration": 20.2,
+      "offset": 0.0,
+      "text": "离开前一周，日历里只剩一场会：组织调整沟通。你点了接受，关掉日历。十二年前，你二十二岁，拿到深圳技术岗 P4 的录用通知，月薪两万五千四。"
+    },
+    {
+      "scene": 2,
+      "video": "/Users/bean/workspace/bean-workbench/task/archive/dev-flow/QA92_gknow-daily/assets/whiteboard/dachang-life-v1/scene-02-entry-whiteboard.mp4",
+      "source_duration": 30.3,
+      "voice_duration": 15.6,
+      "target_duration": 20.2,
+      "offset": 20.2,
+      "text": "你把工资、年终奖和股票算了三遍。老张带你熟悉接口，周五上线的需求已经排满日历。你住在城中村的隔断间，窗外修路，晚上十一点坐末班车回家。"
+    },
+    {
+      "scene": 3,
+      "video": "/Users/bean/workspace/bean-workbench/task/archive/dev-flow/QA92_gknow-daily/assets/whiteboard/dachang-life-v1/scene-03-outage-whiteboard.mp4",
+      "source_duration": 30.3,
+      "voice_duration": 17.2,
+      "target_duration": 20.2,
+      "offset": 40.4,
+      "text": "入职第四个月，线上告警响了，支付请求卡在队列。你可以说这不是自己负责，也可以先帮忙查。凌晨两点前，你和老张找到超时重试，给次数加上限，补好故障文档。"
+    },
+    {
+      "scene": 4,
+      "video": "/Users/bean/workspace/bean-workbench/task/archive/dev-flow/QA92_gknow-daily/assets/whiteboard/dachang-life-v1/scene-04-review-whiteboard.mp4",
+      "source_duration": 30.3,
+      "voice_duration": 20.72,
+      "target_duration": 21.52,
+      "offset": 60.6,
+      "text": "下一周，队列没有再堆，客服也没收到同类投诉。早会上，先认领会得到表扬，也可能被提醒要有 owner 意识；两种回应最后都把更多链路交给你。半年绩效是 C，你的优化方案被并进同事项目，他拿了 A。"
+    },
+    {
+      "scene": 5,
+      "video": "/Users/bean/workspace/bean-workbench/task/archive/dev-flow/QA92_gknow-daily/assets/whiteboard/dachang-life-v1/scene-05-year-three-whiteboard.mp4",
+      "source_duration": 30.3,
+      "voice_duration": 16.96,
+      "target_duration": 20.2,
+      "offset": 82.12,
+      "text": "第三年，团队说要做到行业前百分之十五。父亲的维修铺欠款，老房要翻修，你把三年攒下的钱转回家。年会后，你升到 P5；负责人说，团队需要你的韧性。"
+    },
+    {
+      "scene": 6,
+      "video": "/Users/bean/workspace/bean-workbench/task/archive/dev-flow/QA92_gknow-daily/assets/whiteboard/dachang-life-v1/scene-06-team-lead-v2-whiteboard.mp4",
+      "source_duration": 30.3,
+      "voice_duration": 19.68,
+      "target_duration": 20.48,
+      "offset": 102.32,
+      "text": "第五年，你开始排期、评审、协调，手上大半时间不再写代码。新人问需求能不能下周做，你说先接下来，完整跟完，晋升材料也有东西写。说完，你想起当年别人也这样劝过你。"
+    },
+    {
+      "scene": 7,
+      "video": "/Users/bean/workspace/bean-workbench/task/archive/dev-flow/QA92_gknow-daily/assets/whiteboard/dachang-life-v1/scene-07-family-v2-whiteboard.mp4",
+      "source_duration": 30.3,
+      "voice_duration": 19.52,
+      "target_duration": 20.32,
+      "offset": 122.8,
+      "text": "体检提醒你颈腰劳损，肝功能指标偏高。后来你结婚买房，老张借钱帮你补首付。孩子出生后，房贷每月一万二千六，幼儿园四千二。绩效是 B，答应孩子的公园一再改期。"
+    },
+    {
+      "scene": 8,
+      "video": "/Users/bean/workspace/bean-workbench/task/archive/dev-flow/QA92_gknow-daily/assets/whiteboard/dachang-life-v1/scene-08-ai-change-v2-whiteboard.mp4",
+      "source_duration": 30.3,
+      "voice_duration": 19.36,
+      "target_duration": 20.2,
+      "offset": 143.12,
+      "text": "三十一岁那年，新同事提出换一种并发处理方式。随后会上，AI 读完整个仓库、拆任务、改代码、跑测试，还能根据日志定位问题。几个月间，它从常常答非所问，变成十几分钟交出第一版。"
+    },
+    {
+      "scene": 9,
+      "video": "/Users/bean/workspace/bean-workbench/task/archive/dev-flow/QA92_gknow-daily/assets/whiteboard/dachang-life-v1/scene-09-ai-layoffs-v2-whiteboard.mp4",
+      "source_duration": 30.3,
+      "voice_duration": 21.92,
+      "target_duration": 22.72,
+      "offset": 163.32,
+      "text": "团队开始按周统计 AI 使用率和提效比例，交付目标跟着提高。你周末学新工具，孩子发烧时还在急诊看更新说明。最先离开的是老张；测试同事和资深工程师也陆续走了。老张说，借你的钱不急着还。"
+    },
+    {
+      "scene": 10,
+      "video": "/Users/bean/workspace/bean-workbench/task/archive/dev-flow/QA92_gknow-daily/assets/whiteboard/dachang-life-v1/scene-10-age-pay-whiteboard.mp4",
+      "source_duration": 30.3,
+      "voice_duration": 19.68,
+      "target_duration": 20.48,
+      "offset": 186.04,
+      "text": "三十四岁，你看到招聘写着“35 岁以内”，安慰自己按虚岁还有一年。你升到 P6，月薪三万六千五；公司随后降薪百分之八，股票估值约减半，奖金只发六成。"
+    },
+    {
+      "scene": 11,
+      "video": "/Users/bean/workspace/bean-workbench/task/archive/dev-flow/QA92_gknow-daily/assets/whiteboard/dachang-life-v1/scene-11-pip-v2-whiteboard.mp4",
+      "source_duration": 30.3,
+      "voice_duration": 24.24,
+      "target_duration": 25.04,
+      "offset": 206.52,
+      "text": "P7 答辩没通过，你收到十周、十四项要求的改善计划。门禁、折扣和会议室权限逐项消失。妻子问你怎么了：你可以把邮件给她看，两人一起重算家里的开支；也可以说没事，把手机扣在桌上，继续独自记账。"
+    },
+    {
+      "scene": 12,
+      "video": "/Users/bean/workspace/bean-workbench/task/archive/dev-flow/QA92_gknow-daily/assets/whiteboard/dachang-life-v1/scene-12-exit-whiteboard.mp4",
+      "source_duration": 30.3,
+      "voice_duration": 30.0,
+      "target_duration": 30.8,
+      "offset": 231.56,
+      "text": "两种回答都没改变组织调整。改善计划期间，你每天八点一刻到公司，尽量十点四十前做完事项；计划结束前，HR 找你协商离开，补偿约十个月工资。最后一天，电脑留在工位，旧工牌放进包里。离职一周后，上午的阳光照进客厅，存款不到二十万，房贷还要还十八年。"
+    },
+    {
+      "scene": 13,
+      "video": "/Users/bean/workspace/bean-workbench/task/archive/dev-flow/QA92_gknow-daily/assets/whiteboard/dachang-life-v1/scene-13-afterlife-whiteboard.mp4",
+      "source_duration": 30.3,
+      "voice_duration": 18.96,
+      "target_duration": 20.2,
+      "offset": 262.36,
+      "text": "堂弟问，计算机专业还值得报吗？你说，当然可以学，进大厂也确实能挣钱。电话那头等你继续说。你看着旧工牌，停了很久，没说出更难回答的那句话。"
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.08,
+      "end": 6.4,
+      "text": "离开前一周，日历里只剩一场会：组织调整沟通。"
+    },
+    {
+      "start": 6.72,
+      "end": 9.04,
+      "text": "你点了接受，关掉日历。"
+    },
+    {
+      "start": 9.68,
+      "end": 17.52,
+      "text": "十二年前，你二十二岁，拿到深圳技术岗 P4 的录用通知，月薪两万五千四。"
+    },
+    {
+      "start": 20.279999999999998,
+      "end": 23.64,
+      "text": "你把工资、年终奖和股票算了三遍。"
+    },
+    {
+      "start": 24.28,
+      "end": 29.16,
+      "text": "老张带你熟悉接口，周五上线的需求已经排满日历。"
+    },
+    {
+      "start": 29.72,
+      "end": 35.72,
+      "text": "你住在城中村的隔断间，窗外修路，晚上十一点坐末班车回家。"
+    },
+    {
+      "start": 40.48,
+      "end": 45.44,
+      "text": "入职第四个月，线上告警响了，支付请求卡在队列。"
+    },
+    {
+      "start": 46.0,
+      "end": 50.32,
+      "text": "你可以说这不是自己负责，也可以先帮忙查。"
+    },
+    {
+      "start": 50.8,
+      "end": 57.519999999999996,
+      "text": "凌晨两点前，你和老张找到超时重试，给次数加上限，补好故障文档。"
+    },
+    {
+      "start": 60.68,
+      "end": 65.72,
+      "text": "下一周，队列没有再堆，客服也没收到同类投诉。"
+    },
+    {
+      "start": 66.2,
+      "end": 71.4,
+      "text": "早会上，先认领会得到表扬，也可能被提醒要有 owner 意识；"
+    },
+    {
+      "start": 72.04,
+      "end": 75.16,
+      "text": "两种回应最后都把更多链路交给你。"
+    },
+    {
+      "start": 75.72,
+      "end": 81.16,
+      "text": "半年绩效是 C，你的优化方案被并进同事项目，他拿了 A。"
+    },
+    {
+      "start": 82.2,
+      "end": 86.76,
+      "text": "第三年，团队说要做到行业前百分之十五。"
+    },
+    {
+      "start": 87.24000000000001,
+      "end": 93.0,
+      "text": "父亲的维修铺欠款，老房要翻修，你把三年攒下的钱转回家。"
+    },
+    {
+      "start": 93.4,
+      "end": 96.04,
+      "text": "年会后，你升到 P5；"
+    },
+    {
+      "start": 96.04,
+      "end": 99.0,
+      "text": "负责人说，团队需要你的韧性。"
+    },
+    {
+      "start": 102.39999999999999,
+      "end": 109.03999999999999,
+      "text": "第五年，你开始排期、评审、协调，手上大半时间不再写代码。"
+    },
+    {
+      "start": 109.52,
+      "end": 118.08,
+      "text": "新人问需求能不能下周做，你说先接下来，完整跟完，晋升材料也有东西写。"
+    },
+    {
+      "start": 118.55999999999999,
+      "end": 122.0,
+      "text": "说完，你想起当年别人也这样劝过你。"
+    },
+    {
+      "start": 122.88,
+      "end": 127.28,
+      "text": "体检提醒你颈腰劳损，肝功能指标偏高。"
+    },
+    {
+      "start": 127.75999999999999,
+      "end": 131.6,
+      "text": "后来你结婚买房，老张借钱帮你补首付。"
+    },
+    {
+      "start": 132.07999999999998,
+      "end": 137.6,
+      "text": "孩子出生后，房贷每月一万二千六，幼儿园四千二。"
+    },
+    {
+      "start": 138.24,
+      "end": 142.32,
+      "text": "绩效是 B，答应孩子的公园一再改期。"
+    },
+    {
+      "start": 143.20000000000002,
+      "end": 148.16,
+      "text": "三十一岁那年，新同事提出换一种并发处理方式。"
+    },
+    {
+      "start": 148.48000000000002,
+      "end": 156.24,
+      "text": "随后会上，AI 读完整个仓库、拆任务、改代码、跑测试，还能根据日志定位问题。"
+    },
+    {
+      "start": 156.8,
+      "end": 162.4,
+      "text": "几个月间，它从常常答非所问，变成十几分钟交出第一版。"
+    },
+    {
+      "start": 163.4,
+      "end": 170.12,
+      "text": "团队开始按周统计 AI 使用率和提效比例，交付目标跟着提高。"
+    },
+    {
+      "start": 170.6,
+      "end": 175.64,
+      "text": "你周末学新工具，孩子发烧时还在急诊看更新说明。"
+    },
+    {
+      "start": 176.12,
+      "end": 177.95999999999998,
+      "text": "最先离开的是老张；"
+    },
+    {
+      "start": 178.35999999999999,
+      "end": 181.64,
+      "text": "测试同事和资深工程师也陆续走了。"
+    },
+    {
+      "start": 182.2,
+      "end": 185.16,
+      "text": "老张说，借你的钱不急着还。"
+    },
+    {
+      "start": 186.12,
+      "end": 194.51999999999998,
+      "text": "三十四岁，你看到招聘写着“35 岁以内”，安慰自己按虚岁还有一年。"
+    },
+    {
+      "start": 195.07999999999998,
+      "end": 198.44,
+      "text": "你升到 P6，月薪三万六千五；"
+    },
+    {
+      "start": 198.92,
+      "end": 205.72,
+      "text": "公司随后降薪百分之八，股票估值约减半，奖金只发六成。"
+    },
+    {
+      "start": 206.60000000000002,
+      "end": 213.32000000000002,
+      "text": "P7 答辩没通过，你收到十周、十四项要求的改善计划。"
+    },
+    {
+      "start": 213.96,
+      "end": 218.04000000000002,
+      "text": "门禁、折扣和会议室权限逐项消失。"
+    },
+    {
+      "start": 218.68,
+      "end": 225.56,
+      "text": "妻子问你怎么了：你可以把邮件给她看，两人一起重算家里的开支；"
+    },
+    {
+      "start": 226.36,
+      "end": 230.68,
+      "text": "也可以说没事，把手机扣在桌上，继续独自记账。"
+    },
+    {
+      "start": 231.64000000000001,
+      "end": 234.68,
+      "text": "两种回答都没改变组织调整。"
+    },
+    {
+      "start": 235.48,
+      "end": 242.52,
+      "text": "改善计划期间，你每天八点一刻到公司，尽量十点四十前做完事项；"
+    },
+    {
+      "start": 243.24,
+      "end": 248.44,
+      "text": "计划结束前，HR 找你协商离开，补偿约十个月工资。"
+    },
+    {
+      "start": 248.92000000000002,
+      "end": 253.48000000000002,
+      "text": "最后一天，电脑留在工位，旧工牌放进包里。"
+    },
+    {
+      "start": 253.96,
+      "end": 261.48,
+      "text": "离职一周后，上午的阳光照进客厅，存款不到二十万，房贷还要还十八年。"
+    },
+    {
+      "start": 262.44,
+      "end": 266.6,
+      "text": "堂弟问，计算机专业还值得报吗？"
+    },
+    {
+      "start": 267.0,
+      "end": 272.36,
+      "text": "你说，当然可以学，进大厂也确实能挣钱。"
+    },
+    {
+      "start": 273.08000000000004,
+      "end": 275.48,
+      "text": "电话那头等你继续说。"
+    },
+    {
+      "start": 275.88,
+      "end": 281.24,
+      "text": "你看着旧工牌，停了很久，没说出更难回答的那句话。"
+    }
+  ]
+}

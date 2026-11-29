@@ -43,6 +43,7 @@ description: 当用户主要需要建立工作台上下文、定位任务/知识
 | `uTools`、`桌面工具` | 按语义到 `business-repo/utools-superone`、`utools-bean-note` 或 `utools-bean-option` |
 | `carbon`、`uni-carbon-space` | `business-repo/uni-carbon-space`；开发流程内读取 Carbon 品牌 references，SVG 资产按需调用 `dev-flow-tools-svg-assets` |
 | `宣传片`、`功能演示视频`、`版本更新视频`、`产品视频` | 先定位产品仓与任务目录，再用 `dev-flow-tools-product-video` 制作；不因制作视频直接改业务代码 |
+| `SRT 白板动画`、`字幕转手绘视频`、`逐笔讲解视频` | 使用 `tools-srt-whiteboard-animation`；按字幕分镜生成区域手绘动画，按需走本机配音、同步字幕和音画合成 |
 | `OpenAPI`、`契约`、`frontend-contracts`、`DTO 同步` | `business-repo/frontend-contracts` |
 | `beannote`、`豆小匠 Note`、`理财自媒体`、`内容创作`、`选题池`、`文章复盘` | 内容主题进入 `task/beannote/topics/{主题编号}_主题/`，新主题按 `task/beannote/README.md` 的日期码加当日序号规则建题，旧目录保留原名；续写时按选题目录名绑定、自动改当前会话名；选题不登记开发任务。发布工具等日常代码需求进入 `task/archive/dev-flow/QAH2_beannote-daily/`，可复用代码随 `.agents/skills/bn-tools-*/scripts/` 管理，主题产物仍在 `task/beannote`。辅助编辑与长期写作规则维护统一走 `bn-tools-edit-flow`，排版走 `bn-tools-format-flow`，素材上传、草稿箱和按授权发布走 `bn-tools-publish-flow`；内容决策层 skill 已归档 |
 | 长期日常事项、持续跟进、非代码工作 | 先查 `task/daily/README.md` 与 `task/registry.md`，进入对应 `task/daily/{任务编号}_{slug}/`；小型连续开发可在 daily 上下文推进，专项项目可衍生或转入 `task/dev-flow/` 并互链 |

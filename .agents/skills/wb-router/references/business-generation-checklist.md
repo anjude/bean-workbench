@@ -19,7 +19,7 @@
 4. 命中 Superone 业务时，按阶段选择最小 skill 组合：
    - 所有业务开发需求统一进入 `dev-flow`，方案落任务目录 `plans/` 的独立文档，任务 README 建立索引；流程推进任务初始化、需求沟通、功能与系统设计、开发迭代、部署总结与交接。
    - 入口按改动范围从 references 按需读取：`00-plan/requirements.md`（需求理解）、`00-plan/design.md`（方案设计）、`01-backend/development.md`（领域 / 数据库 / API / 契约）、`02-frontend/development.md`（原型 / 数据 / 页面 / 品牌）、`03-delivery/verification-and-delivery.md`（整体验证）。由 `dev-flow` 单入口推进，不再组合触发阶段 skill。
-   - 独立能力使用工具层：`dev-flow-tools-repo`（多仓上下文、分支与部署）、`dev-flow-tools-db-query`（只读数据库）、`dev-flow-tools-svg-assets`（SVG 资产）、`dev-flow-tools-product-video`（产品视频）。
+   - 独立能力使用工具层：`dev-flow-tools-repo`（多仓上下文、分支与部署）、`dev-flow-tools-db-query`（只读数据库）、`dev-flow-tools-svg-assets`（SVG 资产）、`dev-flow-tools-product-video`（产品宣传视频）；通用 SRT 白板动画使用 `tools-srt-whiteboard-animation`。
    - 完整编号表见 `AGENTS.md`「当前 skill 编号表」。
 
 ## 子仓接入检查

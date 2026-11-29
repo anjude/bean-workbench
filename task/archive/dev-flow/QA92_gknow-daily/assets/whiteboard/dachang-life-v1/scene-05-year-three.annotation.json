@@ -1,0 +1,107 @@
+{
+  "sceneId": "scene-05-year-three",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "第三年：家庭压力与升到 P5",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "element-01",
+      "label": "父母老房待修",
+      "sequence": 1,
+      "narrativeRole": "屋顶拆修表现家庭的经济压力。",
+      "subtitle": "父亲的维修铺欠款，老房要翻修",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 30,
+        "width": 660,
+        "height": 380
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 300,
+        "durationMs": 9766,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          330,
+          38
+        ],
+        "end": [
+          330,
+          402
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-02",
+      "label": "主角核算并转账",
+      "sequence": 2,
+      "narrativeRole": "冷饭、计算器和手机表现主角计算结余并把钱转回家。",
+      "subtitle": "第三年，团队说要做到行业前百分之十五。父亲的维修铺欠款，老房要翻修，你把三年攒下的钱转回家。",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 300,
+        "width": 850,
+        "height": 640
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 10166,
+        "durationMs": 9766,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          425,
+          308
+        ],
+        "end": [
+          425,
+          932
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-03",
+      "label": "晋升庆祝",
+      "sequence": 3,
+      "narrativeRole": "右侧团队举杯和胸花表现主角升至 P5。",
+      "subtitle": "年会后，你升到 P5；负责人说，团队需要你的韧性。",
+      "type": "structure",
+      "region": {
+        "x": 850,
+        "y": 60,
+        "width": 822,
+        "height": 650
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 20032,
+        "durationMs": 9766,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1261,
+          68
+        ],
+        "end": [
+          1261,
+          702
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

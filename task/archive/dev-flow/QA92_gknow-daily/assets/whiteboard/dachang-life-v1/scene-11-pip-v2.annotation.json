@@ -1,0 +1,107 @@
+{
+  "sceneId": "scene-11-pip-v2",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "P7 未通过：改善计划与妻子对话",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "element-01",
+      "label": "评审与改善计划",
+      "sequence": 1,
+      "narrativeRole": "左侧主角面对评审小组，表现答辩未通过并进入改善计划。",
+      "subtitle": "P7 答辩没通过，你收到十周、十四项要求的改善计划。门禁、折扣和会议室权限逐项消失。",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 200,
+        "width": 800,
+        "height": 560
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 300,
+        "durationMs": 9766,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          400,
+          208
+        ],
+        "end": [
+          400,
+          752
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-02",
+      "label": "把邮件给妻子看",
+      "sequence": 2,
+      "narrativeRole": "上方分支里主角把邮件交给妻子，两人一起查看开支。",
+      "subtitle": "妻子问你怎么了：你可以把邮件给她看，两人一起重算家里的开支；",
+      "type": "structure",
+      "region": {
+        "x": 800,
+        "y": 0,
+        "width": 872,
+        "height": 470
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 10166,
+        "durationMs": 9766,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1236,
+          8
+        ],
+        "end": [
+          1236,
+          462
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-03",
+      "label": "扣下手机独自记账",
+      "sequence": 3,
+      "narrativeRole": "下方分支里主角扣下手机，妻子仍坐在桌边。",
+      "subtitle": "也可以说没事，把手机扣在桌上，继续独自记账。",
+      "type": "structure",
+      "region": {
+        "x": 800,
+        "y": 470,
+        "width": 872,
+        "height": 471
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 20032,
+        "durationMs": 9766,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1236,
+          478
+        ],
+        "end": [
+          1236,
+          933
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

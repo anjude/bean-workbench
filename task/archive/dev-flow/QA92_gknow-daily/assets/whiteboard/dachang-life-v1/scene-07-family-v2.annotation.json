@@ -1,0 +1,139 @@
+{
+  "sceneId": "scene-07-family-v2",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "身体提醒、借款与家庭支出",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "element-01",
+      "label": "体检与疼痛提醒",
+      "sequence": 1,
+      "narrativeRole": "左侧无字体检纸和颈腰不适轮廓表现身体提醒。",
+      "subtitle": "体检提醒你颈腰劳损，肝功能指标偏高。",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 470,
+        "height": 680
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 300,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          235,
+          8
+        ],
+        "end": [
+          235,
+          672
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-02",
+      "label": "老张借钱补首付",
+      "sequence": 2,
+      "narrativeRole": "中间老张递出钱袋，表现同事在买房时借钱相助。",
+      "subtitle": "后来你结婚买房，老张借钱帮你补首付。",
+      "type": "structure",
+      "region": {
+        "x": 400,
+        "y": 190,
+        "width": 730,
+        "height": 500
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 7700,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          765,
+          198
+        ],
+        "end": [
+          765,
+          682
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-03",
+      "label": "妻子、孩子与婴儿床",
+      "sequence": 3,
+      "narrativeRole": "右侧家庭成员表现结婚生子后的生活。",
+      "subtitle": "孩子出生后",
+      "type": "structure",
+      "region": {
+        "x": 1050,
+        "y": 0,
+        "width": 622,
+        "height": 600
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 15100,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1361,
+          8
+        ],
+        "end": [
+          1361,
+          592
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-04",
+      "label": "账单与公园票",
+      "sequence": 4,
+      "narrativeRole": "房屋钥匙、账单和未用的公园票表现固定支出及被工作挤掉的周末。",
+      "subtitle": "房贷每月一万二千六，幼儿园四千二。绩效是 B，答应孩子的公园一再改期。",
+      "type": "structure",
+      "region": {
+        "x": 580,
+        "y": 610,
+        "width": 1092,
+        "height": 331
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 22500,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1126,
+          618
+        ],
+        "end": [
+          1126,
+          933
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

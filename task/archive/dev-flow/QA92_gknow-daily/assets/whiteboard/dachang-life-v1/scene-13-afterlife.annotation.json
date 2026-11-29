@@ -1,0 +1,139 @@
+{
+  "sceneId": "scene-13-afterlife",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "离职后：堂弟问计算机专业",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "element-01",
+      "label": "来电与旧工牌",
+      "sequence": 1,
+      "narrativeRole": "茶几上的手机来电和旧工牌引出堂弟的电话。",
+      "subtitle": "堂弟问，计算机专业还值得报吗？",
+      "type": "structure",
+      "region": {
+        "x": 580,
+        "y": 600,
+        "width": 680,
+        "height": 310
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 300,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          920,
+          608
+        ],
+        "end": [
+          920,
+          902
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-02",
+      "label": "堂弟等待回答",
+      "sequence": 2,
+      "narrativeRole": "右侧年轻人拿着大学申请材料，等待主角给建议。",
+      "subtitle": "你说，当然可以学，进大厂也确实能挣钱。电话那头等你继续说。",
+      "type": "structure",
+      "region": {
+        "x": 1260,
+        "y": 40,
+        "width": 412,
+        "height": 890
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 7700,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1466,
+          48
+        ],
+        "end": [
+          1466,
+          922
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-03",
+      "label": "孩子与上午阳光",
+      "sequence": 3,
+      "narrativeRole": "孩子在晨光里活动，把堂弟的问题放回离职后的家庭日常。",
+      "subtitle": "你说，当然可以学，进大厂也确实能挣钱。",
+      "type": "structure",
+      "region": {
+        "x": 650,
+        "y": 0,
+        "width": 610,
+        "height": 600
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 15100,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          955,
+          8
+        ],
+        "end": [
+          955,
+          592
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-04",
+      "label": "主角停顿",
+      "sequence": 4,
+      "narrativeRole": "左侧主角看着旧工牌，停下来思考没有说出口的话。",
+      "subtitle": "你看着旧工牌，停了很久，没说出更难回答的那句话。",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 200,
+        "width": 650,
+        "height": 741
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 22500,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          325,
+          208
+        ],
+        "end": [
+          325,
+          933
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

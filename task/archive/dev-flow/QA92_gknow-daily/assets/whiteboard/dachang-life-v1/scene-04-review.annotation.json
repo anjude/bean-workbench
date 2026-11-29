@@ -1,0 +1,139 @@
+{
+  "sceneId": "scene-04-review",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "storyBasis": "绩效回顾：问题恢复、C 与成果归属",
+  "sceneDurationMs": 30000,
+  "elements": [
+    {
+      "id": "element-01",
+      "label": "按期交付的日历",
+      "sequence": 1,
+      "narrativeRole": "日历由少量勾选变为排满，代表下一轮活动顺利上线、需求仍在增加。",
+      "subtitle": "下一周，队列没有再堆，客服也没收到同类投诉。",
+      "type": "structure",
+      "region": {
+        "x": 990,
+        "y": 80,
+        "width": 660,
+        "height": 260
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 300,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1320,
+          88
+        ],
+        "end": [
+          1320,
+          332
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-02",
+      "label": "早会回应与主角",
+      "sequence": 2,
+      "narrativeRole": "空白对话框表现负责人对两种回应的不同反馈；主角在对话后继续承担工作。",
+      "subtitle": "早会上，先认领会得到表扬，也可能被提醒要有 owner 意识；两种回应最后都把更多链路交给你。",
+      "type": "structure",
+      "region": {
+        "x": 0,
+        "y": 40,
+        "width": 500,
+        "height": 890
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 7700,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          250,
+          48
+        ],
+        "end": [
+          250,
+          922
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-03",
+      "label": "半年绩效结果",
+      "sequence": 3,
+      "narrativeRole": "中央绩效纸上的灰点表现 C 绩效。",
+      "subtitle": "半年绩效是 C",
+      "type": "structure",
+      "region": {
+        "x": 520,
+        "y": 20,
+        "width": 390,
+        "height": 410
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 15100,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          715,
+          28
+        ],
+        "end": [
+          715,
+          422
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "element-04",
+      "label": "优化方案并入同事项目",
+      "sequence": 4,
+      "narrativeRole": "同事把文件夹中的方案拿走，主角伸手却没有取回。",
+      "subtitle": "你的优化方案被并进同事项目，他拿了 A。",
+      "type": "structure",
+      "region": {
+        "x": 930,
+        "y": 360,
+        "width": 742,
+        "height": 570
+      },
+      "reveal": {
+        "direction": "top_to_bottom",
+        "startMs": 22500,
+        "durationMs": 7300,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1301,
+          368
+        ],
+        "end": [
+          1301,
+          922
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}
