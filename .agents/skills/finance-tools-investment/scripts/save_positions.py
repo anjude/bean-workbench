@@ -4,6 +4,7 @@
 import argparse
 import fcntl
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -31,6 +32,18 @@ def main():
                 raise ValueError("持仓快照早于当前 manifest")
             if current["account"] != incoming["account"]:
                 raise ValueError("持仓同步不能同时改写账户参数")
+            saved_at = datetime.now(timezone.utc)
+            for symbol, holding in incoming["holdings"].items():
+                previous = current.get("holdings", {}).get(symbol, {})
+                cache = dict(previous.get("iv_cache", {}))
+                for contract, entry in holding.get("iv_cache", {}).items():
+                    entry_as_of = instant(entry["as_of"], "iv_cache.as_of")
+                    if entry_as_of > saved_at:
+                        raise ValueError("IV 时点晚于写入时间")
+                    older = cache.get(contract)
+                    if older is None or entry_as_of >= instant(older["as_of"], "iv_cache.as_of"):
+                        cache[contract] = entry
+                holding["iv_cache"] = cache
             content = json.dumps(incoming, ensure_ascii=False, indent=2) + "\n"
             write_private(archive, content)
             write_private(manifest, content)

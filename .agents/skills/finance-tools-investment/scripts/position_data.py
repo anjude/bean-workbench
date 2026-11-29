@@ -88,6 +88,20 @@ def portfolio_positions(data):
             text_required(price["source"], "underlying_price.source")
             if price.get("as_of") is not None:
                 instant(price["as_of"], "underlying_price.as_of")
+        cache = holding.get("iv_cache", {})
+        if not isinstance(cache, dict):
+            raise InputError("iv_cache 必须为对象")
+        for contract, entry in cache.items():
+            expiry, right, strike = contract.split("|")
+            date.fromisoformat(expiry)
+            strike_value = number(strike, "iv_cache.strike", positive=True)
+            if right not in ("P", "C") or strike != format(strike_value.normalize(), "f"):
+                raise InputError("iv_cache 合约键格式无效")
+            if not isinstance(entry, dict) or type(entry.get("iv")) not in (int, float):
+                raise InputError("iv_cache.iv 必须为数字")
+            number(entry["iv"], "iv_cache.iv", positive=True)
+            instant(entry.get("as_of"), "iv_cache.as_of")
+            text_required(entry.get("source"), "iv_cache.source")
         stock = holding.get("stock")
         for position, asset in [(stock, "stock")] + [(p, "option") for p in holding["options"]]:
             if asset == "stock" and position is None:

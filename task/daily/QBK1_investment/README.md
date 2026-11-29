@@ -14,7 +14,7 @@
 | `private/logs/` | 日期命名的成交记录和每日持仓快照。 |
 | `private/reports/` | 正式日报，按上海日期命名，同日更新为最新完整版本。 |
 
-以上本机文件均由 Git 忽略。日报每晚上海时间 22:00 运行。按[日报模板](../../../.agents/skills/finance-tools-investment/references/日报模板.md)只输出一张已核实的仓位表，未知字段填 `-`。会话和归档使用同一张表。每日同时只读查询最近一周的实际成交，按成交 ID 去重补入 `private/logs/`。计算入口见[Skill 脚本](../../../.agents/skills/finance-tools-investment/scripts/README.md)。
+以上本机文件均由 Git 忽略。日报每晚上海时间 22:50 运行。按[日报模板](../../../.agents/skills/finance-tools-investment/references/日报模板.md)依次展示本周滚仓、未来事件和投资故事，未知字段填 `-`。会话和归档使用同一份正文。每日同时只读查询最近一周的实际成交，按成交 ID 去重补入 `private/logs/`。计算入口见[Skill 脚本](../../../.agents/skills/finance-tools-investment/scripts/README.md)。
 
 投资授权和档位分别见[规则卡](plans/投资授权与账户规则卡.md)与 `private/<标的>.md`。
 
