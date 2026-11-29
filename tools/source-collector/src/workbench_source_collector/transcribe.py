@@ -1,4 +1,4 @@
-"""ASR 模型注册表与统一转写结果契约；各推理库由适配器隔离。"""
+"""本机 ASR、强制对齐和 TTS 模型注册与校验；推理接口按能力隔离。"""
 import hashlib
 import importlib
 import importlib.util
@@ -46,18 +46,20 @@ def resolve_model(model=None):
         aliases = {entry["repo_id"]: key for key, entry in catalog.items()}
         model = aliases.get(model, model)
     if model not in catalog:
-        raise ValueError("未知 ASR 模型 {!r}，可选：{}".format(model, ", ".join(catalog)))
+        raise ValueError("未知本机模型 {!r}，可选：{}".format(model, ", ".join(catalog)))
     return model, catalog[model]
 
 
-def model_root():
-    override = os.environ.get("HR_MODEL_CACHE_DIR")
-    return Path(override).expanduser() if override else workbench_root() / ".agents/local-config/models/asr"
+def model_root(spec=None):
+    is_tts = isinstance(spec, dict) and spec.get("role") == "tts"
+    override = os.environ.get("HR_TTS_MODEL_CACHE_DIR") if is_tts else os.environ.get("HR_MODEL_CACHE_DIR")
+    category = "tts" if is_tts else "asr"
+    return Path(override).expanduser() if override else workbench_root() / ".agents/local-config/models" / category
 
 
 def model_path(model=None):
     model_id, spec = resolve_model(model)
-    return model_root() / model_id / spec["revision"]
+    return model_root(spec) / model_id / spec["revision"]
 
 
 def verify_model(model=None, path=None):
@@ -65,14 +67,22 @@ def verify_model(model=None, path=None):
     root = Path(path or model_path(model_id))
     if not root.is_dir():
         return False
-    weight = root / spec["weight_file"]
-    if not weight.is_file() or weight.stat().st_size != spec["weight_bytes"]:
-        return False
-    digest = hashlib.sha256()
-    with weight.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(8 * 1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest() == spec["weight_sha256"]
+    weights = [{
+        "weight_file": spec["weight_file"],
+        "weight_bytes": spec["weight_bytes"],
+        "weight_sha256": spec["weight_sha256"],
+    }] + spec.get("additional_weights", [])
+    for item in weights:
+        weight = root / item["weight_file"]
+        if not weight.is_file() or weight.stat().st_size != item["weight_bytes"]:
+            return False
+        digest = hashlib.sha256()
+        with weight.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(8 * 1024 * 1024), b""):
+                digest.update(chunk)
+        if digest.hexdigest() != item["weight_sha256"]:
+            return False
+    return True
 
 
 def download_model(model=None):
@@ -210,6 +220,8 @@ def list_models():
 
 def transcribe(audio_path, model=None, language=None):
     model_id, spec = resolve_model(model)
+    if spec.get("role") == "tts":
+        raise ValueError("TTS 模型不能用于语音转写：{}".format(model_id))
     if not available(model_id):
         raise RuntimeError("未安装 {} 推理依赖；请按 tools/source-collector/README.md 重建 ASR 环境".format(spec["engine"]))
     checkpoint = download_model(model_id)

@@ -23,7 +23,7 @@ def main():
     download = sub.add_parser("download-video", help="下载 yt-dlp 可访问的公开视频文件")
     download.add_argument("url", help="单个公开视频链接")
     download.add_argument("--output-dir", required=True, help="视频保存目录")
-    models = sub.add_parser("models", help="查看、下载与校验本机 ASR/时间轴模型")
+    models = sub.add_parser("models", help="查看、下载与校验本机 ASR、TTS 和时间轴模型")
     models.add_argument("action", choices=["list", "download"])
     models.add_argument("model_id", nargs="?")
     sub.add_parser("jobs", help="查看本机采集任务")

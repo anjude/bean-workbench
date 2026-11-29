@@ -21,6 +21,7 @@ hr collect import-zip '/绝对路径/插件导出.zip'
 hr models list
 hr models download qwen3-asr-1.7b-8bit
 hr models download qwen3-forced-aligner-0.6b-8bit
+hr models download qwen3-tts-12hz-1.7b-customvoice-8bit
 ```
 
 中文 B 站推荐步骤：先运行一次 `hr models list`，确认 Qwen3-ASR 和 Qwen3-ForcedAligner 都显示 `installed: true`；再执行 `hr collect bilibili <BV号或链接>`。命令会同步运行至完成。有平台字幕时优先保存平台字幕；无可用字幕时，才运行本机 ASR 和强制对齐。再次执行同一视频会重新采集，并覆盖同一来源包中的 `source.json`、`字幕.srt` 和 `正文.txt`；如果该视频已有任务正在排队或执行，会返回“采集任务正在执行”，不会重复启动。机器字幕仍需人工复核。
@@ -80,11 +81,12 @@ python3.12 -m venv .venv-asr
 | Python 工具 | `tools/source-collector/` | `HR_SOURCE_COLLECTOR_DIR` |
 | 轻量来源包 | 工作台 `source/collected/` | `HR_SOURCE_DIR` |
 | SQLite、媒体上传/下载、音频及迁移临时数据 | 工作台 `.agents/local-config/source-collector/` | `HR_COLLECTOR_DATA_DIR` |
-| ASR 模型权重 | 工作台 `.agents/local-config/models/asr/{模型 ID}/{revision}/` | `HR_MODEL_CACHE_DIR` |
+| ASR / 对齐模型权重 | 工作台 `.agents/local-config/models/asr/{模型 ID}/{revision}/` | `HR_MODEL_CACHE_DIR` |
+| TTS 模型权重 | 工作台 `.agents/local-config/models/tts/{模型 ID}/{revision}/` | `HR_TTS_MODEL_CACHE_DIR` |
 | YouTube 登录 Cookie 文件 | 默认不读取 | `HR_YOUTUBE_COOKIES_FILE` |
 | XHS-Downloader Python | `tools/xhs-research/XHS-Downloader/.venv/bin/python` | `HR_XHS_DOWNLOADER_PYTHON` |
 
-来源包、运行数据、虚拟环境和模型权重均被 Git 忽略。模型目录按 ID 与精确修订号隔离。下载时从 Hugging Face Hub 的固定 revision 获取文件，并核对权重大小和 SHA-256；校验失败不会进入转写。`HR_MODEL_CACHE_DIR` 可把权重放到其他磁盘。设置 `HR_COLLECTOR_DATA_DIR` 时，未指定 `HR_SOURCE_DIR` 的来源包会进入该数据目录的 `inbox/`，便于隔离运行。旧的 `BEANNOTE_DATA_DIR` 和 `BEANNOTE_YOUTUBE_COOKIES_FILE` 暂作为兼容别名。
+来源包、运行数据、虚拟环境和模型权重均被 Git 忽略。模型目录按 ID 与精确修订号隔离。下载时从 Hugging Face Hub 的固定 revision 获取文件，并核对注册表中的每个权重文件大小和 SHA-256；校验失败时不把模型报告为已安装。`HR_MODEL_CACHE_DIR` 可调整 ASR/对齐模型位置，`HR_TTS_MODEL_CACHE_DIR` 可单独调整 TTS 模型位置。设置 `HR_COLLECTOR_DATA_DIR` 时，未指定 `HR_SOURCE_DIR` 的来源包会进入该数据目录的 `inbox/`，便于隔离运行。旧的 `BEANNOTE_DATA_DIR` 和 `BEANNOTE_YOUTUBE_COOKIES_FILE` 暂作为兼容别名。
 
 YouTube 要求登录验证时，使用自己导出的 Netscape Cookie 文件重试：
 
@@ -92,7 +94,7 @@ YouTube 要求登录验证时，使用自己导出的 Netscape Cookie 文件重�
 HR_YOUTUBE_COOKIES_FILE='/私有目录/youtube-cookies.txt' hr collect youtube qU3fmidNbJE --retry
 ```
 
-## ASR 模型清单与重建
+## 本机语音模型清单与重建
 
 模型定义集中在 [`model-catalog.json`](src/workbench_source_collector/model-catalog.json)，包括推理引擎、模型仓库、不可变 revision、权重文件大小和 SHA-256。模型 ID 与 Hugging Face repo ID 都可用于 `--model`；默认 ID 为 `qwen3-asr-1.7b-8bit`。`HR_ASR_MODEL` 可覆盖默认值。`hr models list` 显示本机模型校验状态，`hr models download <模型 ID>` 下载并核验模型。无需把大模型文件复制进项目或提交 Git。
 
@@ -104,6 +106,7 @@ HR_YOUTUBE_COOKIES_FILE='/私有目录/youtube-cookies.txt' hr collect youtube q
 | `qwen3-forced-aligner-0.6b-8bit` | [mlx-community/Qwen3-ForcedAligner-0.6B-8bit](https://huggingface.co/mlx-community/Qwen3-ForcedAligner-0.6B-8bit/tree/0e1a68e91d815300c7c9754b2a7639378b23db15) | `0e1a68e91d815300c7c9754b2a7639378b23db15` | `model.safetensors`（1,271,924,386 bytes） | `be19ef8ac4326d032e7673342930b14c2df30bd68c1632493b0f563e30829f91` | Qwen 转写后的强制对齐；逐词/汉字时间，单次音频最长 5 分钟 |
 | `whisper-large-v3-turbo` | [mlx-community/whisper-large-v3-turbo](https://huggingface.co/mlx-community/whisper-large-v3-turbo/tree/a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb) | `a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb` | `weights.safetensors`（1,613,977,612 bytes） | `951ed3fc1203e6a62467abb2144a96ce7eafca8fa77e3704fdb8635ff3e7f8a6` | Whisper 备选；模型分段时间 |
 | `whisper-tiny` | [mlx-community/whisper-tiny](https://huggingface.co/mlx-community/whisper-tiny/tree/78c52ab98ca87f570bc57ad852e15ef7060f9f76) | `78c52ab98ca87f570bc57ad852e15ef7060f9f76` | `weights.npz`（74,418,182 bytes） | `d5a3b8671ac7aab11a2c9d0f16e7da94bad5500d785856f438c6bd44c3723944` | 小模型链路诊断；不建议作为正式正文 |
+| `qwen3-tts-12hz-1.7b-customvoice-8bit` | [mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit/tree/5d990f57f12c80ea011372eb1a5eec60ecc66d41) | `5d990f57f12c80ea011372eb1a5eec60ecc66d41` | `model.safetensors`（2,393,308,931 bytes）; `speech_tokenizer/model.safetensors`（682,293,092 bytes） | `b696f4bf45f54497b6de758981e76f1410bd68af05a657477dee466b0202df1a`; `836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258` | 本机普通话预设音色合成；默认 `Uncle_Fu` |
 
 以上 revision 和摘要值是重建依据；更新模型时应先更新注册表与此表，再做一轮转写验证。ASR extras 固定 Python 依赖版本，要求 Apple Silicon macOS、Python 3.10+ 和 FFmpeg。从新克隆的工作台仓库根目录执行：
 
@@ -116,10 +119,11 @@ cd ../..
 make install
 hr models download qwen3-asr-1.7b-8bit
 hr models download qwen3-forced-aligner-0.6b-8bit
+hr models download qwen3-tts-12hz-1.7b-customvoice-8bit
 hr models list
 ```
 
-按需把下载命令中的模型 ID 替换成 Whisper 模型。也可以在工作台根目录设置 `HR_MODEL_CACHE_DIR` 指向容量充足的本机磁盘。Qwen 的样本对比记录见任务 `task/archive/dev-flow/QAO3_beannote-source-collector/process/03-本地模型对比.md`；目前优先依据中文样本抽查选择默认模型，不能据此宣称跨语言或所有场景的普遍准确性。
+按需把下载命令中的 ASR 模型 ID 替换成 Whisper 模型。TTS 与 ASR/ForcedAligner 共用 `mlx-audio` 运行依赖，但推理完全在本机执行。也可以把 `HR_MODEL_CACHE_DIR` 或 `HR_TTS_MODEL_CACHE_DIR` 指向容量充足的本机磁盘。Qwen ASR 的样本对比记录见任务 `task/archive/dev-flow/QAO3_beannote-source-collector/process/03-本地模型对比.md`；目前优先依据中文样本抽查选择默认模型，不能据此宣称跨语言或所有场景的普遍准确性。
 
 ## 数据迁移
 
@@ -129,7 +133,7 @@ hr models list
 .venv-asr/bin/hr-source migrate-legacy --from-dir '/旧数据目录'
 ```
 
-已有新任务库、目标冲突或旧任务处理中会拒绝迁移，不覆盖新旧数据。当前代码和环境只维护在 `tools/source-collector/`；模型统一缓存位于 `.agents/local-config/models/asr/`，具体来源和重建步骤见上文。
+已有新任务库、目标冲突或旧任务处理中会拒绝迁移，不覆盖新旧数据。当前代码和环境只维护在 `tools/source-collector/`；ASR/对齐与 TTS 模型分别缓存于 `.agents/local-config/models/asr/` 和 `.agents/local-config/models/tts/`，具体来源和重建步骤见上文。
 
 ## 业务消费
 

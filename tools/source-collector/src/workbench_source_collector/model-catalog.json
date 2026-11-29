@@ -1,6 +1,28 @@
 {
   "catalog_version": 1,
   "models": {
+    "qwen3-tts-12hz-1.7b-customvoice-8bit": {
+      "display_name": "Qwen3-TTS 1.7B CustomVoice 8-bit（普通话旁白）",
+      "role": "tts",
+      "engine": "mlx-audio-tts",
+      "engine_module": "mlx_audio.tts.utils",
+      "repo_id": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit",
+      "revision": "5d990f57f12c80ea011372eb1a5eec60ecc66d41",
+      "weight_file": "model.safetensors",
+      "weight_bytes": 2393308931,
+      "weight_sha256": "b696f4bf45f54497b6de758981e76f1410bd68af05a657477dee466b0202df1a",
+      "additional_weights": [
+        {
+          "weight_file": "speech_tokenizer/model.safetensors",
+          "weight_bytes": 682293092,
+          "weight_sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+        }
+      ],
+      "timestamp_quality": "not_applicable",
+      "default_speaker": "Uncle_Fu",
+      "default_language": "Chinese",
+      "default_instruction": "用平稳、克制、清晰的普通话叙述，像现实题材纪录片旁白；语速自然，重点处适度停顿，不夸张煽情。"
+    },
     "qwen3-forced-aligner-0.6b-8bit": {
       "display_name": "Qwen3-ForcedAligner 0.6B 8-bit（中文精确时间轴）",
       "role": "aligner",
