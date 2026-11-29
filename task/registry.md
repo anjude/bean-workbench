@@ -6,7 +6,7 @@
 
 | 任务 | 目录 | 资源范围 | 状态 |
 | -- | -- | -- | -- |
-| QBK1 投资日常 | `task/daily/QBK1_investment/` | 使用 `finance-tools-investment`，维护仓位、估值档位和权利金流水 | 美股日报每天上海时间 22:00 |
+| QBK1 投资日常 | `task/daily/QBK1_investment/` | 使用 `finance-tools-investment`，维护仓位、估值档位和权利金流水 | 美股日报每天上海时间 22:50 |
 | QAQ1 健身与睡眠日常 | `task/daily/QAQ1_health-sleep-sell-put/` | 训练、睡眠与恢复 | 保留训练提醒和训练打卡 |
 | QB81 鹅懂个啥日常 | `task/daily/QB81_gknow/` | `business-repo/uni-gknow` 的日常反馈、体验优化、缺陷修复与维护 | 功能埋点首版已实现，test 库已建表，待部署与微信端对账 |
 | QBF1 鹅懂个啥内容维护 | `task/daily/QBF1_gknow-content-maintenance/` | `business-repo/uni-gknow` 的测试、副本内容、素材备份、环境配置与预览记录 | 任务已建立，待指定维护对象 |
@@ -28,6 +28,7 @@
 | 鹅懂个啥公司副本 | `task/dev-flow/QB11_gknow-company-copy/` | `business-repo/uni-gknow`（复用现有副本组件讲述真实公司特殊事件；候选清单已整理，首发选题待确认） | 进行中（任务已建立） |
 | 鹅懂个啥「大鹅快划」双人小游戏 | `task/dev-flow/QBG1_gknow-goose-dash/` | `business-repo/uni-gknow`（五赛道队伍对抗，机器人练习与好友对战，现新增独立 Three.js 分包试玩入口） | 保持 v10 房间可续用；非房主只有准备操作，房主只有开始操作（对手准备后可开始）；缺失准备名单按未准备初始化；待类型检查、小程序构建和双客户端微信验收 |
 | 鹅的默契大作战优化 | `task/dev-flow/QBJ1_gknow-matching-game/` | `business-repo/uni-gknow`「鹅懂个啥」小程序；与 `task/daily/QB81_gknow/` 日常上下文关联 | 通过规则与热选项已实现并构建通过，待微信双客户端验收 |
+| 豆流便签小程序开发 | `task/dev-flow/QBQ1_douliu-notes-miniprogram/` | `business-repo/uni-superone`（豆流便签微信小程序检查清单执行页） | 进行中：按钮已在微信开发者工具显示；点击保存与执行记录需用测试清单继续验收 |
 
 ## 冷任务
 
@@ -38,7 +39,7 @@
 
 | 任务 | 归档目录 | 资源范围 | 归档时状态 |
 | -- | -- | -- | -- |
-| 本机微信聊天读取与总结 | `task/archive/dev-flow/QAV2_wechat-local-chat/` | `wb-wechat-local`、本机微信数据源、指定群聊/联系人/关键词和时间范围的只读查询 | 流程已建立；首次本机读取器准备待完成 |
+| 本机微信聊天读取与总结 | `task/archive/dev-flow/QAV2_wechat-local-chat/` | `wb-wechat-local`、本机微信数据源、指定群聊/联系人/关键词和时间范围的只读查询 | 本机读取器已配置；部分消息分片密钥仍待补齐 |
 | Superone 多仓规则完善      | `task/archive/dev-flow/Q6E1_superone-workbench-migration/` | `business-repo/` 路由、Superone skills、协议仓路径、知识库索引                                                     | 进行中 |
 | uni-carbon-space 接入  | `task/archive/dev-flow/Q6E2_uni-carbon-space-onboarding/`  | `business-repo/uni-carbon-space`、uni 路由、品牌特化 skill、知识库索引                                            | 进行中 |
 | beannote 日常维护 | `task/archive/dev-flow/QAH2_beannote-daily/` | `task/beannote` 主题与 `.agents/skills/bn-tools-*` 辅助编辑、排版、发布工具维护 | 进行中 |
@@ -86,6 +87,7 @@
 - 提到 `backend-superone`、`uni-carbon-space` 的需求改动：先走 `dev-flow`；按需读取需求、设计、后端、前端、验证 references，方案落任务目录 `plans/` 下的独立文档，并由任务 README 索引。
 - 提到 `superone` 的分支推进、项目约定、命令速查：走 `dev-flow-tools-repo`；数据库只读排查走 `dev-flow-tools-db-query`。
 - 提到软件产品介绍片、功能样片、版本更新宣传片：先定位产品仓与任务目录，再走 `dev-flow-tools-product-video`。
+- 提到把 SRT 字幕转成白板手绘动画、逐笔讲解视频：使用 `tools-srt-whiteboard-animation`；成片默认没有字幕叠字或音轨。
 - 提到 `superone`：优先查看 `business-repo/` 下的相关业务仓，再结合具体需求选择后端、前端或协议仓。
 - 提到 Superone MCP 客户端安装、扫码授权或私有 Skill 同步：使用 `superone-mcp-install`；服务端开发走 `task/dev-flow/QB71_backend-superone-mcp/`。
 - 用户以「so」唤起，或要求通过 Superone MCP 上传 Skill、查询近期任务、创建或执行清单：使用 `tools-superone`；上传前先查同名 Skill，更新必须明确授权。

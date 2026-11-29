@@ -83,3 +83,11 @@
 ## 微信开放文档 Skill
 
 从 SkillHub 安装 `@tencent-adm/weixin-docs`，在工作台规范化为 `tools-weixin-docs`提供微信生态官方文档只读检索，并在 `wb-router` 中添加路由。Skill 附带 `wxdoc.mjs` 作为 MCP 不可用时的只读命令行入口；不需要 API Key。安装与审阅见 `process/23-微信开放文档Skill安装.md`。
+
+## 小红书单篇图文与评论采集
+
+新增 `tools/xhs-research/xhs_study.py`，从单篇分享链接调用 MediaCrawler，默认最多采集 200 条一级评论、可访问的二级回复和笔记配图；按次隔离结果，并过滤昵称、用户 ID 与分享令牌。遇到登录验证、验证码或访问限制即停。规则与静态审阅见 `process/24-小红书单篇采集脚本.md`。
+
+## 默认通俗表达
+
+Codex 默认用通俗中文先说结论和动作，必要时顺手解释专业词；用户追问或要求深入时再展开背景与原理。规则写入工作台 `AGENTS.md`，过程见 `process/25-默认通俗表达.md`。

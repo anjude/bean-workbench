@@ -15,6 +15,21 @@
       "internalSlug": "weixin-docs",
       "publicSlug": "weixin-docs",
       "installDir": "/Users/bean/workspace/bean-workbench/.agents/skills/tools-weixin-docs"
+    },
+    "@user_ab5ae6ee/unclecheng-reduce-ai-perception": {
+      "name": "一键去AI味工具",
+      "zip_url": "https://api.skillhub.cn/api/v1/download?slug=unclecheng-reduce-ai-perception&namespace=user_ab5ae6ee",
+      "source": "community",
+      "version": "1.0.8",
+      "namespace": {
+        "canonicalName": "@user_ab5ae6ee/unclecheng-reduce-ai-perception",
+        "displayName": "user_ab5ae6ee",
+        "handle": "user_ab5ae6ee",
+        "publicSlug": "unclecheng-reduce-ai-perception"
+      },
+      "internalSlug": "unclecheng-reduce-ai-perception",
+      "publicSlug": "unclecheng-reduce-ai-perception",
+      "installDir": "/Users/bean/workspace/bean-workbench/.agents/skills/tools-natural-writing"
     }
   }
 }
