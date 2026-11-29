@@ -85,6 +85,7 @@ business-repo/uni-superone-backup/
 
 # Python 临时产物
 __pycache__/
+/tools/xhs-research/data/
 *.py[cod]
 .pytest_cache/
 
