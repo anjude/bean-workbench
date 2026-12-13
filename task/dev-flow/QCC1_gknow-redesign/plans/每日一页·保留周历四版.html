@@ -1,0 +1,156 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>鹅懂个啥 · 保留周历 · 分享入口四版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ecebe7;color:#38372f;font:14px/1.5 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif}button,input{font:inherit;color:inherit;border:0;background:none;padding:0}button{cursor:pointer}button:focus-visible{outline:2px solid #a05924}button:active{opacity:.65}svg{display:block;width:1.35em;height:1.35em;flex:none}h1,h2,p{margin:0}
+main{max-width:1610px;padding:22px 2.6vw;margin:auto}header,nav,.bar,.brand,.line,.foot,.cost,.row,.caption,.action,.week,.switch,.heading,.title,.quick,.chip,.datebar{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:20px;letter-spacing:-.6px}header{flex-wrap:wrap;gap:12px;padding-bottom:18px;border-bottom:1px solid #d6d3c9}nav{gap:4px;flex-wrap:wrap}nav button,.sizes button{border-radius:24px;padding:7px 13px;font-size:13px}button[aria-pressed=true]{background:#393931;color:white}.bar{margin:13px 0 18px;color:#6d6a61;font-size:13px;flex-wrap:wrap;gap:8px}.sizes{display:flex;gap:3px}.sizes button{padding:4px 10px;border:1px solid #d4d0c5}.sizes button[aria-pressed=true]{background:white;color:#38372f;border-color:#aaa596}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6vw;justify-content:center}
+.unit{width:100%;max-width:var(--width,390px);margin:auto;container-type:inline-size}
+.caption{padding:0 4px 12px;font-size:15px}.caption i{font:italic 17px Georgia;color:#92877b;margin-right:8px}.caption button{font-size:12px;color:#776d60}
+.screen{height:var(--height,210cqw);display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;position:relative;padding:0 5.5cqw 4.5cqw;background:#fcf9f0;border-radius:7cqw;box-shadow:0 2px 7px #44392408;--ink:#38372f;--soft:#ffe2b9;--tone:#985423;--muted:#786e60;--rule:#e6ddcc;font-size:4cqw}
+.screen>*{flex-shrink:0}.heading{padding:5.7cqw 0 4cqw}.brand{justify-content:start;font-weight:720;font-size:5cqw;letter-spacing:-.2cqw;gap:1.4cqw}.brand svg{width:6cqw;height:6cqw}.capsule{border:1px solid #dcd8cc;width:21cqw;height:7.4cqw;border-radius:8cqw;display:flex;align-items:center;justify-content:space-evenly;background:#ffffff61}.capsule b{letter-spacing:.4cqw;font-size:3.6cqw;line-height:1}.capsule i{border-left:1px solid #dbd7ce;height:4cqw}.capsule em{width:3.7cqw;height:3.7cqw;border:.45cqw solid;border-radius:50%;display:grid;place-items:center}.capsule em:after{content:'';width:1.4cqw;height:1.4cqw;background:currentColor;border-radius:50%}
+.line,.datebar{font-size:3.6cqw;color:var(--muted);min-height:9cqw}.action,.chip{justify-content:center;gap:1.2cqw;min-height:9cqw;white-space:nowrap}.action svg{color:var(--tone)}.line .action{font-weight:520}
+.paper{position:relative;margin:5.2cqw 0 2cqw;padding:6cqw 5cqw 5cqw;border:1px solid #e8dfcd;border-radius:1cqw;background:linear-gradient(#866d4110 1px,transparent 1px),linear-gradient(90deg,#866d4110 1px,transparent 1px),#fffdf6;background-size:4.8cqw 4.8cqw;box-shadow:0 .6cqw #e8e1d4;transform:rotate(-.65deg);display:flex;align-items:flex-start;flex-direction:column;justify-content:space-between;min-height:54cqw;gap:3cqw;width:100%;text-align:left}
+.paper:before{content:'';position:absolute;width:22cqw;height:5.6cqw;top:-2.9cqw;left:37%;background:repeating-linear-gradient(90deg,#f2cd8e99 0 2px,#f2d39695 2px 4px);transform:rotate(5deg)}
+.paper .bird{position:absolute;bottom:1.5cqw;right:1.5cqw;width:25cqw;height:27cqw}
+.kicker,.title{font-weight:600;color:var(--tone);font-size:3.7cqw;letter-spacing:.1cqw}
+.question{font:700 5.45cqw/1.45 'Songti SC',STSong,serif;letter-spacing:-.19cqw;width:72%;text-wrap:pretty}
+.chip{border-radius:12cqw;background:var(--soft);color:#673b1d;font-size:3.8cqw;font-weight:600;padding:2.3cqw 4cqw;max-width:67%;white-space:normal}
+.week{margin:3.6cqw 0 .6cqw}.week button{width:10cqw;height:10.5cqw;position:relative;display:grid;place-items:center;font-size:3.6cqw}.week span{width:7.6cqw;height:7.6cqw;display:grid;place-items:center}.week .on span{border:1.5px solid var(--tone);border-radius:55% 45% 50% 45%;color:var(--tone);font-weight:bold}.week .done:after{content:'';position:absolute;background:#b87236;height:1cqw;width:1cqw;border-radius:100%;bottom:-.3cqw}.week .action{color:var(--tone)}
+.cost,.row{border-bottom:1px solid var(--rule);width:100%;text-align:left}.cost{min-height:16cqw;font-weight:650;font-size:4.5cqw;margin-top:2cqw}.cost span,.highlight{background:linear-gradient(transparent 56%,var(--soft) 56%);padding:0 .6cqw}.cost svg{color:var(--tone)}
+.row{gap:3.5cqw;min-height:18cqw;padding:2cqw 0}.row>svg:first-child{width:9cqw;height:9cqw}.row div{flex:1}.row strong{font-size:4.45cqw;font-weight:620}.row small{display:block;color:var(--muted);font-size:3.45cqw;margin-top:.4cqw}.row>svg:last-child{width:4cqw;color:#938877}
+.foot{font-size:3.6cqw;color:#675b49;padding-top:4cqw;margin-top:auto}.foot .action{min-height:10cqw}.foot svg{width:5.1cqw;height:5.1cqw}
+.single#grid{display:block}.single .unit{margin:auto}.note{color:#746c60;margin:20px 0;font-size:12px}
+dialog{color:#38372f;border:0;width:min(90vw,375px);border-radius:21px;padding:23px;background:#fffdf7;box-shadow:0 12px 60px #30271c30;max-height:85dvh}dialog::backdrop{background:#25231e60}dialog .title{font-size:14px;margin-bottom:17px}dialog .title button{font-size:22px;line-height:1}dialog .bird{width:90px;height:96px}dialog h2{font-size:21px;margin-bottom:18px}dialog .opt,dialog label{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:13px;background:#f7f1e5;border-radius:12px;margin-top:8px;gap:12px}dialog .picked{background:#ffe2b9}dialog p{margin-top:15px;color:#645746}dialog input{width:50%;text-align:right;border-bottom:1px solid #dcc8ab}dialog .history{display:block}dialog small{display:block;color:#895221;margin-top:5px}
+@media(max-width:1120px){#grid{grid-template-columns:repeat(2,minmax(0,390px));gap:24px}}
+@media(max-width:697px){main{padding:15px 3vw}#grid{grid-template-columns:minmax(0,390px)}h1{font-size:18px}nav{width:100%}nav button{padding:6px 8px;font-size:12px}.bar{margin:10px 0 15px}.bar>span{display:none}.caption{padding:0 3px 8px}.note{font-size:11px}}
+.compact .row{min-height:16cqw}.compact .paper{min-height:46cqw;padding-block:4cqw}.compact .heading{padding:4cqw 0 2cqw}.compact .cost{min-height:13cqw}.compact .foot{padding-top:2cqw}.compact .question{font-size:5.2cqw}.compact .quick{min-height:20cqw}.compact .paper .bird{width:23cqw;height:24cqw}
+
+.screen .row{flex-grow:1;max-height:22cqw}
+.screen.compact .row{max-height:18cqw}
+.screen .foot{padding-top:3cqw}
+.caption div{display:flex;gap:12px}
+body.full{background:#fcf9f0}
+.full main{padding:0}
+.full header,.full .bar,.full .note,.full .caption{display:none}
+.full .screen{height:100dvh;border-radius:0;box-shadow:none;padding-bottom:max(env(safe-area-inset-bottom),3cqw)}
+.full .capsule{font-size:3.4cqw;font-weight:600;cursor:pointer}
+@media(min-width:690px){body.full{background:#e3e2dd}}
+
+.screen .heading{padding-block:4.5cqw 2cqw}
+.screen .paper{min-height:50cqw;gap:2.5cqw;margin-block:4.2cqw 2.6cqw;padding:5cqw}
+.screen .paper .title{width:100%;justify-content:space-between}
+.screen .question{width:74%;font-size:5.35cqw}
+.screen .datebar{font-size:3.25cqw;min-height:9cqw}
+.datebar button{min-height:9cqw}
+.week{margin:0 0 1.2cqw}
+.week button{height:15cqw;gap:.5cqw;align-content:center}
+.week small{font-size:3cqw;color:var(--muted)}
+.week .done:after{bottom:-.2cqw}
+.screen .row{min-height:16.4cqw;max-height:20cqw}
+.screen .cost{margin-top:1.3cqw;min-height:14cqw}
+.screen .foot{padding-top:2.6cqw}
+.screen .foot .action{min-height:10cqw}
+.line aside,.paper aside{display:flex;align-items:center;gap:4.2cqw}
+.line aside .action+.action{position:relative}
+.line aside .action+.action:before{content:"";position:absolute;left:-2.1cqw;width:1px;height:3.6cqw;background:#dbd2c2}
+.share svg{width:5cqw;height:5cqw}
+.v1 .foot .share{color:#83441a;background:#f9e8ce;border-radius:15cqw;padding:0 5.2cqw;font-weight:600}
+.v1 .foot{padding-inline:2cqw}
+.v2 .foot,.v3 .foot{justify-content:center;gap:14cqw}
+.v3 .paper .share{font-size:3.55cqw;color:var(--tone);gap:1cqw}
+.v3 .paper aside{gap:3.5cqw;position:relative}
+.v3 .paper .chip{max-width:none}
+.v3 .paper .bird{width:23cqw;height:25cqw}
+.paper .question{text-align:left}
+.screen.compact .paper{padding:3.5cqw 5cqw;min-height:43cqw;gap:1.4cqw;margin-block:3.8cqw 2cqw}
+.compact .paper .question{font-size:5cqw}
+.compact .paper .bird{height:23cqw;width:22cqw}
+.screen.compact .heading{padding-block:3.4cqw 1cqw}
+.screen.compact .row{min-height:15.5cqw;max-height:17.8cqw}
+.screen.compact .foot{padding-top:1cqw}
+.screen.compact .cost{min-height:12.8cqw;margin-top:0}
+.compact .line,.compact .datebar,.compact .datebar button{min-height:8cqw}
+.paper aside{width:100%;justify-content:flex-start}.paper .chip{white-space:nowrap;max-width:71%;font-size:3.6cqw;padding-inline:3.5cqw}
+.paper .chip svg{width:4cqw}.v3 .paper aside{gap:2cqw}
+.screen.compact{padding-bottom:3cqw}
+</style>
+<main><header><h1>鹅懂个啥　<span style="font-weight:400;color:#82796d">保留周历 · 分享入口四版</span></h1><nav></nav></header>
+<div class="bar"><span>保留年月、题卡日期和完整周历。点分享图标看预览，点上周切换日期。</span><div class="sizes"></div></div>
+<section id="grid"></section><p class="note">设计预览 · 分享仅展示卡片，记录在刷新后重置。屏幕尺寸按比例展示。</p></main>
+<dialog></dialog>
+<script>
+const art={"abai": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"bird\" role=\"img\" aria-label=\"阿白\" viewBox=\"0 0 180 190\" style=\"overflow:hidden\"  fill=\"none\" stroke=\"#183e37\" stroke-width=\"3.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<ellipse cx=\"94\" cy=\"172\" rx=\"65\" ry=\"9\" stroke=\"none\" fill=\"#183e37\" opacity=\".11\"/>\n<path d=\"M76 150l-3 17q-25 0-19 7h28l2-22m26-1 6 15q-19 5-13 10h26l-10-28\" fill=\"#ffac45\"/>\n<path d=\"M55 87C31 112 35 146 65 155Q126 176 161 125L141 127Q137 107 102 91L99 65L56 63Z\" fill=\"#fffef6\"/>\n<path d=\"M130 143Q115 160 77 155\" stroke=\"#d5dfd7\" stroke-width=\"6\"/>\n<path d=\"M48 97L84 86L102 144L60 152Z\" fill=\"#205846\"/><path d=\"M55 98L85 91M62 144L94 138\" stroke=\"#f7de9e\" stroke-width=\"3\"/><path d=\"M65 110l14-4\" stroke=\"#fff\"/>\n<path d=\"M116 111Q120 130 94 140Q76 147 82 134Q70 133 79 123Q68 117 95 106\" fill=\"#fffef6\"/>\n<path d=\"M54 76Q76 86 101 74L107 90Q76 103 50 90Z\" fill=\"#27755e\"/>\n<path d=\"M72 95l10 10 8-12\" fill=\"#f4b34f\"/>\n<g transform=\"rotate(-5 73 57)\">\n<path d=\"M52 79C28 74 24 49 38 31Q46 21 63 20Q51 7 72 14Q85 2 82 18C123 16 131 68 101 79Q79 90 52 79Z\" fill=\"#fffef6\"/>\n<path d=\"M49 58Q38 52 30 58Q22 61 9 62Q8 73 32 74Q45 75 54 65\" fill=\"#ffac45\"/><path d=\"M13 67Q35 69 47 63\" stroke-width=\"2.5\"/>\n<g stroke-width=\"3\"><circle cx=\"42\" cy=\"44\" r=\"11\"/><circle cx=\"78\" cy=\"48\" r=\"15\"/><path d=\"M54 46q4-3 9 1m30 0 16-5\"/></g>\n<g fill=\"#183e37\" stroke=\"none\"><ellipse cx=\"42\" cy=\"44\" rx=\"3.1\" ry=\"5\"/><ellipse cx=\"75\" cy=\"48\" rx=\"3.7\" ry=\"5.8\"/></g><path d=\"M70 38l9-2\" stroke-width=\"2.5\"/>\n<ellipse cx=\"94\" cy=\"62\" rx=\"8\" ry=\"4\" fill=\"#f6b787\" stroke=\"none\"/></g>\n<path d=\"M134 21v22m-10-11h20\" stroke=\"#e89a32\" stroke-width=\"4\"/><circle cx=\"155\" cy=\"50\" r=\"3\" fill=\"#e89a32\" stroke=\"none\"/></svg>", "wheel": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"toolicon\" viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"#985423\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"none\" fill=\"#f6dfb2\"><path d=\"M1 10L34 4l5 26-34 6Z\"/></g><circle cx=\"20\" cy=\"20\" r=\"15\"/><path d=\"m16 4 4 7 4-7ZM23 17l7-7m-7 13 7 7m-13-7-7 7m7-13-7-7\"/><circle cx=\"20\" cy=\"20\" r=\"3\"/></svg>", "settings": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"\" viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"#985423\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"20\" cy=\"20\" r=\"13\"/><circle cx=\"20\" cy=\"20\" r=\"5\"/><path d=\"M20 4v3m0 26v3M4 20h3m26 0h3M9 9l2 2m18 18 2 2M9 31l2-2m18-18 2-2\"/></svg>", "lab": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"\" viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"#985423\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 4h12M17 5v12L6 32q-1 4 4 4h20q5 0 4-4L23 17V5M13 24h14\"/></svg>", "pair": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"toolicon\" viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"#985423\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"none\" fill=\"#f6dfb2\"><path d=\"M1 10L34 4l5 26-34 6Z\"/></g><path d=\"M8 29L3 34l1-10C-2 10 13 4 21 11q7 6 2 14-4 7-15 4Z\"/><path d=\"M26 14Q42 14 35 28l1 7-6-4h-9\"/><path d=\"M9 19h.3m5 0h.3m5 0h.3\" stroke-width=\"3\"/></svg>", "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"\" viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"#985423\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"5\" width=\"32\" height=\"32\" rx=\"6\" fill=\"#985423\"/><path stroke=\"#fffaf0\" d=\"M11 27q11 0 18-15Q12 14 12 26l-3 4m7-5 8-7\"/></svg>", "test": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"toolicon\" viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"#985423\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"none\" fill=\"#f6dfb2\"><path d=\"M1 10L34 4l5 26-34 6Z\"/></g><circle cx=\"16\" cy=\"16\" r=\"11\"/><path d=\"M23 24l10 10 3-3-10-10M12 13q5-5 8 0M11 19q4 5 9 0\"/></svg>"}
+function svg(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
+const arrow=svg('<path d="M4 12h16m-7-7 7 7-7 7"/>'),chev=svg('<path d="m9 5 7 7-7 7"/>'),prev=svg('<path d="m15 5-7 7 7 7"/>')
+art.share=svg('<path d="M3 19c1-7 4-11 11-11V3l8 8-8 8v-5c-5 0-8 1-11 5Z"/>')
+art.history=svg('<path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/>')
+art.record=svg('<path d="M6 3h12v18l-6-4-6 4Z"/>')
+art.cal=svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/>')
+const versions=['原位补图标','底栏居中','顶部并排','随题分享'],sizes=[[390,820],[375,667],[390,844],[430,932]]
+const questions=[['通勤省半小时，你想做什么？','多睡一会儿','慢慢吃早餐','提前到家'],['多了 300 元，你会怎么花？','请朋友吃饭','留着旅行','存起来'],['突然有半天假，你想去哪儿？','在家休息','去公园走走','约朋友见面'],['会员只能留一个，你留哪个？','视频会员','健身卡','外卖会员'],['周五不用加班，你怎么安排？','回家打游戏','和家人吃饭','和朋友出去'],['明天有空，你想学点什么？','做一道菜','拍照','整理收支'],['月租多花 800 元，每天少坐一小时车？','搬近点','继续坐车','先试试合租']]
+const entries=[['test','测一测','花钱习惯、投资风格、工作偏好'],['pair','猜猜我选啥','发给朋友，看谁猜得准'],['wheel','转一转','午饭吃什么，周末去哪儿']]
+const $=s=>document.querySelector(s),dialog=$('dialog')
+const sample=questions.slice()
+const stamp=d=>new Date(Date.UTC(2026,11,7+d))
+const md=d=>(stamp(d).getUTCMonth()+1)+' / '+stamp(d).getUTCDate()
+const prompt=d=>sample[((d%7)+7)%7]
+const weekdays='一二三四五六日'
+function share(i){
+ const icons=[art.share,svg('<path d="m3 10 18-7-6 18-4-8-8-3Zm8 3L21 3"/>'),svg('<path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/>'),art.share]
+ return `<button class="action share" onclick="show('share')">${icons[i]}${i===3?'分享题目':'分享'}</button>`
+}
+let full=false,view=-1,size=0,day=6,answers={1:2,4:1}
+function action(key,label,fn){return '<button class="action" onclick="'+(fn||"show('"+key+"')")+'">'+art[key]+label+'</button>'}
+function openSheet(title,body){dialog.oninput=null;dialog.innerHTML='<div class="title">'+title+'<button aria-label="关闭" onclick="dialog.close()">×</button></div>'+body;if(!dialog.open)dialog.showModal()}
+function choose(d){day=d;draw();const q=prompt(d);openSheet(md(d)+' · 每日一问','<h2>'+q[0]+'</h2>'+q.slice(1).map((a,i)=>'<button class="opt '+(answers[d]===i+1?'picked':'')+'" onclick="answer('+(i+1)+')">'+a+(answers[d]===i+1?' ✓':'')+'</button>').join(''))}
+function answer(i){answers[day]=i;dialog.close();draw()}
+function shift(n){day=n===0?6:Math.min(6,Math.floor(day/7)*7+6+n*7);draw()}
+function show(key){
+ if(key==='record')return openSheet('我的记录',Object.keys(answers).map(Number).sort((a,b)=>b-a).map(d=>`<button class="opt history" onclick="choose(${d})">${md(d)}　${prompt(d)[0]}<small>${prompt(d)[answers[d]]}</small></button>`).join(''))
+ if(key==='share') return openSheet('分享预览','<h2>鹅懂个啥</h2><div class="opt">'+prompt(day)[0]+'<div style="width:100px">'+art.abai+'</div></div><p>预览不会发送消息。</p>')
+ if(key==='cost'){openSheet('生活开支','<h2>理想生活，每月花多少？</h2><label>现在<input type="number" min="0" value="8000"></label><label>理想<input type="number" min="0" value="10000"></label><p></p>');const calc=()=>{const [a,b]=dialog.querySelectorAll('input'),v=b.value-a.value;dialog.querySelector('p').textContent=v?'每月'+(v>0?'多':'少')+'花 '+Math.abs(v)+' 元，一年相差 '+Math.abs(v*12)+' 元':'开支相同'};dialog.oninput=calc;calc();return}
+ const item=entries.find(e=>e[0]===key)
+ openSheet(item?item[1]:key==='lab'?'实验室':'设置','<h2>'+(item?item[2]:key==='lab'?'人生副本':'主题配色 · 暖杏色')+'</h2><p>本轮只预览首页布局。</p>')
+}
+function paper(i){
+ const q=prompt(day), title=q[0].replace('元，每天','元，<br>每天')
+ const cta=answers[day]?'我选了「'+q[answers[day]]+'」':'我来选'
+ return `<section class="paper">
+ <div class="title"><span>${day===6?'每日一问':'回看这一日'}</span><span>${md(day)}</span></div>
+ <button class="question" onclick="choose(day)">${title}</button>${art.abai}
+ <aside><button class="chip" onclick="choose(day)">${i===3&&answers[day]?'回看答案':cta}${answers[day]?'':arrow}</button>${i===3?share(i):''}</aside></section>`
+}
+function home(i){
+ const head='<div class="heading"><div class="brand">'+art.logo+'鹅懂个啥</div><div class="capsule"><b>•••</b><i></i><em></em></div></div>'
+ const dt=stamp(day), offset=Math.floor(day/7)
+ const meta=`<div class="line"><span>${dt.getUTCFullYear()} / ${dt.getUTCMonth()+1} 月</span><aside>${i===2?share(i):''}${action('record','我的记录　›')}</aside></div>`
+ const bar=`<div class="datebar"><button onclick="shift(-1)">‹ 上周</button><button onclick="shift(0)">${offset?'回到今天':'今天'} · 圆点表示已答</button><button class="${offset?'':'muted'}" onclick="shift(1)">下周 ›</button></div>`
+ const days=Array.from(weekdays,(label,j)=>{
+ const d=offset*7+j
+ return `<button aria-label="${md(d)}" class="${d===day?'on ':''}${answers[d]?'done':''}" onclick="choose(${d})"><small>${label}</small><span>${stamp(d).getUTCDate()}</span></button>`
+ }).join('')
+ const cost=`<button class="cost" onclick="show('cost')"><span>算算我每月要花多少钱</span>${arrow}</button>`
+ const tools=entries.map(([key,title,desc])=>'<button class="row" onclick="show(\''+key+'\')">'+art[key]+'<div><strong>'+title+'</strong><small>'+desc+'</small></div>'+chev+'</button>').join('')
+ const foot=`<div class="foot">${action('lab','实验室')}${i===1?share(i):''}${action('settings','设置')}${i===0?share(i):''}</div>`
+ return head+meta+paper(i)+bar+'<div class="week">'+days+'</div>'+cost+tools+foot
+}
+function fullscreen(i){
+ full=i>=0
+ if(full)view=i
+ document.body.classList.toggle('full',full)
+ draw();window.scrollTo(0,0)
+}
+window.addEventListener('keydown',e=>{if(full&&!dialog.open&&e.key==='Escape')fullscreen(-1)})
+window.addEventListener('resize',()=>{if(full)draw()})
+function draw(){
+ $('nav').innerHTML=['四版对照',...versions].map((t,i)=>'<button aria-pressed="'+(view===i-1)+'" onclick="view='+(i-1)+';draw()">'+t+'</button>').join('')
+ $('.sizes').innerHTML=sizes.map(([w,h],i)=>'<button aria-pressed="'+(size===i)+'" onclick="size='+i+';draw()">'+(i?w+' × '+h:'标准')+'</button>').join('')
+ const [w,h]=full?[Math.min(430,innerWidth),innerHeight]:sizes[size],g=$('#grid')
+ g.className=view<0?'':'single'
+ g.style.setProperty('--width',w+'px');g.style.setProperty('--height',(100*h/w)+'cqw')
+ g.innerHTML=versions.map((v,i)=>view>=0&&i!==view?'':'<article class="unit"><div class="caption"><b><i>0'+(i+1)+'</i>'+v+'</b><div><button onclick="fullscreen('+i+')">全屏体验</button><button onclick="view='+(view===i?-1:i)+';draw()">'+(view===i?'全部对照':'放大 ↗')+'</button></div></div><div class="screen v'+i+(h/w<1.98?' compact':'')+'">'+home(i)+'</div></article>').join('')
+ if(full) $('.capsule').outerHTML='<button class="capsule" onclick="fullscreen(-1)">退出 ×</button>'
+}
+draw()
+</script></html>

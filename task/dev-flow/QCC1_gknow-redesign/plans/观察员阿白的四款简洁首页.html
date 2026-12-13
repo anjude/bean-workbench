@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鹅懂个啥 · 四种简洁首页</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaeae7;font:14px/1.55 'PingFang SC','Microsoft YaHei',sans-serif;color:#222623}button,input{font:inherit;color:inherit;background:none;border:none;padding:0}button{cursor:pointer}button:hover{opacity:.72}button:focus-visible,input:focus-visible{outline:2px solid #509579}h1,h2,h3,p{margin:0}main{max-width:1570px;margin:auto;padding:28px 3vw}header,.row,nav,footer,.item,.top,.bottom,.name,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #ced0ca;padding-bottom:20px}h1{font-size:21px;letter-spacing:-.5px}header span{font-weight:400;color:#676e68;font-size:15px;margin-left:12px}nav{gap:3px;flex-wrap:wrap}nav button,.control{font-size:13px;padding:7px 14px;border-radius:40px}nav button[aria-pressed=true],.control{background:#252a27;color:white}.tools{margin:16px 0 22px;color:#606860;font-size:13px}.tools button{text-decoration:underline;text-underline-offset:4px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5vw}.unit{min-width:0}.name{margin:0 4px 12px}.name b{font-size:16px}.name i{font:italic 18px Georgia;color:#7b817b;margin-right:10px}.name button{font-size:12px;color:#565c56}.frame{container-type:inline-size}.phone{--line:#181f1a18;--muted:#686c68;--tone:#191a19;--bg:#fff;--ink:#171817;--font:inherit;display:flex;flex-direction:column;min-height:188cqw;border-radius:7.5cqw;background:var(--bg);color:var(--ink);font-size:4cqw;padding:0 6.4cqw;box-shadow:0 4px 16px #201f1d06;overflow:hidden}.top{font-size:5cqw;font-weight:700;letter-spacing:-.2cqw;padding:6cqw 0 4cqw}.top button,.bottom{font-size:3.6cqw;font-weight:450;letter-spacing:0;color:var(--muted)}.bottom{margin-top:auto;padding:6cqw 0}.top div{display:flex;align-items:center;gap:2cqw}.bird{width:11cqw;display:block}.hero{min-height:75cqw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative}h2{font-size:8.1cqw;line-height:1.32;letter-spacing:-.42cqw;font-weight:650}.phone p,.phone small{display:block;font-size:3.7cqw;color:var(--muted);font-weight:400}.phone .hero p{margin:3cqw 0 0}.go{background:var(--tone);color:#fff;font-weight:550;display:flex;align-items:center;justify-content:center;gap:3cqw;font-size:4.2cqw;border-radius:2.6cqw;padding:3.2cqw 5cqw;margin-top:6cqw}.go svg,.arrow{width:4.5cqw;height:4.5cqw}.item{width:100%;text-align:left;border-top:1px solid var(--line);padding:4.8cqw 0;gap:3.8cqw;min-height:22cqw}.item strong{font-size:4.65cqw;font-weight:600}.item small{margin-top:.7cqw}.arrow{margin-left:auto;color:var(--muted)}.ico{width:6cqw;height:6cqw;color:var(--tone)}.white .hero{min-height:80cqw}.white .item{min-height:19cqw}.white .go{padding:0 0 .8cqw;color:var(--tone);background:none;border-bottom:1px solid;border-radius:0}.white .hero .bird{position:absolute;right:0;bottom:12cqw;width:17cqw}.white .item small,.white .ico{display:none}.white .bottom{border-top:1px solid var(--line)}.cream{--bg:#fdf9f0;--tone:#815131;--ink:#372f27;--muted:#796e60}.cream .hero{text-align:center;align-items:center;min-height:84cqw}.cream .hero .bird{width:23cqw;margin-bottom:2cqw}.cream h2{font-family:'Songti SC','STSong',serif;font-weight:700;font-size:6.7cqw;letter-spacing:-.35cqw}.cream .go{border-radius:12cqw;margin-top:4cqw;padding:2.8cqw 7cqw}.cream .item{min-height:21cqw;padding:4cqw 0}.cream .ico{display:none}.blue{--bg:#f6f8fb;--tone:#214d8a;--ink:#152b48;--muted:#596b82}.blue .hero{min-height:80cqw;align-items:stretch}.blue .hero strong{font:600 10cqw/1.3 Arial;letter-spacing:-.55cqw}.blue .hero .row{align-items:baseline;font-size:3.5cqw}.blue input{accent-color:var(--tone);width:100%;margin:4cqw 0 1.5cqw}.blue .go{margin-top:4cqw}.blue .item{min-height:20cqw}.blue .item small{display:none}.blue .top{border-bottom:1px solid var(--line)}.green{--bg:#fafbf6;--tone:#185844;--ink:#183c31;--muted:#61736b}.green .hero{min-height:78cqw}.green .hero .bird{position:absolute;right:0;top:18cqw;width:26cqw}.green h2{font-size:7.4cqw}.green .go{border-radius:12cqw;padding:3cqw 6cqw}.green .item{padding:4cqw 0}.green .ico{width:6.6cqw;height:6.6cqw}
+footer{font-size:12px;color:#646962;padding-top:22px}.grid.single{grid-template-columns:minmax(0,390px);justify-content:center}.grid.pair{grid-template-columns:repeat(2,minmax(0,390px));justify-content:center;gap:30px}.inside{padding-top:7cqw}.inside h2{font-size:7.5cqw;margin-bottom:3cqw}.inside .row{border-bottom:1px solid var(--line);padding:4cqw 0}.inside input{width:45%;text-align:right;margin:0;font-weight:600;font-size:5.5cqw;padding:1cqw}.insight{margin:7cqw 0;display:flex;align-items:center;gap:4cqw}.insight .bird{width:16cqw;flex:none}.inside .go{width:100%}.inside h3{font-size:5cqw;margin:8cqw 0 2cqw}.inside .cell{padding:4cqw 0;border-bottom:1px solid var(--line)}.inside .cell b{display:block;font-size:4.7cqw}.inside .cell small{margin-top:1cqw}
+@media(max-width:1120px){.grid{grid-template-columns:repeat(2,minmax(0,390px));gap:28px;justify-content:center}header{flex-wrap:wrap}}
+@media(max-width:710px){main{padding:16px}.grid,.grid.pair{grid-template-columns:minmax(0,390px);gap:28px}nav button{font-size:12px;padding:6px 9px}header{gap:12px;padding-bottom:12px}header span{font-size:13px}.tools{font-size:12px}.tools button{white-space:nowrap}footer{flex-wrap:wrap}}
+</style>
+<body><main><header><h1>鹅懂个啥<span>首页设计　/　04</span></h1><nav></nav></header>
+<div class="tools"><span>点进工具看内页，切换主题保留试算数字。</span><button onclick="reset()">恢复首页</button></div>
+<div id="grid"></div><footer>观察员阿白　·　概念预览，金额均为示例，刷新后重置。<button onclick="scrollTo(0,0)">回到顶部 ↑</button></footer></main>
+<script>
+function bird(type,k='a'){
+let a=k==='a',win=type==='result',ink=a?'#183e37':'#47372d',accent=a?'#27755e':'#df6236',orange='#ffac45'
+return `<svg class="bird" role="img" aria-label="阿白" viewBox="${type==='note'?'-5 0 132 96':'0 0 180 190'}" style="overflow:hidden"  fill="none" stroke="${ink}" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="94" cy="172" rx="65" ry="9" stroke="none" fill="${ink}" opacity=".11"/>
+<path d="M76 150l-3 17q-25 0-19 7h28l2-22m26-1 6 15q-19 5-13 10h26l-10-28" fill="${orange}"/>
+<path d="M55 87C31 112 35 146 65 155Q126 176 161 125L141 127Q137 107 102 91L99 65L56 63Z" fill="#fffef6"/>
+<path d="M130 143Q115 160 77 155" stroke="#d5dfd7" stroke-width="6"/>
+${a?'<path d="M48 97L84 86L102 144L60 152Z" fill="#205846"/><path d="M55 98L85 91M62 144L94 138" stroke="#f7de9e" stroke-width="3"/><path d="M65 110l14-4" stroke="#fff"/>':'<path d="M51 90Q82 111 112 151" stroke="#74391e" stroke-width="9"/><rect x="93" y="128" width="44" height="30" rx="9" fill="#df873c"/><path d="M94 138q19 11 42 0"/>'}
+${win?'<path d="M114 105Q132 96 140 68Q145 54 150 71Q162 55 161 83Q174 80 161 99Q145 124 119 129" fill="#fffef6"/>':'<path d="M116 111Q120 130 94 140Q76 147 82 134Q70 133 79 123Q68 117 95 106" fill="#fffef6"/>'}
+<path d="M54 76Q76 86 101 74L107 90Q76 103 50 90Z" fill="${accent}"/>
+${a?'<path d="M72 95l10 10 8-12" fill="#f4b34f"/>':'<path d="M103 79l36-11-7 15 10 9-36-1-4-6 22 18-17 4-13-16" fill="#e96536"/>'}
+<g transform="rotate(${win?-10:a?-5:6} 73 57)">
+<path d="M52 79C28 74 24 49 38 31Q46 21 63 20Q51 7 72 14Q85 2 82 18C123 16 131 68 101 79Q79 90 52 79Z" fill="#fffef6"/>
+<path d="M49 58Q38 52 30 58Q22 61 9 62Q8 73 32 74Q45 75 54 65" fill="${orange}"/><path d="M13 67Q35 69 47 63" stroke-width="2.5"/>
+${a?'<g stroke-width="3"><circle cx="42" cy="44" r="11"/><circle cx="78" cy="48" r="15"/><path d="M54 46q4-3 9 1m30 0 16-5"/></g>':'<path d="M32 33Q55 -2 92 17Q107 24 108 38Q66 29 32 33Z" fill="#31766c"/><path d="M76 32Q24 17 12 33Q8 38 41 36Z" fill="#52998a"/><path d="M67 13q-12 5-17 14" stroke-width="2"/>'}
+${win?'<path d="M38 45q3-7 8 0m25 2q5-9 11 0"/>':'<g fill="'+ink+'" stroke="none"><ellipse cx="42" cy="44" rx="3.1" ry="5"/><ellipse cx="75" cy="48" rx="3.7" ry="5.8"/></g><path d="M70 38l9-2" stroke-width="2.5"/>'}
+<ellipse cx="94" cy="62" rx="8" ry="4" fill="#f6b787" stroke="none"/></g>
+<path d="M134 21v22m-10-11h20" stroke="#e89a32" stroke-width="4"/><circle cx="155" cy="50" r="3" fill="#e89a32" stroke="none"/></svg>`}
+
+const $=s=>document.querySelector(s)
+
+const themes=['极简白','温润米白','理性金融','自然墨绿'],styles=['white','cream','blue','green']
+const icons=['<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M8 11q2 3 5 0"/>','<circle cx="8" cy="12" r="6.5"/><circle cx="16" cy="12" r="6.5"/>','<circle cx="12" cy="12" r="9"/><path d="m12 12 4-8m-4 8 8 4m-8-4-4 8m4-8-8-4"/>']
+const svg=(s,c='ico')=>'<svg class="'+c+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+s+'</svg>'
+const arrow=svg('<path d="m9 5 7 7-7 7"/>','arrow'),forward=svg('<path d="M3 12h17m-7-7 7 7-7 7"/>','next')
+let view=-1,page=0,now=8000,goal=10000,saved=[]
+const fmt=v=>v.toLocaleString('zh-CN')
+const modules=[
+['认识自己','性格、消费与投资习惯',['性格与行为','面对临时变化，我通常怎么选？'],['金钱与消费','为了早点财务自由，我会推迟什么？'],['投资与风险','市场波动时，我会如何应对？']],
+['理解彼此','和朋友一起答题',['各自答','选择同一个主题，各自回答并查看默契分。'],['朋友眼中的我','自己先答，再邀请朋友描述眼中的你。'],['主题','金钱观　·　时间安排　·　朋友相处']],
+['大转盘','吃什么、去哪逛、玩点啥',['帮我选','直接转，或按条件挑一挑。'],['我的转盘','新建或继续编辑自己的转盘。'],['和朋友一起','一起出选项，或随机抽个人。']],
+['我的记录','本次试算中保存的方案'],['实验室','这里的功能可能调整或移除。',['人生副本','人生　·　理财　·　恋爱']],['设置','概念稿只临时保留你输入的示例数据。']]
+function change(n){view=n;draw();scrollTo(0,0)}
+function openPage(n){page=n;draw();scrollTo(0,0)}
+function reset(){page=0;draw();scrollTo(0,0)}
+function diff(){return goal===now?'两种生活的年开支相同':'一年'+(goal>now?'多':'少')+'花 '+fmt(Math.abs(goal-now)*12)+' 元'}
+function update(){document.querySelectorAll('[data-diff]').forEach(e=>e.textContent=diff());document.querySelectorAll('[data-goal]').forEach(e=>e.textContent='¥'+fmt(goal))}
+function hero(i){
+const btn=t=>'<button class="go" onclick="openPage(1)">'+t+forward+'</button>'
+return '<div class="hero">'+[
+'<h2>我想过的生活，<br>每月花多少？</h2><p>对比现在和理想的开支</p>'+btn('算一算')+bird('home'),
+bird('home')+'<h2>理想生活，每月花多少？</h2><p>从现在的开支开始，改几笔试试。</p>'+btn('算算生活成本'),
+'<small>理想月开支 · 示例</small><strong data-goal>¥'+fmt(goal)+'</strong><div class="row"><small>现在 ¥'+fmt(now)+'</small><span data-diff>'+diff()+'</span></div><input type="range" min="0" max="'+Math.max(20000,goal)+'" step="1" value="'+goal+'" aria-label="理想月开支" oninput="goal=Math.round(this.value/100)*100;update()">'+btn('比较生活成本'),
+'<h2>理想的生活，<br>每月花多少？</h2>'+bird('home')+'<p>现在和理想差多少？</p>'+btn('开始试算')][i]+'</div>'}
+function home(i){return '<div class="top"><div>'+(i===2?bird('note'):'')+'鹅懂个啥</div><button onclick="openPage(5)">我的记录　›</button></div>'+hero(i)+icons.map((ic,j)=>'<button class="item" onclick="openPage('+(j+2)+')">'+svg(ic)+'<div><strong>'+modules[j][0]+'</strong><small>'+modules[j][1]+'</small></div>'+arrow+'</button>').join('')+'<div class="bottom"><button onclick="openPage(6)">实验室　›</button><button onclick="openPage(7)">设置</button></div>'}
+function save(){saved.push([now,goal]);openPage(5)}
+function restore(i){[now,goal]=saved[i];openPage(1)}
+function inside(){
+let top='<div class="top"><button onclick="reset()">‹　首页</button><b>鹅懂个啥</b></div><div class="inside">'
+if(page===1)return top+`<h2>生活成本</h2><p>改一改金额，看看一年相差多少。</p><h3>每月开支 · 元</h3><label class="row">现在<input value="${now}" inputmode="numeric" maxlength="6" oninput="this.value=this.value.replace(/[^0-9]/g,'');now=+this.value;sync(this,'n');update()" data-field="n"></label><label class="row">理想<input value="${goal}" inputmode="numeric" maxlength="6" oninput="this.value=this.value.replace(/[^0-9]/g,'');goal=+this.value;sync(this,'g');update()" data-field="g"></label><div class="insight">${bird('note')}<div><small>阿白帮你算了算</small><b data-diff>${diff()}</b></div></div><button class="go" onclick="save()">保存到我的记录</button></div>`
+let [title,copy,...rows]=modules[page-2]
+return top+'<h2>'+title+'</h2><p>'+copy+'</p>'+rows.map(([a,b])=>'<div class="cell"><b>'+a+'</b><small>'+b+'</small></div>').join('')+(page===5?(saved.length?saved.map(([a,b],i)=>`<button class="item" onclick="restore(${i})"><div><strong>生活方案 ${i+1}</strong><small>¥${fmt(a)} → ¥${fmt(b)}</small></div>${arrow}</button>`).join(''):'<h3>还没有保存的方案</h3><button class="go" onclick="openPage(1)">去试算</button>'):'')+'</div>'
+}
+function sync(el,f){document.querySelectorAll('[data-field='+f+']').forEach(n=>{if(n!==el)n.value=el.value})}
+function draw(){
+document.querySelector('nav').innerHTML=['四版对照',...themes,'米白 × 墨绿'].map((t,i)=>`<button aria-pressed="${view===i-1}" onclick="change(${i-1})">${t}</button>`).join('')
+let g=document.querySelector('#grid');g.className='grid '+(view===4?'pair':view>=0?'single':'')
+g.innerHTML=(view===4?[1,3]:view<0?[0,1,2,3]:[view]).map(i=>`<div class="unit"><div class="name"><b><i>0${i+1}</i>${themes[i]}</b><button onclick="change(${view===i?-1:i})">${view===i?'全部对照':'放大 ↗'}</button></div><div class="frame"><div class="phone ${styles[i]}">${page?inside():home(i)}</div></div></div>`).join('')
+}
+draw()
+</script></body></html>

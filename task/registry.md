@@ -17,6 +17,7 @@
 | 任务                   | 目录                                                   | 资源范围                                                                                                | 状态  |
 | -------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --- |
 |                      |                                                      |                                                                                                     |     |
+| QCC1 鹅懂个啥产品重构 | `task/dev-flow/QCC1_gknow-redesign/` | `business-repo/uni-gknow` 产品定位、功能取舍与 UI 重构 | 每日一问已推送，本机服务连 test 验证通过，小程序已构建，待测试环境部署及微信验收，未发布 |
 | 工作台管理界面 | `task/dev-flow/QBL2_workbench-admin-ui/` | 工作台级可扩展图形应用 `tools/media-workbench/`；包括自媒体生产模块与关注人物公开动态/持仓披露跟踪模块；方案见任务 `plans/` | 自媒体模块进行中；关注动态方案待确认 |
 | Backend Superone 提供 MCP 服务 | `task/dev-flow/QB71_backend-superone-mcp/` | `business-repo/backend-superone`，公开安装链接、微信小程序扫码、Agent 授权与私有 Skill 云同步 | 组织与公开 Skill 已完成本地实现、test 库迁移和集成验证；远端部署及真实客户端验收待执行 |
 | Superone 首页 UI 改版 | `task/dev-flow/QB85_superone-homepage-ui/` | `business-repo/uni-superone`（首页改版已按用户要求撤回，撤回提交 `91176ba` 已推送） | 已撤回 |
@@ -74,7 +75,7 @@
 - 提到健身、训练或睡眠：进入 `task/daily/QAQ1_health-sleep-sell-put/README.md`。
 - 提到个人投资、美股期权、仓位或投资日报：进入 `task/daily/QBK1_investment/README.md`，使用 `finance-tools-investment`。
 - 提到其他长期日常事项、持续跟进或非代码日常工作：先查 `task/daily/README.md` 与对应 daily 任务；专项开发按需衍生或转入 `task/dev-flow/`，并保留双向索引。
-- 提到「鹅懂个啥」「gknow」或新娱乐小程序初始化：业务仓为 `business-repo/uni-gknow`，产品上下文先读 `business-repo/uni-gknow/docs/README.md`；功能反馈、体验优化和缺陷进入 `task/daily/QB81_gknow/README.md`，内容维护进入 `task/daily/QBF1_gknow-content-maintenance/README.md`；开发与生产统一使用 `release` 分支。
+- 提到「鹅懂个啥」「gknow」或新娱乐小程序初始化：业务仓为 `business-repo/uni-gknow`，产品讨论先读并遵循 `business-repo/uni-gknow/docs/产品定位.md`，用户管理见 `task/dev-flow/QCD2_gknow-user-management/README.md`，整体重构见 `task/dev-flow/QCC1_gknow-redesign/README.md`；功能反馈、体验优化和缺陷进入 `task/daily/QB81_gknow/README.md`，内容维护进入 `task/daily/QBF1_gknow-content-maintenance/README.md`；开发与生产统一使用 `release` 分支。
 - 维护鹅懂个啥测试或副本的题目、故事、配置和图片：进入 `task/daily/QBF1_gknow-content-maintenance/README.md` 并使用 `tools-content-maintenance`；本地内容与素材备份入口为 `business-repo/uni-gknow/docs/content/README.md`。
 - 提到「鹅懂个啥副本配置化」「副本 JSON 由后端托管」：进入 `task/dev-flow/QB82_gknow-story-config/README.md`，后端只管理副本记录、权限、版本及发布，内容结构由前端定义。
 - 提到「鹅懂个啥大转盘配置化」「大转盘放后端配置」：进入 `task/dev-flow/QB91_gknow-wheel-config/README.md`，业务仓为 `uni-gknow` 与 `backend-superone`。
