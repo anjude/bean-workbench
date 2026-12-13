@@ -217,7 +217,7 @@ go run ./scripts/migration --% -action=exec-sql -sql-file=scripts/migration/sql/
 
 1. 确认 domain、接口路径、HTTP 方法、是否需要 JWT。
 2. 在 `internal/domain/{domain}/{domain}_dto` 定义请求和响应结构：请求字段同时加 `form`、`json`，必填字段加 `binding:"required"`。
-   - 数值字段若 `0` 是合法语义（取消表态、默认状态），不要用 `binding:"required"`，改用 `binding:"gte=0"`，否则 gin 会把 0 当零值拒绝。
+   - 若已有契约允许传 `0`，普通数值字段上的 `binding:"required"` 会拒绝它。只有需要区分未传和显式传 `0` 时才用指针字段判断是否传入，单靠 `gte=0` 无法区分两者。
 3. 在 `{domain}_service` 增加 service 接口方法和实现，返回 `(*Resp, *ecode.BizError)`。
 4. 在 `use_case/{domain}_use_case.go` 或既有 `use_case/{domain}.go` 增加 UseCase 方法，从 `ctx.GetReqParam().(dto.XReq)` 取参数并调用 service。
 5. 在 `app/api_service/*.go` 的对应路由组注册路由：`middleware.HandleRequest(useCase.Method, dto.XReq{})`。
@@ -324,6 +324,7 @@ business-repo/frontend-contracts/
 
 ### 枚举
 
+- **新设计的数值枚举，业务取值优先从 `1` 开始，`0` 留给未设置。** Go 普通数值字段未传时默认为 `0`，若把 `0` 作为业务选项，就无法区分漏填和主动选择。已有枚举和外部协议沿用原编号。
 - 后端新增或修改枚举时，必须生成 TypeScript `enum` 或 `as const` 常量。
 - 注释写清每个取值的业务含义。
 - YAML schema 的 `enum` 必须同步。

@@ -77,13 +77,13 @@ PRIMARY KEY (`id`)
 - 状态字段命名应体现业务对象，例如 `order_status`、`task_status`、`process_status`。
 - 避免单独使用 `status`，除非当前表上下文非常明确。
 - 类型通常为 `tinyint unsigned` 或 `int unsigned`，按现有项目风格选择。
-- 默认值必须代表明确状态，例如 `0 unknown`、`0 init` 或 `1 active`。
+- 按[枚举设计约定](development.md#枚举)，新数值枚举的业务值优先从 `1` 开始，`0` 预留给未设置。若新建任务默认进入初始状态，数据库默认值就用初始状态对应的 `1`。
 - comment 中写清主要枚举值。
 
 示例：
 
 ```sql
-`task_status` tinyint unsigned NOT NULL DEFAULT 0 COMMENT 'task status: 0 init, 1 processing, 2 success, 3 failed'
+`task_status` tinyint unsigned NOT NULL DEFAULT 1 COMMENT 'task status: 1 init, 2 processing, 3 success, 4 failed'
 ```
 
 ### 软删除字段
