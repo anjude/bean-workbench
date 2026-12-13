@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>资产走势 · 三种看法</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eae8df;color:#293f34;font:14px/1.55 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;--g:#306950;--o:#a65b27;--l:#dedacf}button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:8px}button:hover,.on{background:#e2ecdf;border-radius:9px;color:#205539}main{max-width:1250px;margin:auto;padding:26px 20px}header,.row,nav,footer{display:flex;justify-content:space-between;align-items:center;gap:8px}header{margin-bottom:20px}h1,h2,p{margin:0}h1,h2{font-family:"Songti SC",serif}h1{font-size:26px}h2{font-size:22px}small,.note,footer{color:#686c60;font-size:12px}header button,.solid{background:var(--g);color:white;border-radius:24px;padding:10px 18px}article{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}section{min-width:0;background:radial-gradient(#ae9d771f .8px,transparent 1px) 0 0/16px 16px,#fffaf0;border-radius:22px;padding:20px;box-shadow:0 5px 20px #57482c0a;border:1px solid #ddd6c6}em{font:italic 19px Georgia;color:var(--o);margin-right:10px}img{width:48px;height:49px}.hero{margin:18px 0 12px;padding:14px 0;border-block:1px dashed #cfc6b3}strong{font: bold 36px/1.35 Georgia;color:var(--g)}b{color:var(--g)}i{font-style:normal;color:var(--o)}svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}input[type=range]{width:100%;accent-color:var(--g);margin:15px 0}.tag{background:#f7e6cc;color:#794621;border-radius:9px;padding:12px;margin:16px 0 8px}.time{display:grid;grid-template-columns:58px 1fr 68px;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 6px}.time span{background:#e9e5d8;border-radius:6px;height:10px;position:relative}.time u{display:block;height:100%;background:#79967e;border-radius:6px}.time.on u{background:#285f47}.time b{text-align:right}.time span:after{content:'';position:absolute;left:var(--t);top:-4px;height:18px;border-left:2px solid #bd7941}.grid{display:grid;grid-template-columns:16% 26% 28% 30%;width:100%;text-align:right;padding:9px 4px;font-size:13px;border-bottom:1px solid var(--l)}.grid span:first-child{text-align:left}.scroll{height:306px;overflow:auto;scrollbar-width:thin}.note{margin:10px 0}footer{margin-top:18px}nav{display:none}dialog{background:#fffaf0;color:inherit;border:none;border-radius:20px;width:min(390px,95%);padding:22px}dialog::backdrop{background:#20322766}label{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--l);padding:8px 0;font-size:13px}label span{display:flex;align-items:center;background:#f2eddf;border-radius:8px}label input{width:82px;text-align:center;background:white;border:0;padding:6px 0;appearance:textfield}input::-webkit-inner-spin-button{appearance:none}form .row{margin-top:14px}#error{color:#922} @media(max-width:1000px){main{max-width:470px;padding:14px 10px}nav{display:flex;margin-bottom:12px}section:not(.visible){display:none}article{display:block}h1{font-size:21px}header{flex-wrap:wrap;margin:0 5px 12px}header button{padding:8px 12px}footer{display:block}section{padding:16px}nav button{flex:1;padding:8px 2px}}
+</style>
+<main><header><div><h1>资产走势 · 三版对照</h1><div id="params" class="note"></div></div><button onclick="edit()">调整试算参数 ↗</button></header>
+<nav id="tabs"></nav><article id="cards"></article>
+<footer>按月复利，月末存入结余。工作自由目标按未来年开支的 25 倍估算，随通胀调整。达标后仍按原收支继续积累。<button onclick="resetAll()">恢复示例</button></footer></main>
+<dialog id="dlg"><form id="form"><h2>调整试算参数</h2><p class="note">三个版本同步更新，金额单位为元。</p><div id="inputs"></div><p id="error"></p><div class="row"><button type="button" onclick="dlg.close()">取消</button><button class="solid">应用到三版</button></div></form></dialog>
+<script>
+const names = ['不怕失业', '说走就走', '工作有底气', '半工半休', '工作自由', '生活富足'];
+const defaults = [6, 24, 25, 50, 100, 200];
+const labels = ['税后月收入', '当前每月开支', '未来每月期望开支', '可投资资产', '年龄（选填）', '年化收益率 %', '通胀率 %', '年收入涨幅 %', '每月其他净收入', '一次性支出'];
+function newEasy() {
+    return { values: ['15000', '5000', '8000', '500000', '28', '0', '0', '0', '0', '0'], pick: 4, factors: defaults.slice(), fixed: Array(6).fill(null) };
+}
+function restoreEasy(saved) {
+    // 旧设置的第七项是提取率，移除后保留后面的通胀、涨薪和其他收支。
+    const { values, pick, goalAge, factors, fixed } = saved;
+    return { values: values.length === 11 ? [...values.slice(0, 6), ...values.slice(7)] : values,
+        pick, goalAge, factors, fixed };
+}
+function calculate(s, extra = 0, limit = 1200, trace = null) {
+    const v = s.values.map(Number);
+    if (s.values.length !== labels.length || s.values.some((x, i) => (x.trim() === '' && i !== 4) || !Number.isFinite(v[i]) || v[i] < ([5, 7].includes(i) ? -99 : 0) || v[i] > 1e12) || !v[1] || !v[2] || v[4] > 120 || [5, 6, 7].some(i => v[i] > 100))
+        return null;
+    const [pay, now, ideal, asset, , growth, inflation, raise, other, cost] = v;
+    const start = asset - cost;
+    const targets = s.factors.map((x, i) => s.fixed[i] ?? (i < 2 ? ideal * x : ideal * 12 * 25 * x / 100));
+    if (targets.some((x, i) => !Number.isFinite(x) || x <= 0 || (i > 0 && x <= targets[i - 1])))
+        return null;
+    const months = targets.map(() => -1);
+    let a = start;
+    for (let m = 0; m <= limit; m++) {
+        const infl = Math.pow(1 + inflation / 100, m / 12);
+        trace?.(m, a, infl, pay * Math.pow(1 + raise / 100, m / 12) + other - now * infl, targets[4] * infl);
+        targets.forEach((target, i) => { if (months[i] < 0 && a >= target * (s.fixed[i] == null ? infl : 1) - 0.000001)
+            months[i] = m; });
+        if (m < limit)
+            a = a * (a > 0 ? Math.pow(1 + growth / 100, 1 / 12) : 1) + pay * Math.pow(1 + raise / 100, m / 12) + other - now * infl + extra;
+    }
+    return { targets, months, start, balance: a, saving: pay + other - now, current: months.lastIndexOf(0) };
+}
+
+const $=id=>document.getElementById(id),titles=['走势曲线','年龄时间轴','年度明细']
+let s=newEasy(),selected=17,active=0,rows,hit,years=30
+const fmt=x=>Number((x/10000).toFixed(2)).toLocaleString('zh-CN'),w=x=>fmt(x)+' 万'
+function compute(){
+ let flow=0,last,prev=0
+ rows=[]
+ const r=calculate(s,0,years*12,(m,a,f,saving,target)=>{
+ if(m%12===0){
+ rows.push({age:+s.values[4]+m/12,a,target,real:a/f,save:flow,gain:m?a-last-flow:0})
+ last=a;flow=0
+ }
+ flow+=saving
+ })
+ const m=r.months[4]
+ hit=m<0?'这 '+years+' 年内未达到工作自由目标':m===0?'已达到工作自由目标':'预计 '+(+s.values[4]+Math.floor(m/12))+' 岁'+(m%12?'零 '+m%12+' 个月':'')+' 达到工作自由'
+}
+function chart(){
+ const lo=Math.min(0,...rows.map(r=>r.a)),hi=Math.max(...rows.flatMap(r=>[r.a,r.target]))
+ const x=j=>48+j*253/years,y=n=>190-(n-lo)*163/(hi-lo)
+ const line=(k,color,dash)=>'<polyline fill="none" stroke="'+color+'" stroke-width="2.6" stroke-dasharray="'+dash+'" points="'+rows.map((r,j)=>x(j)+','+y(r[k])).join(' ')+'"/>'
+ let out='<svg viewBox="0 0 320 222" onpointerdown="drag(event,this)" onpointermove="if(event.buttons)drag(event,this)" font-size="11" fill="#777567">'
+ for(let j=0;j<=4;j++){let n=lo+(hi-lo)*j/4;out+='<path d="M48 '+y(n)+'h253" stroke="#ddd7c7"/><text x="43" text-anchor="end" y="'+(y(n)+4)+'">'+Math.round(n/10000)+'</text>'}
+ for(let j=0;j<=years;j+=years/5)out+='<text text-anchor="middle" x="'+x(j)+'" y="211">'+rows[j].age+'岁</text>'
+ return out+line('target','#bd7941','5 4')+line('a','#306950','none')+'<g id="pin"></g></svg>'
+}
+function drag(e,el){el.setPointerCapture(e.pointerId);const b=el.getBoundingClientRect();pick(Math.round(((e.clientX-b.left)/b.width*320-48)*years/253))}
+function pick(j){
+ selected=Math.max(0,Math.min(years,j));const r=rows[selected]
+ const lo=Math.min(0,...rows.map(r=>r.a)),hi=Math.max(...rows.flatMap(r=>[r.a,r.target]))
+ $('pin').innerHTML='<path stroke="#527760" stroke-dasharray="2 3" d="M0 20V190"/><circle cy="'+(190-(r.a-lo)*163/(hi-lo))+'" r="5" fill="#306950" stroke="white"/>'
+ $('pin').setAttribute('transform','translate('+(48+selected*253/years)+' 0)')
+ $('range').value=selected
+ $('curve').innerHTML=r.age+' 岁预计拥有<br><strong>'+fmt(r.a)+'</strong> 万元<br>相当于今天的 <b>'+w(r.real)+'</b> 元购买力'
+ $('gap').innerHTML='届时目标 '+w(r.target)+' 元 · '+(r.a>=r.target?'超出 ':'还差 ')+w(Math.abs(r.a-r.target))+' 元'
+ $('age').innerHTML='<button onclick="pick(selected-1)">−</button><strong>'+r.age+' 岁</strong><button onclick="pick(selected+1)">＋</button>'
+ $('timeline').innerHTML=[...new Set([0,5,10,15,20,25,30,selected])].sort((a,b)=>a-b).map(k=>'<button class="time '+(k===selected?'on':'')+'" onclick="pick('+k+')">'+rows[k].age+' 岁<span style="--t:'+100*rows[k].target/hi+'%"><u style="width:'+Math.max(0,100*rows[k].a/hi)+'%"></u></span><b>'+fmt(rows[k].a)+'</b></button>').join('')
+ $('compare').innerHTML='比现在'+(r.a>=rows[0].a?'多 ':'少 ')+w(Math.abs(r.a-rows[0].a))+' 元<br>相当于今天的 '+w(r.real)+' 元'
+ $('detail').innerHTML=r.age+' 岁 · 预计资产 <b>'+w(r.a)+' 元</b><br>'+(selected?'过去一年结余 '+w(r.save)+'，投资收益 '+w(r.gain):'已扣除一次性支出')
+ document.querySelectorAll('.scroll button').forEach((b,k)=>{b.classList.toggle('on',k===selected);if(k===selected){const box=$('list'),dy=b.getBoundingClientRect().top-box.getBoundingClientRect().top;if(dy<0||dy>box.clientHeight-40)box.scrollTop+=dy-110}})
+}
+function render(){
+ compute()
+ $('params').textContent='示例试算 · '+s.values[4]+' 岁起 · 年化收益 '+s.values[5]+'% · 通胀 '+s.values[6]+'%'
+ $('tabs').innerHTML=titles.map((t,i)=>'<button onclick="active='+i+';render()" class="'+(i===active?'on':'')+'">0'+(i+1)+' '+t+'</button>').join('')
+ const body=[
+ '<div class="hero" id="curve"></div><div class="row"><b>━ 预计资产</b><i>┄ 工作自由目标</i><small>万元</small></div>'+chart()+'<input id="range" aria-label="查看年龄" type="range" min="0" max="30" oninput="pick(+this.value)"><div id="gap"></div><div class="tag">'+hit+'</div>',
+ '<div class="hero row" id="age"></div><div class="row"><b>预计资产 · 万元</b><i>│ 当年目标</i></div><div id="timeline"></div><div class="tag" id="compare"></div>',
+ '<div class="hero" id="detail"></div><div class="row"><small>每年末 · 单位万元</small><button onclick="pick(0)">回到现在 ↑</button></div><div class="grid"><span>年龄</span><span>当年结余</span><span>投资收益</span><span>期末资产</span></div><div class="scroll" id="list">'+rows.map((r,j)=>'<button class="grid" onclick="pick('+j+')"><span>'+r.age+'</span><span>'+(j?fmt(r.save):'—')+'</span><span>'+(j?fmt(r.gain):'—')+'</span><b>'+fmt(r.a)+'</b></button>').join('')+'</div><div class="tag">上年资产 ＋ 当年结余 ＋ 投资收益<br>＝ 当年期末资产</div>'
+ ]
+ $('cards').innerHTML=titles.map((t,i)=>'<section class="'+(active===i?'visible':'')+'"><div class="row"><h2><em>0'+(i+1)+'</em>'+['什么时候能工作自由？','那一年，我有多少钱？','我的钱从哪里来？'][i]+'</h2><img alt="阿白" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJiaXJkIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IumYv+eZvSIgdmlld0JveD0iMCAwIDE4MCAxOTAiIHN0eWxlPSJvdmVyZmxvdzpoaWRkZW4iICBmaWxsPSJub25lIiBzdHJva2U9IiMxODNlMzciIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8ZWxsaXBzZSBjeD0iOTQiIGN5PSIxNzIiIHJ4PSI2NSIgcnk9IjkiIHN0cm9rZT0ibm9uZSIgZmlsbD0iIzE4M2UzNyIgb3BhY2l0eT0iLjExIi8+CjxwYXRoIGQ9Ik03NiAxNTBsLTMgMTdxLTI1IDAtMTkgN2gyOGwyLTIybTI2LTEgNiAxNXEtMTkgNS0xMyAxMGgyNmwtMTAtMjgiIGZpbGw9IiNmZmFjNDUiLz4KPHBhdGggZD0iTTU1IDg3QzMxIDExMiAzNSAxNDYgNjUgMTU1UTEyNiAxNzYgMTYxIDEyNUwxNDEgMTI3UTEzNyAxMDcgMTAyIDkxTDk5IDY1TDU2IDYzWiIgZmlsbD0iI2ZmZmVmNiIvPgo8cGF0aCBkPSJNMTMwIDE0M1ExMTUgMTYwIDc3IDE1NSIgc3Ryb2tlPSIjZDVkZmQ3IiBzdHJva2Utd2lkdGg9IjYiLz4KPHBhdGggZD0iTTQ4IDk3TDg0IDg2TDEwMiAxNDRMNjAgMTUyWiIgZmlsbD0iIzIwNTg0NiIvPjxwYXRoIGQ9Ik01NSA5OEw4NSA5MU02MiAxNDRMOTQgMTM4IiBzdHJva2U9IiNmN2RlOWUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik02NSAxMTBsMTQtNCIgc3Ryb2tlPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xMTYgMTExUTEyMCAxMzAgOTQgMTQwUTc2IDE0NyA4MiAxMzRRNzAgMTMzIDc5IDEyM1E2OCAxMTcgOTUgMTA2IiBmaWxsPSIjZmZmZWY2Ii8+CjxwYXRoIGQ9Ik01NCA3NlE3NiA4NiAxMDEgNzRMMTA3IDkwUTc2IDEwMyA1MCA5MFoiIGZpbGw9IiMyNzc1NWUiLz4KPHBhdGggZD0iTTcyIDk1bDEwIDEwIDgtMTIiIGZpbGw9IiNmNGIzNGYiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTUgNzMgNTcpIj4KPHBhdGggZD0iTTUyIDc5QzI4IDc0IDI0IDQ5IDM4IDMxUTQ2IDIxIDYzIDIwUTUxIDcgNzIgMTRRODUgMiA4MiAxOEMxMjMgMTYgMTMxIDY4IDEwMSA3OVE3OSA5MCA1MiA3OVoiIGZpbGw9IiNmZmZlZjYiLz4KPHBhdGggZD0iTTQ5IDU4UTM4IDUyIDMwIDU4UTIyIDYxIDkgNjJROCA3MyAzMiA3NFE0NSA3NSA1NCA2NSIgZmlsbD0iI2ZmYWM0NSIvPjxwYXRoIGQ9Ik0xMyA2N1EzNSA2OSA0NyA2MyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPGcgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSI0MiIgY3k9IjQ0IiByPSIxMSIvPjxjaXJjbGUgY3g9Ijc4IiBjeT0iNDgiIHI9IjE1Ii8+PHBhdGggZD0iTTU0IDQ2cTQtMyA5IDFtMzAgMCAxNi01Ii8+PC9nPgo8ZyBmaWxsPSIjMTgzZTM3IiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSI0MiIgY3k9IjQ0IiByeD0iMy4xIiByeT0iNSIvPjxlbGxpcHNlIGN4PSI3NSIgY3k9IjQ4IiByeD0iMy43IiByeT0iNS44Ii8+PC9nPjxwYXRoIGQ9Ik03MCAzOGw5LTIiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxlbGxpcHNlIGN4PSI5NCIgY3k9IjYyIiByeD0iOCIgcnk9IjQiIGZpbGw9IiNmNmI3ODciIHN0cm9rZT0ibm9uZSIvPjwvZz4KPHBhdGggZD0iTTEzNCAyMXYyMm0tMTAtMTFoMjAiIHN0cm9rZT0iI2U4OWEzMiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMTU1IiBjeT0iNTAiIHI9IjMiIGZpbGw9IiNlODlhMzIiIHN0cm9rZT0ibm9uZSIvPjwvc3ZnPg=="></div><small>'+['拖动曲线或滑杆，查看每一年的差距','点选年龄，或用加减键逐年查看','上下滚动，点一行查看当年的收支'][i]+'</small>'+body[i]+'</section>').join('')
+ pick(selected)
+}
+function edit(){
+ $('error').textContent=''
+ $('inputs').innerHTML=labels.map((l,i)=>'<label>'+l.replace('（选填）','')+'<span><button type="button" onclick="this.nextElementSibling.stepDown()">−</button><input required type="number" step="'+([100,100,100,1000,1,.1,.1,.1,100,100][i])+'" min="'+([5,7].includes(i)?-20:0)+'" max="'+(i===4?90:[5,6,7].includes(i)?30:999999999)+'" value="'+s.values[i]+'"><button type="button" onclick="this.previousElementSibling.stepUp()">＋</button></span></label>').join('')
+ $('dlg').showModal()
+}
+$('form').onsubmit=e=>{e.preventDefault();const next={...s,values:Array.from(document.querySelectorAll('input[type=number]'),el=>el.value)};if(!calculate(next)){$('error').textContent='当前和未来开支都要大于 0';return}s=next;$('dlg').close();render()}
+function resetAll(){s=newEasy();selected=17;render()}
+render()
+</script></html>
