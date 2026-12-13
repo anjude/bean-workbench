@@ -25,10 +25,10 @@ const maxBodyBytes = 4 << 20
 // outside the backend module's internal package boundary.
 type apiClaims struct {
 	jwt.RegisteredClaims
-	Openid    *string
-	Admin     *int8
-	AppId     *string
-	LoginType *int8
+	Openid     *string
+	Permission *int64 `json:"permission_bits"`
+	AppId      *string
+	LoginType  *int8
 }
 
 type appConfig struct {
@@ -94,9 +94,9 @@ func run(env string, admin bool, openidFile, identityTokenFile, method, apiPath,
 	if err != nil {
 		return err
 	}
-	adminClaim := int8(0)
+	permission := int64(0)
 	if admin {
-		adminClaim = 1
+		permission = 1
 	}
 	loginType := int8(1)
 	claims := apiClaims{
@@ -104,10 +104,10 @@ func run(env string, admin bool, openidFile, identityTokenFile, method, apiPath,
 			Issuer:    "so",
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Duration(ttlMinutes) * time.Minute)),
 		},
-		Openid:    &openid,
-		Admin:     &adminClaim,
-		AppId:     &cfg.App.GknowAppID,
-		LoginType: &loginType,
+		Openid:     &openid,
+		Permission: &permission,
+		AppId:      &cfg.App.GknowAppID,
+		LoginType:  &loginType,
 	}
 	token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString([]byte(cfg.App.JWTKey))
 	if err != nil {
