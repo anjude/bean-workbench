@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>大转盘 · 三版对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9e8e3;color:#353832;font:14px/1.55 system-ui,sans-serif}button,input,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:7px}button:hover{filter:brightness(.91);background-color:var(--s,#ffffff70)}header,main,footer{max-width:1240px;margin:auto;padding:15px;display:flex;align-items:center;gap:12px}header{flex-wrap:wrap}strong{font-size:19px;margin-right:auto}header button,select,.zoom{background:#fff9;border-radius:22px;padding:6px 13px}main{align-items:start;overflow:auto;scroll-snap-type:x mandatory;padding-top:0;gap:22px}article{flex:1;min-width:min(335px,92vw);scroll-snap-align:center}aside,.row,nav,.hero,.tile,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}aside{margin-bottom:10px;font-size:16px;font-weight:650}.zoom{font-size:12px}section{background:var(--bg);color:var(--ink);height:min(800px,82vh);border-radius:28px;overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-width:none;box-shadow:0 6px 14px #423a2710;border:1px solid #0001}nav{height:54px;padding:0 17px;font-weight:650;position:sticky;top:0;background:var(--bg);z-index:4}nav span{width:63px;text-align:center;border:1px solid var(--edge);border-radius:30px;font-size:12px;padding:3px}nav button{width:63px;text-align:left;color:var(--p)}.pad{overflow:clip;padding:0 20px 25px}.hero{height:116px}.bird{width:92px;flex:none}h1,h2,p{margin:0}h1{font-size:24px;display:inline;background:linear-gradient(transparent 68%,var(--s) 68%,var(--s) 94%,transparent 94%);overflow-wrap:anywhere}small,.muted,footer{font-size:13px;opacity:.74}small{display:block;margin-top:5px;font-weight:400}h2{font-size:16px}.row{margin:21px 0 10px}.row button{flex:none}.row button,.link{color:var(--p);font-weight:600}.tile,.line{width:100%;text-align:left;border-bottom:1px dashed var(--edge);padding:15px 4px;font-weight:650;font-size:16px;overflow-wrap:anywhere}.tile b,.line b{flex:1}.icon{width:51px;height:51px;background:var(--surface);border-radius:48% 52% 46% 54%;padding:8px;color:var(--p)}.grid,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid .tile,.pair button,.box{border:1px solid var(--edge);border-radius:16px;background:var(--surface);padding:14px;text-align:left}.grid .tile{display:block;position:relative;margin:5px 0;background:linear-gradient(155deg,var(--surface),var(--bg));box-shadow:1px 3px var(--edge);font-size:15px}.grid .tile:before{content:'';position:absolute;width:47px;height:14px;background:var(--s);top:-7px;left:34%;transform:rotate(-5deg);opacity:.85}.grid .tile:nth-child(even):before{transform:rotate(6deg)}.grid svg{display:block;background:none;width:62px;height:62px;padding:6px;margin:0 auto 8px}.grid i{display:none}.pair button{font-weight:650}.box{padding:12px;font-size:13px}.primary{background:var(--p);color:var(--bg);border-radius:15px;width:100%;font-size:17px;font-weight:700;padding:13px;box-shadow:0 3px var(--edge)}.primary:hover{background:var(--p)}button:disabled{opacity:.55}.center{text-align:center}.stage{container-type:inline-size;margin:25px auto 18px;position:relative;width:min(96%,302px);aspect-ratio:1}.disc{width:100%;height:100%;border-radius:50%;border:2px solid var(--p);box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--edge),0 11px 0 var(--edge);position:relative}.disc span{position:absolute;top:50%;left:50%;font-weight:650;font-size:14px;white-space:nowrap}.stage:before{content:'';position:absolute;top:-15px;left:calc(50% - 13px);border-top:33px solid var(--p);border-inline:13px solid transparent;z-index:2}.hub{position:absolute;inset:38%;border-radius:50%;background:var(--bg);border:1px solid var(--edge);display:grid;place-items:center}.hub .bird{width:86%}.tabs{display:flex;overflow:auto;gap:6px;scrollbar-width:none;padding:10px 0}.tabs button,.chip{border:1px solid var(--edge);border-radius:20px;white-space:nowrap;padding:7px 12px}.on{background:var(--s);color:var(--p);font-weight:650}.answer{font-size:20px;font-weight:700;overflow-wrap:anywhere;margin:12px 0;color:var(--p)}.sheet{position:sticky;bottom:0;z-index:6;background:var(--bg);border-radius:22px 22px 0 0;padding:1px 20px 22px;box-shadow:0 -2px 18px #0002,0 -800px 0 800px #18171044;max-height:80%;overflow:auto}.sheet label{display:block;padding:10px;border-bottom:1px dashed var(--edge);overflow-wrap:anywhere}input{accent-color:var(--p)}input[type=text]{border:1px solid var(--edge);border-radius:10px;min-width:0;flex:1}.solo article:not(.focus){display:none}.focus{max-width:465px;margin:auto}.focus section{height:84vh}.v1 .stage{max-width:258px}.v2 .stage{max-width:276px}.v2 .hero{height:100px}.v2 .hero .bird{width:75px}footer{padding-top:0}@media(max-width:720px){article{flex:none;width:calc(100vw - 37px)}header{gap:6px;padding:10px}strong{font-size:16px}section{height:77svh}.pad{padding-inline:16px}}
+
+.hero{height:104px}.hero small{font-size:12px;max-width:205px}.hero .bird{width:76px}.row{margin:15px 0 6px}.tile{padding:11px 3px;cursor:pointer}.tile input{width:21px;height:21px;flex:none}.tile i{font-style:normal;font-size:22px;color:var(--p)}.row .done{color:var(--bg)}.v1 .tile{position:relative;border:1px solid var(--edge);border-radius:13px;margin:10px 0;padding:10px;background:var(--surface);box-shadow:0 2px var(--edge)}.v1 .icon{background:var(--bg)}.v1 .tile:before{content:'';position:absolute;top:-5px;left:10px;width:35px;height:11px;background:var(--s);transform:rotate(-7deg)}.v2 .catalog{border:1px solid var(--edge);border-radius:6px 16px 16px 6px;background:linear-gradient(90deg,var(--surface) 20px,var(--edge) 20px 21px,transparent 21px);padding:0 12px 0 30px;box-shadow:2px 3px var(--surface)}.v2 .tile{position:relative}.v2 .tile:before{content:'';position:absolute;left:-36px;width:19px;height:5px;background:var(--p);border-radius:5px;opacity:.65}.v2 .tile:last-child{border:none}.v2 .icon{width:40px;height:40px;background:none;padding:2px}.v2 h2,.v0 h2{background:linear-gradient(transparent 70%,var(--s) 70%)}.v2 .box{background:transparent}.catalog .box{margin:10px 0}
+</style>
+<header><strong>大转盘 · 页面对照</strong><select id="palette"></select><button id="night">夜间</button></header><main></main><footer>点击每版独立试玩，窄屏可左右滑动。使用示例候选，刷新后重置。好友房间和微信分享仅展示入口。</footer>
+<template id="bird"><svg xmlns="http://www.w3.org/2000/svg" class="bird" role="img" aria-label="阿白" viewBox="0 0 180 190" style="overflow:hidden"  fill="none" stroke="#183e37" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="94" cy="172" rx="65" ry="9" stroke="none" fill="#183e37" opacity=".11"/>
+<path d="M76 150l-3 17q-25 0-19 7h28l2-22m26-1 6 15q-19 5-13 10h26l-10-28" fill="#ffac45"/>
+<path d="M55 87C31 112 35 146 65 155Q126 176 161 125L141 127Q137 107 102 91L99 65L56 63Z" fill="#fffef6"/>
+<path d="M130 143Q115 160 77 155" stroke="#d5dfd7" stroke-width="6"/>
+<path d="M48 97L84 86L102 144L60 152Z" fill="#205846"/><path d="M55 98L85 91M62 144L94 138" stroke="#f7de9e" stroke-width="3"/><path d="M65 110l14-4" stroke="#fff"/>
+<path d="M116 111Q120 130 94 140Q76 147 82 134Q70 133 79 123Q68 117 95 106" fill="#fffef6"/>
+<path d="M54 76Q76 86 101 74L107 90Q76 103 50 90Z" fill="#27755e"/>
+<path d="M72 95l10 10 8-12" fill="#f4b34f"/>
+<g transform="rotate(-5 73 57)">
+<path d="M52 79C28 74 24 49 38 31Q46 21 63 20Q51 7 72 14Q85 2 82 18C123 16 131 68 101 79Q79 90 52 79Z" fill="#fffef6"/>
+<path d="M49 58Q38 52 30 58Q22 61 9 62Q8 73 32 74Q45 75 54 65" fill="#ffac45"/><path d="M13 67Q35 69 47 63" stroke-width="2.5"/>
+<g stroke-width="3"><circle cx="42" cy="44" r="11"/><circle cx="78" cy="48" r="15"/><path d="M54 46q4-3 9 1m30 0 16-5"/></g>
+<g fill="#183e37" stroke="none"><ellipse cx="42" cy="44" rx="3.1" ry="5"/><ellipse cx="75" cy="48" rx="3.7" ry="5.8"/></g><path d="M70 38l9-2" stroke-width="2.5"/>
+<ellipse cx="94" cy="62" rx="8" ry="4" fill="#f6b787" stroke="none"/></g>
+<path d="M134 21v22m-10-11h20" stroke="#e89a32" stroke-width="4"/><circle cx="155" cy="50" r="3" fill="#e89a32" stroke="none"/></svg></template>
+<script>
+const colors=[
+  {
+    value: 'apricot', label: '暖杏色', primary: '#985423', soft: '#ffe2b9', onTint: '#673b1d',
+    background: '#fcf9f0', surface: '#fff0db', text: '#38372f', border: '#e5d9c6',
+    night: '#ffc48d', nightSurface: '#443426', nightBorder: '#48453e',
+  },
+  {
+    value: 'sage', label: '浅鼠尾草', primary: '#3f6253', soft: '#dce9dd', onTint: '#244c39',
+    background: '#f8faf4', surface: '#e7eee5', text: '#243b30', border: '#d6e0d3',
+    night: '#a9d9bc', nightSurface: '#2d3c34', nightBorder: '#42594d',
+  },
+  {
+    value: 'pink', label: '樱花粉', primary: '#963958', soft: '#fad2df', onTint: '#68223e',
+    background: '#fff8fa', surface: '#fce9ef', text: '#402d35', border: '#ebd4dc',
+    night: '#ffb1ca', nightSurface: '#462e39', nightBorder: '#624451',
+  },
+  {
+    value: 'linen', label: '亚麻米白', primary: '#605748', soft: '#e8dfcd', onTint: '#463e33',
+    background: '#fcf9f0', surface: '#f4efe6', text: '#3c3935', border: '#d6ccba',
+    night: '#dfd1bb', nightSurface: '#38352f', nightBorder: '#48453e',
+  },
+]
+const $=s=>document.querySelector(s),main=$('main'),palette=$('#palette')
+let dark=false
+palette.innerHTML=colors.map(x=>'<option>'+x.label+'</option>').join('')
+function theme(){let c=colors[palette.selectedIndex];Object.entries({p:dark?c.night:c.primary,bg:dark?'#222320':c.background,ink:dark?'#fff8ea':c.text,surface:dark?c.nightSurface:c.surface,s:dark?c.nightBorder:c.soft,edge:dark?c.nightBorder:c.border}).forEach(([k,v])=>main.style.setProperty('--'+k,v))}
+palette.onchange=theme;$('#night').onclick=e=>{dark=!dark;e.target.textContent=dark?'日间':'夜间';theme()};theme()
+const bird=$('#bird').innerHTML,icons=['M3 15h34Q32 34 20 34T3 15M10 36h20M16 15L32 3M23 15L38 6','M20 37Q6 22 6 15a14 14 0 1 1 28 0Q34 22 20 37ZM25 15a5 5 0 1 1-10 0 5 5 0 1 1 10 0','M7 9L32 5L36 31L10 35ZM14 16h.4M26 24h.4M20 20h.4M24 14h.4M16 26h.4','M5 16h30v20H5zM2 10h36v8H2zM20 10v26M20 10C0 10 13 -7 20 10C40 10 27 -7 20 10']
+const esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const all=[]
+;['手账清单','贴纸卡片','线装手账'].forEach((name,v)=>{
+let a=document.createElement('article');main.append(a);a.className='v'+v;a.innerHTML='<aside>0'+(v+1)+'　'+name+'<button class="zoom">放大 ↗</button></aside><section></section>'
+let s=a.querySelector('section');a.querySelector('button').onclick=e=>{let on=a.classList.toggle('focus');main.classList.toggle('solo',on);e.target.textContent=on?'返回对照':'放大 ↗';a.scrollIntoView({inline:'center',block:'nearest'})}
+let list=['今天吃什么','深圳周末去哪逛','周末玩点啥','送什么礼物'].map((title,i)=>({title,tag:['清淡 重口','室内 户外','独处 一起','实用 兴趣'][i].split(' '),items:['云吞面 寿司 粥铺 蒸饺 火锅 烤肉 酸菜鱼 麻辣烫','深圳博物馆 美术馆 图书馆 音乐厅 深圳湾公园 莲花山 大梅沙 梧桐山','阅读 拼图 摄影 练琴 桌游 骑行 野餐 羽毛球','保温杯 台灯 背包 耳机 黑胶唱片 咖啡豆 积木 相机'][i].split(' '),off:new Set,h:[]}))
+let idx=0,w=list[0],busy=false,page='menu',fav=new Set([0,1,3])
+const btn=(key,t,c='')=>'<button class="'+c+'" data-k="'+key+'">'+t+'</button>',chosen=()=>w.items.filter(x=>!w.off.has(x))
+function mine(){return '<div class="row"><h2>我的转盘</h2>'+btn('new','＋ 新建转盘')+'</div>'+(list.length===4?'<div class="box">新建或复制的转盘会放在这里。</div>':list.slice(4).map((x,j)=>btn(j+4,esc(x.title)+' ›','line')).join(''))+'<div class="row"><h2>和朋友一起</h2></div><div class="pair">'+btn('room','共同建盘<small>一起填选项</small>')+btn('room','抽签转盘<small>从朋友里抽人</small>')+'</div>'}
+function draw(){
+let menu=page==='menu',items=chosen(),n=items.length
+s.innerHTML='<nav>'+btn(menu?'back':'menu',menu?'‹ 首页':'‹ 返回')+'大转盘<span>•••　◉</span></nav><div class="pad"></div>'
+let d=s.lastChild
+const card=(x,i)=>'<svg class="icon" viewBox="0 0 40 40"><path d="'+icons[i]+'" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><b>'+x.title+'<small>'+['按口味选','室内或户外','按人数选','按喜好选'][i]+' · '+x.items.length+' 个候选</small></b>'
+if(page==='square'){
+s.querySelector('nav').innerHTML=btn('menu','‹ 返回')+'系统转盘广场<span>•••　◉</span>'
+d.innerHTML='<div class="hero"><div><h1>选择常用转盘</h1><small>勾选后显示在「帮我选」</small></div>'+bird+'</div><div class="catalog">'+list.slice(0,4).map((x,i)=>'<label class="tile">'+card(x,i)+'<input type="checkbox" data-fav="'+i+'" '+(fav.has(i)?'checked':'')+'></label>').join('')+'</div><div class="row">'+btn('menu','完成','primary done')+'</div>';return}
+if(menu){
+d.innerHTML='<div class="hero"><div><h1>今天想选什么？</h1><small>选一个主题，可以直接转，也可以先筛选。</small></div>'+bird+'</div><div class="row"><h2>帮我选</h2>'+btn('square','系统转盘广场 ›')+'</div><div class="catalog">'+(fav.size?list.slice(0,4).map((x,i)=>fav.has(i)?btn(i,card(x,i)+'<i>›</i>','tile'):'').join(''):'<div class="box">去系统转盘广场勾选常用转盘。</div>')+'</div>'+mine();return}
+d.innerHTML='<div class="row"><h1>'+esc(w.title)+'</h1>'+btn('filter','筛选 · '+n+' 项','chip')+'</div><div class="center">'+(n?'<div class="stage"><div class="disc"></div><div class="hub">'+bird+'</div></div>':'<p class="box">还没有候选，请先添加或勾选。</p>')+'<div class="answer">'+(w.r?esc(w.r):'')+'</div>'+btn(n?'go':'filter',n?w.r?'再转一次':'转一下':'编辑候选','primary')+(w.r?'<div>'+btn('exclude',w.off.has(w.r)?'恢复此项':'排除此项','link')+btn('share','分享','link')+'</div>':'')+'</div><div class="row">'+btn('filter','编辑候选')+btn('copy','复制转盘')+btn('history','历史 '+w.h.length+' ›')+'</div>'
+if(!n)return
+let disc=s.querySelector('.disc'),step=360/n
+disc.style.background='conic-gradient(from '+(-step/2)+'deg,'+items.map((_,i)=>(i%2?'var(--surface)':'var(--s)')+' '+i*step+'deg '+(i+1)*step+'deg').join(',')+')'
+let j=items.indexOf(w.r);disc.style.transform='rotate('+(-Math.max(j,0)*step)+'deg)'
+disc.innerHTML=items.map((x,i)=>'<span style="transform:translate(-50%,-50%) rotate('+i*step+'deg) translateY(-33cqi) rotate('+(n>6?90:0)+'deg)">'+esc(x.length>4?x.slice(0,3)+'…':x)+'</span>').join('')
+}
+function sheet(title,body){s.querySelector('.sheet')?.remove();s.insertAdjacentHTML('beforeend','<div class="sheet"><div class="row"><h2>'+title+'</h2>'+btn('close','关闭 ×')+'</div>'+body+'</div>')}
+function edit(){sheet('候选 · 已选 '+chosen().length+' 项','<div class="tabs">'+btn('all','全选')+btn('none','清空')+w.tag.map((t,i)=>btn('tag'+i,t)).join('')+'</div>'+w.items.map((x,i)=>'<label><input type=checkbox data-i="'+i+'" '+(w.off.has(x)?'':'checked')+'> '+esc(x)+'</label>').join('')+'<div class="row"><input type=text maxlength=24 placeholder="添加选项">'+btn('add','＋ 添加')+'</div>'+btn('close','完成','primary'))}
+function show(p,i=0){if(busy)return;idx=i;w=list[i];page=p;draw();s.scrollTop=0}
+all.push(show)
+s.onchange=e=>{if(e.target.hasAttribute("data-fav")){let i=+e.target.dataset.fav;e.target.checked?fav.add(i):fav.delete(i);return}let x=w.items[e.target.dataset.i];if(x){e.target.checked?w.off.delete(x):w.off.add(x);w.r='';edit()}}
+s.onclick=e=>{
+let k=e.target.closest('button')?.dataset.k;if(!k||busy)return
+if(!isNaN(k))return show('spin',+k)
+if(k==='square')return show('square')
+if(k==='menu')return show('menu')
+if(k==='close')return draw()
+if(k==='filter')return edit()
+if(k==='new')return sheet('新建转盘','<div class="row"><input type=text maxlength=24 placeholder="转盘名称">'+btn('create','创建')+'</div>')
+if(k==='create'||k==='copy'){let title=k==='copy'?w.title+' 副本':s.querySelector('input').value.trim();if(!title)return;list.push({title,items:k==='copy'?chosen():[],tag:[],off:new Set,h:[]});show('spin',list.length-1);if(k==='create')edit();return}
+if(k==='add'){let x=s.querySelector('input[type=text]').value.trim();if(!x||w.items.includes(x))return;if(w.items.length>=12){s.querySelector('input[type=text]').value='';s.querySelector('input[type=text]').placeholder='试玩最多 12 项';return}w.items.push(x);w.r='';return edit()}
+if(['none','all','tag0','tag1'].includes(k)){w.off=new Set(w.items.filter((x,i)=>k==='none'||k==='tag0'&&i>=4||k==='tag1'&&i<4));w.r='';return edit()}
+if(k==='exclude'){w.off.has(w.r)?w.off.delete(w.r):w.off.add(w.r);return draw()}
+if(k==='history')return sheet('转盘历史',w.h.map(x=>'<p class="line">'+esc(x)+'</p>').join('')||'还没转过')
+if(k!=='go')return sheet('页面预览',({room:'好友房间在微信中打开',share:'分享结果 · '+esc(w.r||''),back:'这里返回小程序首页'})[k])
+let arr=chosen(),i=Math.floor(Math.random()*arr.length),el=s.querySelector('.disc');busy=true;e.target.textContent='转动中…';s.querySelector('.answer').textContent=''
+el.animate([{transform:el.style.transform},{transform:'rotate('+(1440-i*360/arr.length)+'deg)'}],{duration:1950,easing:'cubic-bezier(.15,.58,.16,1)'}).onfinish=()=>{w.r=arr[i];w.h.unshift(w.r);busy=false;draw()}
+}
+draw()
+})
+</script></html>

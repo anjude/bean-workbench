@@ -1,0 +1,141 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>转盘配色</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#ebeae6;color:#383731;font:15px system-ui}header,main{display:flex;gap:14px;max-width:1500px;margin:auto;padding:18px;align-items:center}header{flex-wrap:wrap}h2{margin:0 auto 0 0;font-size:20px}button,select{border:none;background:#fff;border-radius:22px;padding:9px 15px;font:inherit;cursor:pointer}main{overflow:auto;scroll-snap-type:x mandatory}article{min-width:min(300px,90vw);flex:1;scroll-snap-align:center}section{background:var(--bg);color:var(--ink);border-radius:24px;padding:20px 16px;margin-top:15px}h3{font:700 21px "Songti SC",serif;margin:12px 0}canvas{width:100%;display:block;margin:20px 0}section button{background:var(--p);color:var(--bg);width:100%}article:has(.big){max-width:460px;margin:auto}main:has(.big) article:not(:has(.big)){display:none}b{cursor:pointer}small{float:right;font-weight:400}</style>
+<header><h2>转盘配色</h2><select id="theme"></select><select id="count"><option>8</option><option>5</option><option>12</option><option>24</option><option>60</option></select>项<button id="night">夜间</button><button id="spin">一起转</button></header><main></main><script>
+function paintDecisionWheel(ctx, canvasLogicalSize, options, rotation, title, colors) {
+    const center = canvasLogicalSize / 2;
+    const radius = center - 10;
+    ctx.clearRect(0, 0, canvasLogicalSize, canvasLogicalSize);
+    ctx.save();
+    ctx.translate(center, center);
+    ctx.rotate(rotation * Math.PI / 180);
+    if (!options.length) {
+        ctx.fillStyle = colors.sectors[0];
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        drawWheelOverlay(ctx, canvasLogicalSize, title, colors);
+        return;
+    }
+    const arc = (Math.PI * 2) / options.length;
+    options.forEach((option, index) => {
+        const start = -Math.PI / 2 + index * arc;
+        const end = -Math.PI / 2 + (index + 1) * arc;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, radius, start, end, false);
+        ctx.closePath();
+        ctx.fillStyle = colors.sectors[index % colors.sectors.length];
+        ctx.fill();
+        if (options.length <= 100) {
+            const labelAngle = -Math.PI / 2 + (index + 0.5) * arc;
+            const labelRadius = radius * 0.68;
+            const fontSize = options.length > 12 ? 28 : options.length > 8 ? 32 : 36;
+            ctx.fillStyle = colors.ink;
+            ctx.font = `${fontSize}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const label = fitArcLabel(ctx, option.name, radius * 0.58);
+            drawArcLabel(ctx, label, 0, 0, labelRadius, labelAngle);
+        }
+    });
+    ctx.beginPath();
+    for (let index = 0; index < options.length; index += 1) {
+        const boundaryAngle = -Math.PI / 2 + index * arc;
+        ctx.moveTo(Math.cos(boundaryAngle) * 48, Math.sin(boundaryAngle) * 48);
+        ctx.lineTo(Math.cos(boundaryAngle) * radius, Math.sin(boundaryAngle) * radius);
+    }
+    ctx.strokeStyle = colors.paper;
+    ctx.lineWidth = Math.max(1, radius * 0.012);
+    ctx.stroke();
+    ctx.restore();
+    drawWheelOverlay(ctx, canvasLogicalSize, title, colors);
+}
+function drawWheelOverlay(ctx, canvasLogicalSize, title, colors) {
+    const center = canvasLogicalSize / 2;
+    ctx.save();
+    ctx.translate(center, center);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.beginPath();
+    ctx.arc(0, 0, 48, 0, Math.PI * 2);
+    ctx.fillStyle = colors.accent;
+    ctx.fill();
+    ctx.strokeStyle = colors.paper;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.fillStyle = colors.paper;
+    ctx.font = 'bold 22px "Songti SC", serif';
+    ctx.fillText(fitArcLabel(ctx, title || '转盘', 84), 0, -10);
+    ctx.font = 'bold 20px sans-serif';
+    ctx.fillText('鹅拍板', 0, 14);
+    ctx.beginPath();
+    ctx.moveTo(0, -canvasLogicalSize / 2 + 42);
+    ctx.lineTo(-24, -canvasLogicalSize / 2 + 4);
+    ctx.lineTo(24, -canvasLogicalSize / 2 + 4);
+    ctx.closePath();
+    ctx.fillStyle = colors.accent;
+    ctx.fill();
+    ctx.restore();
+}
+function fitArcLabel(ctx, value, maxWidth) {
+    if (ctx.measureText(value).width <= maxWidth)
+        return value;
+    const characters = Array.from(value);
+    while (characters.length > 1 && ctx.measureText(`${characters.join('')}…`).width > maxWidth)
+        characters.pop();
+    return `${characters.join('')}…`;
+}
+function drawArcLabel(ctx, value, centerX, centerY, radius, middleAngle) {
+    ctx.save();
+    ctx.translate(centerX + Math.cos(middleAngle) * radius, centerY + Math.sin(middleAngle) * radius);
+    ctx.rotate(middleAngle);
+    if (middleAngle > Math.PI / 2 && middleAngle < Math.PI * 1.5)
+        ctx.rotate(Math.PI);
+    ctx.fillText(value, 0, 0);
+    ctx.restore();
+}
+
+const themes=[
+  {
+    value: 'apricot', label: '暖杏色', primary: '#985423', soft: '#ffe2b9', onTint: '#673b1d',
+    background: '#fcf9f0', surface: '#fff0db', text: '#38372f', border: '#e5d9c6',
+    night: '#ffc48d', nightSurface: '#443426', nightBorder: '#48453e',
+  },
+  {
+    value: 'sage', label: '浅鼠尾草', primary: '#3f6253', soft: '#dce9dd', onTint: '#244c39',
+    background: '#f8faf4', surface: '#e7eee5', text: '#243b30', border: '#d6e0d3',
+    night: '#a9d9bc', nightSurface: '#2d3c34', nightBorder: '#42594d',
+  },
+  {
+    value: 'pink', label: '樱花粉', primary: '#963958', soft: '#fad2df', onTint: '#68223e',
+    background: '#fff8fa', surface: '#fce9ef', text: '#402d35', border: '#ebd4dc',
+    night: '#ffb1ca', nightSurface: '#462e39', nightBorder: '#624451',
+  },
+  {
+    value: 'linen', label: '亚麻米白', primary: '#605748', soft: '#e8dfcd', onTint: '#463e33',
+    background: '#fcf9f0', surface: '#f4efe6', text: '#3c3935', border: '#d6ccba',
+    night: '#dfd1bb', nightSurface: '#38352f', nightBorder: '#48453e',
+  },
+],pairs={
+  apricot: ['#ffbe70', '#fff0d7', '#aa5928', '#4c3526'],
+  sage: ['#94caae', '#ecf5df', '#326c59', '#314438'],
+  pink: ['#ffa9c1', '#fff0ed', '#9a395c', '#523042'],
+  linen: ['#dac19c', '#fff6df', '#836547', '#463c31'],
+},main=document.querySelector('main')
+let dark=false,angle=0,frame
+theme.innerHTML=themes.map(p=>'<option>'+p.label+'</option>').join('')
+main.innerHTML=['01　原配色','02　主题双色','03　彩色糖纸 · 已应用','04　珊瑚撞色'].map(x=>'<article><b onclick="this.classList.toggle(&quot;big&quot;);this.lastChild.textContent=this.classList.contains(&quot;big&quot;)?&quot;返回&quot;:&quot;放大&quot;">'+x+'<small>放大</small></b><section><h3>今天吃什么？</h3><canvas width="600" height="600"></canvas><button onclick="turn()">转一下</button></section></article>').join('')
+function paint(){
+const p=themes[theme.selectedIndex],paper=dark?'#212220':p.background,accent=dark?p.night:p.primary,ink=dark?'#fff8ed':p.text
+const [a,b,c,d]=pairs[p.value],sets=[ dark
+        ? [p.nightSurface, '#35443c', p.nightBorder, '#483b34', '#314043', '#493a41']
+        : [p.soft, '#e2ebdb', p.surface, '#f8e2c8', '#dce9e7', '#f8e7bf'],dark?[c,d]:[a,b],dark?['#954b56','#385978','#446e61','#8a582b']:['#ffa6a1','#a6d2fa','#91d9bd','#ffd16d'],dark?[c,p.nightSurface]:['#ef9073',b]]
+main.style.cssText='--bg:'+paper+';--p:'+accent+';--ink:'+ink
+let labels='云吞面 烤肉 火锅 炒饭 寿司 烧鹅 蒸饺 披萨 拉面 汉堡 沙拉 烤鱼'.split(' ')
+const items=Array.from({length:+count.value},(_,i)=>({name:labels[i%12]}))
+document.querySelectorAll('canvas').forEach((el,i)=>{const ctx=el.getContext('2d');paintDecisionWheel(ctx,600,items,angle-180/items.length,'今天吃什么',{paper,ink,accent,sectors:sets[i]})})
+}
+function turn(){cancelAnimationFrame(frame);let t=performance.now(),start=angle,n=+count.value;function tick(now){let f=Math.min(1,Math.max(0,(now-t)/2100));angle=start+(1080+Math.floor(n*.65)*360/n)*(1-(1-f)**4);paint();if(f<1)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
+spin.onclick=turn;night.onclick=()=>{dark=!dark;night.textContent=dark?'日间':'夜间';paint()};theme.onchange=count.onchange=()=>{cancelAnimationFrame(frame);angle=0;paint()};paint()
+</script></html>

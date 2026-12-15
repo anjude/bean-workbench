@@ -1,0 +1,184 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>转盘结果 · 四版对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eae9e4;color:#343932;font:14px/1.5 system-ui,sans-serif}header,main,footer{display:flex;max-width:1590px;margin:auto;padding:14px;gap:14px;align-items:center}header{flex-wrap:wrap}button,select{font:inherit;color:inherit;background:#ffffffbb;border:0;padding:7px 12px;border-radius:20px;cursor:pointer}button:hover{filter:brightness(.95)}h2{margin:0 auto 0 0;font-size:19px}main{padding-top:0;overflow:auto;scroll-snap-type:x mandatory}article{flex:1;min-width:min(300px,91vw);scroll-snap-align:center}aside,nav,.line,.act,.dock{display:flex;align-items:center;justify-content:space-between;gap:8px}aside{font-size:16px;font-weight:650;margin-bottom:9px}aside button{font-size:12px}.solo article:not(.zoom){display:none}.zoom{max-width:440px;margin:auto}section{height:min(820px,82vh);display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:25px;overflow:hidden;container-type:inline-size}nav{padding:12px 5%;font-weight:600;font-size:16px}nav span{width:60px}nav span:last-child{font-size:12px;text-align:center;border:1px solid var(--edge);border-radius:24px;padding:4px}nav span:first-child{font-size:23px;line-height:1}.scroll{flex:1;overflow:auto;scrollbar-width:none;padding:0 0 20px}.line,.panel,.spin{margin-inline:5.33cqw}.line{font-size:12px;color:var(--accent)}h1,h3{font-family:"Songti SC",STSong,serif;line-height:1.3;margin:0;color:var(--ink)}h1{font-size:5.33cqw}mark{color:inherit;background:linear-gradient(transparent 64%,var(--tint) 64% 92%,transparent 92%)}canvas{display:block;width:92cqw;margin:4cqw auto 6cqw;border-radius:50%;background:#f4e8d5;box-shadow:0 0 0 1.3cqw #fffdf8,0 7px 15px #473b2118}.spin{width:89.34cqw;background:var(--accent);color:var(--paper);font-size:4cqw;font-weight:650;padding:3cqw;border-radius:50px}.dock{padding:9px 5.6%;border-top:1px solid var(--edge);font-size:13px}.dock span{padding:8px;border-radius:6px;border:1px solid var(--edge);text-align:center}.dock span:first-child{flex:1;background:var(--soft);color:var(--accent);font-weight:600}.panel{position:relative;margin-top:17px;overflow-wrap:anywhere}.tag{font-size:12px;color:var(--accent);font-weight:600}h3{font-size:21px;margin:4px 0}.note{font-size:12px;opacity:.76}.act{justify-content:flex-end;gap:14px;margin-top:8px}.act button{border-radius:6px;background:transparent;padding:5px 0;font-size:12px;color:var(--accent);font-weight:600}.act button:disabled{opacity:.38}.act button:first-child{color:var(--ink);font-weight:400}.v0 .panel{background:var(--soft);text-align:center;border:1px solid var(--edge);border-radius:12px;padding:6px 10px;margin-top:9px}.v0 h3{min-height:41px;font-size:17px}.v0 .tag,.v0 .note{font-size:10px}.v0 .note{min-height:20px}.v0 .act{margin:0;gap:6px}.v0 .act button{padding:4px 9px;border:1px solid var(--edge);border-radius:30px;font-size:11px}.v0 .act button:last-child{background:var(--accent);color:var(--paper)}
+.v1 .copy{display:flex;align-items:center;gap:12px}.bird{width:19cqw;flex:none}.v1 .act{border-top:1px dashed var(--edge);padding-top:5px}.v1 h3 span{background:linear-gradient(transparent 65%,var(--tint) 65% 92%,transparent 92%)}
+.v2 .panel{background:var(--soft);box-shadow:0 3px 0 #473b2112;border-radius:3px 3px 17px 3px;padding:14px 16px 6px;text-align:center;margin-top:22px}.v2 .panel:before{content:'';position:absolute;top:-7px;left:35%;width:30%;height:14px;transform:rotate(-4deg);background:repeating-linear-gradient(120deg,#fff9e994 0 5px,#ffffff61 5px 8px),var(--tint);border:1px solid #98886519}.v2 .act{justify-content:space-around;border-top:1px dashed var(--edge);padding-top:3px}.v2 .act:before{content:"";height:14px;border-left:1px solid var(--edge);order:1}.v2 .act button:last-child{order:2}
+.v3 .panel{border-block:1px dashed var(--edge);display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:12px 0}.v3 .act{flex-direction:column;gap:6px;border-left:1px dashed var(--edge);padding-left:12px;margin:0}.v3 .act button:last-child{background:var(--tint);color:var(--ink);padding:5px 13px}.v3 h3{font-size:20px}.v3 .tag:before{content:'✓';padding-right:6px}.v3 .pending .tag:before{content:''}footer{font-size:12px;color:#64655e}dialog{border:0;border-radius:18px;padding:22px;max-width:85vw}dialog::backdrop{background:#0005}dialog button{background:#eee;display:block;margin:12px auto 0}
+@media(max-width:720px){article{flex:none;width:calc(100vw - 36px)}header{gap:6px;padding:10px}section{height:74svh}h2{font-size:16px}}
+</style>
+<header><h2>转盘结果 · 四版对照</h2><select id="theme"></select><button id="night">夜间</button><select id="sample"><option>已出结果</option><option>等待开始</option><option>长名称与备注</option><option>无备注</option></select><button id="run">一起转</button><button id="focusResult">看结果区</button></header><main></main>
+<footer>每版可单独转动、排除或恢复选项。分享仅预览文案，底栏只展示位置。样例数据刷新后重置。</footer>
+<dialog><div></div><button onclick="this.parentElement.close()">关闭</button></dialog>
+<template id="goose"><svg xmlns="http://www.w3.org/2000/svg" class="bird" role="img" aria-label="阿白" viewBox="0 0 180 190" style="overflow:hidden"  fill="none" stroke="#183e37" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="94" cy="172" rx="65" ry="9" stroke="none" fill="#183e37" opacity=".11"/>
+<path d="M76 150l-3 17q-25 0-19 7h28l2-22m26-1 6 15q-19 5-13 10h26l-10-28" fill="#ffac45"/>
+<path d="M55 87C31 112 35 146 65 155Q126 176 161 125L141 127Q137 107 102 91L99 65L56 63Z" fill="#fffef6"/>
+<path d="M130 143Q115 160 77 155" stroke="#d5dfd7" stroke-width="6"/>
+<path d="M48 97L84 86L102 144L60 152Z" fill="#205846"/><path d="M55 98L85 91M62 144L94 138" stroke="#f7de9e" stroke-width="3"/><path d="M65 110l14-4" stroke="#fff"/>
+<path d="M116 111Q120 130 94 140Q76 147 82 134Q70 133 79 123Q68 117 95 106" fill="#fffef6"/>
+<path d="M54 76Q76 86 101 74L107 90Q76 103 50 90Z" fill="#27755e"/>
+<path d="M72 95l10 10 8-12" fill="#f4b34f"/>
+<g transform="rotate(-5 73 57)">
+<path d="M52 79C28 74 24 49 38 31Q46 21 63 20Q51 7 72 14Q85 2 82 18C123 16 131 68 101 79Q79 90 52 79Z" fill="#fffef6"/>
+<path d="M49 58Q38 52 30 58Q22 61 9 62Q8 73 32 74Q45 75 54 65" fill="#ffac45"/><path d="M13 67Q35 69 47 63" stroke-width="2.5"/>
+<g stroke-width="3"><circle cx="42" cy="44" r="11"/><circle cx="78" cy="48" r="15"/><path d="M54 46q4-3 9 1m30 0 16-5"/></g>
+<g fill="#183e37" stroke="none"><ellipse cx="42" cy="44" rx="3.1" ry="5"/><ellipse cx="75" cy="48" rx="3.7" ry="5.8"/></g><path d="M70 38l9-2" stroke-width="2.5"/>
+<ellipse cx="94" cy="62" rx="8" ry="4" fill="#f6b787" stroke="none"/></g>
+<path d="M134 21v22m-10-11h20" stroke="#e89a32" stroke-width="4"/><circle cx="155" cy="50" r="3" fill="#e89a32" stroke="none"/></svg></template>
+<script>
+const decisionWheelColors = ['#ffb84d', '#ff806b', '#78b9a7', '#8caee8', '#c58bd5', '#f07891', '#6db9cb', '#e5a44f'];
+function paintDecisionWheel(ctx, canvasLogicalSize, options, rotation, title) {
+    const center = canvasLogicalSize / 2;
+    const radius = center - 10;
+    ctx.clearRect(0, 0, canvasLogicalSize, canvasLogicalSize);
+    ctx.save();
+    ctx.translate(center, center);
+    ctx.rotate(rotation * Math.PI / 180);
+    if (!options.length) {
+        ctx.fillStyle = '#f4e8d5';
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        drawWheelOverlay(ctx, canvasLogicalSize, title);
+        return;
+    }
+    const arc = (Math.PI * 2) / options.length;
+    options.forEach((option, index) => {
+        const start = -Math.PI / 2 + index * arc;
+        const end = -Math.PI / 2 + (index + 1) * arc;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, radius, start, end, false);
+        ctx.closePath();
+        ctx.fillStyle = decisionWheelColors[index % decisionWheelColors.length];
+        ctx.fill();
+        if (options.length <= 100) {
+            const labelAngle = -Math.PI / 2 + (index + 0.5) * arc;
+            const labelRadius = radius * 0.68;
+            const fontSize = options.length > 12 ? 28 : options.length > 8 ? 32 : 36;
+            ctx.fillStyle = '#493524';
+            ctx.font = `${fontSize}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const label = fitArcLabel(ctx, option.name, radius * 0.58);
+            drawArcLabel(ctx, label, 0, 0, labelRadius, labelAngle);
+        }
+    });
+    ctx.beginPath();
+    for (let index = 0; index < options.length; index += 1) {
+        const boundaryAngle = -Math.PI / 2 + index * arc;
+        ctx.moveTo(Math.cos(boundaryAngle) * 48, Math.sin(boundaryAngle) * 48);
+        ctx.lineTo(Math.cos(boundaryAngle) * radius, Math.sin(boundaryAngle) * radius);
+    }
+    ctx.strokeStyle = '#fffaf1';
+    ctx.lineWidth = Math.max(1, radius * 0.012);
+    ctx.stroke();
+    ctx.restore();
+    drawWheelOverlay(ctx, canvasLogicalSize, title);
+}
+function drawWheelOverlay(ctx, canvasLogicalSize, title) {
+    const center = canvasLogicalSize / 2;
+    ctx.save();
+    ctx.translate(center, center);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.beginPath();
+    ctx.arc(0, 0, 48, 0, Math.PI * 2);
+    ctx.fillStyle = '#493524';
+    ctx.fill();
+    ctx.strokeStyle = '#fffdf8';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.fillStyle = '#fff7e8';
+    ctx.font = 'bold 22px "Songti SC", serif';
+    ctx.fillText(fitArcLabel(ctx, title || '转盘', 84), 0, -10);
+    ctx.font = 'bold 20px sans-serif';
+    ctx.fillText('鹅拍板', 0, 14);
+    ctx.beginPath();
+    ctx.moveTo(0, -canvasLogicalSize / 2 + 42);
+    ctx.lineTo(-24, -canvasLogicalSize / 2 + 4);
+    ctx.lineTo(24, -canvasLogicalSize / 2 + 4);
+    ctx.closePath();
+    ctx.fillStyle = '#e9684a';
+    ctx.fill();
+    ctx.restore();
+}
+function fitArcLabel(ctx, value, maxWidth) {
+    if (ctx.measureText(value).width <= maxWidth)
+        return value;
+    const characters = Array.from(value);
+    while (characters.length > 1 && ctx.measureText(`${characters.join('')}…`).width > maxWidth)
+        characters.pop();
+    return `${characters.join('')}…`;
+}
+function drawArcLabel(ctx, value, centerX, centerY, radius, middleAngle) {
+    ctx.save();
+    ctx.translate(centerX + Math.cos(middleAngle) * radius, centerY + Math.sin(middleAngle) * radius);
+    ctx.rotate(middleAngle);
+    if (middleAngle > Math.PI / 2 && middleAngle < Math.PI * 1.5)
+        ctx.rotate(Math.PI);
+    ctx.fillText(value, 0, 0);
+    ctx.restore();
+}
+
+const themes=[
+  {
+    value: 'apricot', label: '暖杏色', primary: '#985423', soft: '#ffe2b9', onTint: '#673b1d',
+    background: '#fcf9f0', surface: '#fff0db', text: '#38372f', border: '#e5d9c6',
+    night: '#ffc48d', nightSurface: '#443426', nightBorder: '#48453e',
+  },
+  {
+    value: 'sage', label: '浅鼠尾草', primary: '#3f6253', soft: '#dce9dd', onTint: '#244c39',
+    background: '#f8faf4', surface: '#e7eee5', text: '#243b30', border: '#d6e0d3',
+    night: '#a9d9bc', nightSurface: '#2d3c34', nightBorder: '#42594d',
+  },
+  {
+    value: 'pink', label: '樱花粉', primary: '#963958', soft: '#fad2df', onTint: '#68223e',
+    background: '#fff8fa', surface: '#fce9ef', text: '#402d35', border: '#ebd4dc',
+    night: '#ffb1ca', nightSurface: '#462e39', nightBorder: '#624451',
+  },
+  {
+    value: 'linen', label: '亚麻米白', primary: '#605748', soft: '#e8dfcd', onTint: '#463e33',
+    background: '#fcf9f0', surface: '#f4efe6', text: '#3c3935', border: '#d6ccba',
+    night: '#dfd1bb', nightSurface: '#38352f', nightBorder: '#48453e',
+  },
+]
+const $=x=>document.querySelector(x),main=$('main'),theme=$('#theme'),sample=$('#sample'),models=[]
+theme.innerHTML=themes.map(t=>'<option>'+t.label+'</option>').join('')
+let dark=false
+function palette(){const t=themes[theme.selectedIndex];main.style.cssText='--paper:'+(dark?'#212220':t.background)+';--accent:'+(dark?t.night:t.primary)+';--ink:'+(dark?'#fff8ed':t.text)+';--soft:'+(dark?t.nightSurface:t.surface)+';--edge:'+(dark?t.nightBorder:t.border)+';--tint:'+(dark?t.nightSurface:t.soft)}
+theme.onchange=palette;$('#night').onclick=e=>{dark=!dark;e.target.textContent=dark?'日间':'夜间';palette()};palette()
+const foods=['云吞面','寿司','小火锅','烤肉','砂锅粥','椰子鸡','牛肉粉','煲仔饭'],notes=['鲜虾云吞，配一碗清汤。','三文鱼和玉子烧拼盘。','番茄锅底，加一份手打牛肉丸。','生菜包烤肉，配一碟泡菜。','鲜虾和干贝一起熬。','先喝汤，再蘸沙姜酱油。','加酸笋和一勺辣椒油。','腊味双拼，记得留点锅巴。']
+;['现版','阿白手账','胶带便签','横向票根'].forEach((title,i)=>{
+const a=document.createElement('article');main.append(a);a.className='v'+i
+a.innerHTML='<aside>0'+i+'　'+title+'<button>放大 ↗</button></aside><section><nav><span>‹</span>大转盘<span>•••　◉</span></nav><div class="scroll"><div class="line"><h1><mark>今天吃什么？</mark></h1>复制转盘</div><canvas width="600" height="600"></canvas><button class="spin"></button><div class="panel"><div class="copy">'+(i===1?$('#goose').innerHTML:'')+'<div><div class="tag"></div><h3><span></span></h3><div class="note"></div></div></div><div class="act"><button>排除此项</button><button>分享</button></div></div></div><div class="dock"><span></span><span>查看历史</span></div></section>'
+const q=x=>a.querySelector(x),ctx=q('canvas').getContext('2d'),spin=q('.spin'),ex=q('.act button'),share=q('.act button:last-child')
+q('aside button').onclick=e=>{let on=a.classList.toggle('zoom');main.classList.toggle('solo',on);e.target.textContent=on?'返回对照':'放大 ↗';a.scrollIntoView({block:'nearest',inline:'center'})}
+let pool,index,angle,frame,busy=false,removed=false,labels
+function draw(){paintDecisionWheel(ctx,600,pool.map(j=>({name:labels[j]})),angle,'今天吃什么')}
+function render(){
+let waiting=index<0
+q('.panel').classList.toggle('pending',busy||waiting)
+q('.tag').textContent=busy?'指针当前指向':waiting?'本轮结果':i===0?'当前结果 · 鹅替你选好了':'本轮结果'
+q('h3 span').textContent=waiting?'转起来，鹅来拍板':labels[index]
+q('.note').textContent=waiting||sample.selectedIndex===3?'':sample.selectedIndex===2&&index===0?'可选清汤或红油，配鲜虾云吞、牛腩和一份白灼菜心。':notes[index]
+spin.textContent=busy?'停止转动':waiting?'开始转':'再转一次'
+ex.disabled=share.disabled=busy||waiting
+ex.textContent=removed?'恢复此项':'排除此项'
+q('.dock span').textContent='调整转盘内容（'+pool.length+'） ›'
+}
+function reset(){cancelAnimationFrame(frame);busy=removed=false;labels=[...foods];if(sample.selectedIndex===2)labels[0]='港式鲜虾云吞牛腩双拼竹升面';pool=labels.map((_,j)=>j);index=sample.selectedIndex===1?-1:0;angle=-180/pool.length;draw();render()}
+function stop(){cancelAnimationFrame(frame);busy=false;render()}
+function start(target){if(busy)return;removed=false;busy=true;let t=performance.now(),from=angle,delta=1080+((-(target+.5)*360/pool.length-from)%360+360)%360
+function tick(now){let f=Math.max(0,Math.min(1,(now-t)/2100));angle=from+delta*(1-(1-f)**3);index=pool[Math.floor(((-angle%360+360)%360)*pool.length/360)%pool.length];draw();render();if(f<1)frame=requestAnimationFrame(tick);else stop()}tick(t)}
+spin.onclick=()=>busy?stop():start(Math.floor(Math.random()*pool.length))
+ex.onclick=()=>{if(!removed&&pool.length<=2){popup('至少保留两个选项');return}removed=!removed;pool=removed?pool.filter(j=>j!==index):[...pool,index].sort((a,b)=>a-b);angle=-(Math.max(0,pool.indexOf(index))+.5)*360/pool.length;draw();render()}
+share.onclick=()=>popup('今天吃什么？　'+labels[index])
+models.push({reset,turn:r=>{stop();start(Math.floor(r*pool.length))},bottom:()=>q('.scroll').scrollTop=9999});reset()
+})
+function popup(msg){$('dialog div').textContent=msg;$('dialog').showModal()}
+sample.onchange=()=>models.forEach(m=>m.reset())
+$('#run').onclick=()=>{let r=Math.random();models.forEach(m=>m.turn(r))}
+$('#focusResult').onclick=()=>models.forEach(m=>m.bottom())
+</script></html>

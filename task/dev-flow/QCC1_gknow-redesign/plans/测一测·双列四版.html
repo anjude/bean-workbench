@@ -1,0 +1,418 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>测一测 · 双列四版并排对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e4e8e1;color:#24483e;font:14px system-ui,"PingFang SC",sans-serif}
+header,article{display:flex;align-items:center;justify-content:space-between}header{margin:0 auto;max-width:1660px;padding:18px 20px 6px}h1{font-size:19px;margin:0}small{color:#53675d}
+section{display:flex;gap:16px;padding:0 20px 18px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:20px;max-width:1660px;margin:auto}
+aside{flex:none;scroll-snap-align:start}article{height:46px;font-weight:650}button{border:none;color:inherit;background:#ffffff80;border-radius:20px;padding:6px 13px;cursor:pointer}button:hover{background:white}
+aside>div{border-radius:22px;overflow:hidden;box-shadow:0 3px 12px #243e3310;background:#fffcf3}quiz-page{display:block;border:0;transform-origin:top left}
+.single aside:not(.chosen){display:none}.single{justify-content:center}
+@media(max-width:750px){header{padding:14px 12px 2px}section{padding:0 12px 10px;gap:12px;scroll-padding:12px}h1{font-size:16px}small{font-size:11px}}
+quiz-page{width:390px;height:780px;overflow:auto;background:#fffcf3}aside>div{max-width:calc(100vw - 24px)}</style>
+<header><h1>测一测 · 双列对照</h1><small></small></header><section><aside><article>原版 · 双列图鉴<button>单独看</button></article><div><quiz-page><template shadowrootmode="open"><style>
+*{box-sizing:border-box}:host{margin:0;background:#e3e6df;color:#24483e;font:15px/1.55 system-ui,"PingFang SC",sans-serif}button,input{border:0;background:none;padding:0;color:inherit;font:inherit}button{cursor:pointer}button:hover{filter:brightness(.91)}nav,header,#tabs,label{display:flex;align-items:center}nav{justify-content:center;gap:6px;padding:12px 0;position:sticky;top:0;background:#e3e6df;z-index:3}nav button{font-size:13px;padding:9px 12px;border-radius:22px}nav .on,.go{background:#24483e;color:white}main{max-width:408px;background:#fffcf3;margin:auto;padding:0 20px 40px;min-height:calc(100vh - 62px);border-radius:26px 26px 0 0;box-shadow:0 10px 55px #183e3714}
+header{height:54px;justify-content:center;font-weight:650;position:relative}header span{position:absolute;right:0;border:1px solid #deded5;border-radius:20px;padding:3px 11px;font-size:13px}
+label{background:#f1efe5;border-radius:13px;gap:10px;padding:10px 14px}input{min-width:0;width:100%;outline:none;font-size:16px}label:focus-within{box-shadow:0 0 0 1px #709786}#tabs{gap:22px;padding:9px 0}#tabs button{height:40px;color:#73786f}#tabs .on{font-weight:bold;color:#24483e;background:linear-gradient(transparent 62%,#ffd494 62% 80%,transparent 80%)}#tabs small{margin-left:auto;color:#74786d}dialog{border:none;border-radius:24px;background:#fffcf3;color:inherit;width:min(92%,380px);padding:24px;max-height:85dvh}dialog::backdrop{background:#152f2966}dialog small{color:#89603b}dialog h2{font:700 21px/1.45 "Songti SC",serif}dialog button{display:block;width:100%;border-radius:12px;background:#efeee3;margin-top:10px;padding:12px}dialog button[aria-pressed=true]{background:#d8e8d7;box-shadow:inset 0 0 0 1px #497459}.close{float:right;width:38px;margin:-7px -7px 0 0;padding:4px;font-size:20px}.empty{text-align:center;padding:55px 0}.empty button{text-decoration:underline} @media(max-width:450px){main{border-radius:0;max-width:none}nav button{font-size:12px;padding:8px 7px}}
+ 
+nav button{white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 13px;padding-top:5px}
+.tiles button{display:flex;flex-direction:column;align-items:stretch;text-align:left;position:relative;transition:transform .15s}
+.tiles button:active{transform:scale(.97)}
+.tiles b{font-size:15px;line-height:1.45;text-wrap:pretty}
+.tiles small{font-size:12px;color:#626f63}
+.art{display:grid;place-items:center;position:relative}
+.art svg{width:100%;height:100%;position:absolute}
+.g1 .art{aspect-ratio:1.34;background:var(--paper);border-radius:14px;overflow:hidden;margin-bottom:9px}
+.g1 .art:before{content:"";position:absolute;inset:0;background:radial-gradient(#645d4c1a 1px,transparent 1px) 0 0/10px 10px;mask-image:linear-gradient(110deg,black,transparent 50%,black)}
+.g1 .art:after{content:"✦";position:absolute;right:12%;top:13%;color:#fffdf4;font-size:24px;text-shadow:-92px 57px #fffdf4}
+.g1 svg{height:76%;transform:rotate(-7deg);filter:drop-shadow(0 4px 0 #31473916)}
+.g1 button:nth-child(even) svg{transform:rotate(7deg)}
+.g1 small{margin:auto 2px 0;padding-top:6px}
+.g1 b{margin:0 2px}
+.g1 .tiles small:after{content:"↗";float:right}
+.g2 .tiles{gap:19px 12px;padding-top:12px}
+.g2 button{padding:14px 13px;background:var(--paper);border-radius:3px 3px 16px 3px;box-shadow:0 3px 0 #373c2b10}
+.g2 button:before{content:"";position:absolute;top:-6px;left:35%;width:30%;height:13px;transform:rotate(-4deg);background:repeating-linear-gradient(120deg,#fff9e995 0 5px,#ffffff60 5px 8px);border:1px solid #98886519}
+.g2 .art{width:58px;height:58px;margin:2px 0 9px -3px}
+.g2 b{font:700 16px/1.5 "Songti SC",serif;padding-bottom:12px}
+.g2 small{margin-top:auto;border-top:1px dashed #37574540;padding-top:8px}
+.g2 .num{position:absolute;right:13px;top:18px;font:italic 19px Georgia;color:#39534199}
+.g3 .tiles{gap:0;border-top:1px solid #a8b4a6}
+.g3 button{padding:14px 11px 16px 0;border-bottom:1px solid #dadaca}
+.g3 button:nth-child(even){padding-left:13px;padding-right:0;border-left:1px solid #dadaca}
+.g3 .art{width:42px;height:42px;background:var(--paper);border-radius:50%;margin-bottom:9px}
+.g3 .art svg{width:85%;height:85%}
+.g3 .tiles small{position:absolute;top:26px;right:10px;font-size:11px}
+.g3 button:nth-child(even) small{right:0}
+@media(max-width:355px){.g3 .art{width:34px;height:34px}.g3 .tiles small{top:22px}.g2 button{padding:12px 9px}.tiles b{font-size:14px}}
+</style>
+<style>main{min-height:100%;border-radius:0;max-width:none}:host{background:#fffcf3;display:block;height:100%;overflow:auto;scrollbar-width:none}::-webkit-scrollbar{display:none}</style><main class="v3 g0"><header>测一测<span>•••　│　◉</span></header><div id="intro"><style>
+.v3 .album-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 13px;color:#344f43;container-type:inline-size}
+.v3 .album-head strong{font:700 clamp(19px,7.4cqi,24px)/1.4 "Songti SC",serif}
+.v3 .album-head em{font-style:normal;background:linear-gradient(175deg,transparent 64%,#f8d3a2 65% 88%,transparent 89%)}
+.v3 .album-head img{width:19%;height:65px;object-fit:contain}
+.v3 .album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:4px 0 25px}
+.v3 .album button{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:#fffdf7;border:1px solid #e5dfd0;border-radius:13px;padding:6px;color:#324c40;box-shadow:0 3px 0 #64562b09;transition:transform .15s}
+.v3 .album button:active{transform:scale(.975)}
+.v3 .album .plate{display:grid;place-items:center;border-radius:9px;aspect-ratio:1.55;background:#f8e7cf;position:relative}
+.v3 .album button:nth-child(4n+2) .plate,.v3 .album button:nth-child(4n+3) .plate{background:#e4ecdf}
+.v3 .album .plate svg{display:block;width:58%;height:88%;position:absolute}
+.v3 .album b{font-size:15px;line-height:1.45;margin:10px 5px 8px;overflow-wrap:anywhere;text-wrap:pretty}
+.v3 .album .meta{display:flex;align-items:center;margin:auto 5px 5px;font-size:11px;color:#706e5f;gap:7px}
+.v3 .album .meta i{height:3px;width:3px;background:#c4b69e;border-radius:50%}
+.v3 .album .meta:after{content:'→';margin-left:auto;font:16px/1 Georgia;color:#596e60}
+</style><div class="album-head"><strong>你想了解自己<em>哪一面</em>？</strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJiaXJkIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IumYv+eZvSIgdmlld0JveD0iMCAwIDE4MCAxOTAiIHN0eWxlPSJvdmVyZmxvdzpoaWRkZW4iICBmaWxsPSJub25lIiBzdHJva2U9IiMxODNlMzciIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8ZWxsaXBzZSBjeD0iOTQiIGN5PSIxNzIiIHJ4PSI2NSIgcnk9IjkiIHN0cm9rZT0ibm9uZSIgZmlsbD0iIzE4M2UzNyIgb3BhY2l0eT0iLjExIi8+CjxwYXRoIGQ9Ik03NiAxNTBsLTMgMTdxLTI1IDAtMTkgN2gyOGwyLTIybTI2LTEgNiAxNXEtMTkgNS0xMyAxMGgyNmwtMTAtMjgiIGZpbGw9IiNmZmFjNDUiLz4KPHBhdGggZD0iTTU1IDg3QzMxIDExMiAzNSAxNDYgNjUgMTU1UTEyNiAxNzYgMTYxIDEyNUwxNDEgMTI3UTEzNyAxMDcgMTAyIDkxTDk5IDY1TDU2IDYzWiIgZmlsbD0iI2ZmZmVmNiIvPgo8cGF0aCBkPSJNMTMwIDE0M1ExMTUgMTYwIDc3IDE1NSIgc3Ryb2tlPSIjZDVkZmQ3IiBzdHJva2Utd2lkdGg9IjYiLz4KPHBhdGggZD0iTTQ4IDk3TDg0IDg2TDEwMiAxNDRMNjAgMTUyWiIgZmlsbD0iIzIwNTg0NiIvPjxwYXRoIGQ9Ik01NSA5OEw4NSA5MU02MiAxNDRMOTQgMTM4IiBzdHJva2U9IiNmN2RlOWUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik02NSAxMTBsMTQtNCIgc3Ryb2tlPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xMTYgMTExUTEyMCAxMzAgOTQgMTQwUTc2IDE0NyA4MiAxMzRRNzAgMTMzIDc5IDEyM1E2OCAxMTcgOTUgMTA2IiBmaWxsPSIjZmZmZWY2Ii8+CjxwYXRoIGQ9Ik01NCA3NlE3NiA4NiAxMDEgNzRMMTA3IDkwUTc2IDEwMyA1MCA5MFoiIGZpbGw9IiMyNzc1NWUiLz4KPHBhdGggZD0iTTcyIDk1bDEwIDEwIDgtMTIiIGZpbGw9IiNmNGIzNGYiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTUgNzMgNTcpIj4KPHBhdGggZD0iTTUyIDc5QzI4IDc0IDI0IDQ5IDM4IDMxUTQ2IDIxIDYzIDIwUTUxIDcgNzIgMTRRODUgMiA4MiAxOEMxMjMgMTYgMTMxIDY4IDEwMSA3OVE3OSA5MCA1MiA3OVoiIGZpbGw9IiNmZmZlZjYiLz4KPHBhdGggZD0iTTQ5IDU4UTM4IDUyIDMwIDU4UTIyIDYxIDkgNjJROCA3MyAzMiA3NFE0NSA3NSA1NCA2NSIgZmlsbD0iI2ZmYWM0NSIvPjxwYXRoIGQ9Ik0xMyA2N1EzNSA2OSA0NyA2MyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPGcgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSI0MiIgY3k9IjQ0IiByPSIxMSIvPjxjaXJjbGUgY3g9Ijc4IiBjeT0iNDgiIHI9IjE1Ii8+PHBhdGggZD0iTTU0IDQ2cTQtMyA5IDFtMzAgMCAxNi01Ii8+PC9nPgo8ZyBmaWxsPSIjMTgzZTM3IiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSI0MiIgY3k9IjQ0IiByeD0iMy4xIiByeT0iNSIvPjxlbGxpcHNlIGN4PSI3NSIgY3k9IjQ4IiByeD0iMy43IiByeT0iNS44Ii8+PC9nPjxwYXRoIGQ9Ik03MCAzOGw5LTIiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxlbGxpcHNlIGN4PSI5NCIgY3k9IjYyIiByeD0iOCIgcnk9IjQiIGZpbGw9IiNmNmI3ODciIHN0cm9rZT0ibm9uZSIvPjwvZz4KPHBhdGggZD0iTTEzNCAyMXYyMm0tMTAtMTFoMjAiIHN0cm9rZT0iI2U4OWEzMiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMTU1IiBjeT0iNTAiIHI9IjMiIGZpbGw9IiNlODlhMzIiIHN0cm9rZT0ibm9uZSIvPjwvc3ZnPg==" alt="阿白"></div></div>
+<label><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input type="search" placeholder="搜测试，比如消费、工作" aria-label="搜索测试"></label>
+<div id="tabs"><button class="on">全部</button><button>性格</button><button>理财</button><small>6 个测试</small></div><section><div class="album">
+    <button type="button" data-id="0">
+      <span class="plate" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fffdf5" d="M8 27Q8 13 22 13H48Q61 13 61 27V40Q61 51 48 51H32L19 61L21 51Q8 51 8 39Z"/><path fill="#ffbb73" d="M32 45Q32 34 43 34H65Q75 34 75 45V53Q75 63 64 63L65 71L54 63H43Q32 63 32 53Z"/><path d="M21 26H46M44 48h1m8 0h1m8 0h1"/></svg></span>
+      <b>聊天冷场、计划突变，你会露出哪一面？</b>
+      <span class="meta">性格<i></i>12 题</span>
+    </button>
+    <button type="button" data-id="1">
+      <span class="plate" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="36" r="24" fill="#ffcf83"/><circle cx="32" cy="36" r="18"/><path d="M25 27l7 9 7-9m-14 9h14m-14 6h14m-7-6v11"/><circle cx="56" cy="52" r="17" fill="#fffdf5"/><path d="M56 41v11l8 4"/></svg></span>
+      <b>为了早点财务自由，你会把什么留到以后？</b>
+      <span class="meta">理财<i></i>8 题</span>
+    </button>
+    <button type="button" data-id="2">
+      <span class="plate" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="23" width="60" height="43" rx="7" fill="#a3c4ae"/><path d="M29 23v-4q0-6 6-6h10q6 0 6 6v4"/><path fill="#fff9e9" d="M10 34Q40 52 70 34V29Q70 23 64 23H16Q10 23 10 29Z"/><rect x="35" y="38" width="10" height="11" rx="2" fill="#ffbf70"/></svg></span>
+      <b>探索适合你的职业方向</b>
+      <span class="meta">性格<i></i>18 题</span>
+    </button>
+    <button type="button" data-id="3">
+      <span class="plate" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fffdf5" d="M11 18h58v42H11z"/><path d="M19 49l13-15 10 8 18-16m-10 0h10v10M30 67h20m-10-7v7"/><circle cx="58" cy="55" r="13" fill="#ffc97e"/><path d="M58 48v14m-5-7h10"/></svg></span>
+      <b>行情一涨一跌，你是哪种理财人格？</b>
+      <span class="meta">理财<i></i>12 题</span>
+    </button>
+    <button type="button" data-id="4">
+      <span class="plate" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#9ec5ad" d="M10 63V45h12v18zm20 0V32h12v31zm20 0V18h12v45z"/><circle cx="48" cy="33" r="19" fill="#fff9e7" fill-opacity=".8"/><path d="M60 48l12 17M38 39l8-10 6 5 6-8"/></svg></span>
+      <b>股市里赚钱的五种人，你更像哪一种？</b>
+      <span class="meta">理财<i></i>9 题</span>
+    </button>
+    <button type="button" data-id="5">
+      <span class="plate" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="40" r="31" fill="#fff9e9"/><circle cx="40" cy="40" r="25"/><path d="M40 15v5m0 40v5M15 40h5m40 0h5"/><path fill="#ed985f" d="M54 24L45 45 26 56 35 35Z"/><path d="M35 35l10 10"/></svg></span>
+      <b>你像历史上哪个投资人？</b>
+      <span class="meta">理财<i></i>18 题</span>
+    </button></div></section></main><dialog></dialog>
+</template></quiz-page></div></aside>
+<aside><article>01 · 插画册<button>单独看</button></article><div><quiz-page><template shadowrootmode="open"><style>
+*{box-sizing:border-box}:host{margin:0;background:#e3e6df;color:#24483e;font:15px/1.55 system-ui,"PingFang SC",sans-serif}button,input{border:0;background:none;padding:0;color:inherit;font:inherit}button{cursor:pointer}button:hover{filter:brightness(.91)}nav,header,#tabs,label{display:flex;align-items:center}nav{justify-content:center;gap:6px;padding:12px 0;position:sticky;top:0;background:#e3e6df;z-index:3}nav button{font-size:13px;padding:9px 12px;border-radius:22px}nav .on,.go{background:#24483e;color:white}main{max-width:408px;background:#fffcf3;margin:auto;padding:0 20px 40px;min-height:calc(100vh - 62px);border-radius:26px 26px 0 0;box-shadow:0 10px 55px #183e3714}
+header{height:54px;justify-content:center;font-weight:650;position:relative}header span{position:absolute;right:0;border:1px solid #deded5;border-radius:20px;padding:3px 11px;font-size:13px}
+label{background:#f1efe5;border-radius:13px;gap:10px;padding:10px 14px}input{min-width:0;width:100%;outline:none;font-size:16px}label:focus-within{box-shadow:0 0 0 1px #709786}#tabs{gap:22px;padding:9px 0}#tabs button{height:40px;color:#73786f}#tabs .on{font-weight:bold;color:#24483e;background:linear-gradient(transparent 62%,#ffd494 62% 80%,transparent 80%)}#tabs small{margin-left:auto;color:#74786d}dialog{border:none;border-radius:24px;background:#fffcf3;color:inherit;width:min(92%,380px);padding:24px;max-height:85dvh}dialog::backdrop{background:#152f2966}dialog small{color:#89603b}dialog h2{font:700 21px/1.45 "Songti SC",serif}dialog button{display:block;width:100%;border-radius:12px;background:#efeee3;margin-top:10px;padding:12px}dialog button[aria-pressed=true]{background:#d8e8d7;box-shadow:inset 0 0 0 1px #497459}.close{float:right;width:38px;margin:-7px -7px 0 0;padding:4px;font-size:20px}.empty{text-align:center;padding:55px 0}.empty button{text-decoration:underline} @media(max-width:450px){main{border-radius:0;max-width:none}nav button{font-size:12px;padding:8px 7px}}
+ 
+nav button{white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 13px;padding-top:5px}
+.tiles button{display:flex;flex-direction:column;align-items:stretch;text-align:left;position:relative;transition:transform .15s}
+.tiles button:active{transform:scale(.97)}
+.tiles b{font-size:15px;line-height:1.45;text-wrap:pretty}
+.tiles small{font-size:12px;color:#626f63}
+.art{display:grid;place-items:center;position:relative}
+.art svg{width:100%;height:100%;position:absolute}
+.g1 .art{aspect-ratio:1.34;background:var(--paper);border-radius:14px;overflow:hidden;margin-bottom:9px}
+.g1 .art:before{content:"";position:absolute;inset:0;background:radial-gradient(#645d4c1a 1px,transparent 1px) 0 0/10px 10px;mask-image:linear-gradient(110deg,black,transparent 50%,black)}
+.g1 .art:after{content:"✦";position:absolute;right:12%;top:13%;color:#fffdf4;font-size:24px;text-shadow:-92px 57px #fffdf4}
+.g1 svg{height:76%;transform:rotate(-7deg);filter:drop-shadow(0 4px 0 #31473916)}
+.g1 button:nth-child(even) svg{transform:rotate(7deg)}
+.g1 small{margin:auto 2px 0;padding-top:6px}
+.g1 b{margin:0 2px}
+.g1 .tiles small:after{content:"↗";float:right}
+.g2 .tiles{gap:19px 12px;padding-top:12px}
+.g2 button{padding:14px 13px;background:var(--paper);border-radius:3px 3px 16px 3px;box-shadow:0 3px 0 #373c2b10}
+.g2 button:before{content:"";position:absolute;top:-6px;left:35%;width:30%;height:13px;transform:rotate(-4deg);background:repeating-linear-gradient(120deg,#fff9e995 0 5px,#ffffff60 5px 8px);border:1px solid #98886519}
+.g2 .art{width:58px;height:58px;margin:2px 0 9px -3px}
+.g2 b{font:700 16px/1.5 "Songti SC",serif;padding-bottom:12px}
+.g2 small{margin-top:auto;border-top:1px dashed #37574540;padding-top:8px}
+.g2 .num{position:absolute;right:13px;top:18px;font:italic 19px Georgia;color:#39534199}
+.g3 .tiles{gap:0;border-top:1px solid #a8b4a6}
+.g3 button{padding:14px 11px 16px 0;border-bottom:1px solid #dadaca}
+.g3 button:nth-child(even){padding-left:13px;padding-right:0;border-left:1px solid #dadaca}
+.g3 .art{width:42px;height:42px;background:var(--paper);border-radius:50%;margin-bottom:9px}
+.g3 .art svg{width:85%;height:85%}
+.g3 .tiles small{position:absolute;top:26px;right:10px;font-size:11px}
+.g3 button:nth-child(even) small{right:0}
+@media(max-width:355px){.g3 .art{width:34px;height:34px}.g3 .tiles small{top:22px}.g2 button{padding:12px 9px}.tiles b{font-size:14px}}
+</style>
+<style>main{min-height:100%;border-radius:0;max-width:none}:host{background:#fffcf3;display:block;height:100%;overflow:auto;scrollbar-width:none}::-webkit-scrollbar{display:none}</style><main class="v3 g1"><header>测一测<span>•••　│　◉</span></header><div id="intro"><style>
+.v3 .album-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 13px;color:#344f43;container-type:inline-size}
+.v3 .album-head strong{font:700 clamp(19px,7.4cqi,24px)/1.4 "Songti SC",serif}
+.v3 .album-head em{font-style:normal;background:linear-gradient(175deg,transparent 64%,#f8d3a2 65% 88%,transparent 89%)}
+.v3 .album-head img{width:19%;height:65px;object-fit:contain}
+.v3 .album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:4px 0 25px}
+.v3 .album button{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:#fffdf7;border:1px solid #e5dfd0;border-radius:13px;padding:6px;color:#324c40;box-shadow:0 3px 0 #64562b09;transition:transform .15s}
+.v3 .album button:active{transform:scale(.975)}
+.v3 .album .plate{display:grid;place-items:center;border-radius:9px;aspect-ratio:1.55;background:#f8e7cf;position:relative}
+.v3 .album button:nth-child(4n+2) .plate,.v3 .album button:nth-child(4n+3) .plate{background:#e4ecdf}
+.v3 .album .plate svg{display:block;width:58%;height:88%;position:absolute}
+.v3 .album b{font-size:15px;line-height:1.45;margin:10px 5px 8px;overflow-wrap:anywhere;text-wrap:pretty}
+.v3 .album .meta{display:flex;align-items:center;margin:auto 5px 5px;font-size:11px;color:#706e5f;gap:7px}
+.v3 .album .meta i{height:3px;width:3px;background:#c4b69e;border-radius:50%}
+.v3 .album .meta:after{content:'→';margin-left:auto;font:16px/1 Georgia;color:#596e60}
+</style><div class="album-head"><strong>你想了解自己<em>哪一面</em>？</strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJiaXJkIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IumYv+eZvSIgdmlld0JveD0iMCAwIDE4MCAxOTAiIHN0eWxlPSJvdmVyZmxvdzpoaWRkZW4iICBmaWxsPSJub25lIiBzdHJva2U9IiMxODNlMzciIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8ZWxsaXBzZSBjeD0iOTQiIGN5PSIxNzIiIHJ4PSI2NSIgcnk9IjkiIHN0cm9rZT0ibm9uZSIgZmlsbD0iIzE4M2UzNyIgb3BhY2l0eT0iLjExIi8+CjxwYXRoIGQ9Ik03NiAxNTBsLTMgMTdxLTI1IDAtMTkgN2gyOGwyLTIybTI2LTEgNiAxNXEtMTkgNS0xMyAxMGgyNmwtMTAtMjgiIGZpbGw9IiNmZmFjNDUiLz4KPHBhdGggZD0iTTU1IDg3QzMxIDExMiAzNSAxNDYgNjUgMTU1UTEyNiAxNzYgMTYxIDEyNUwxNDEgMTI3UTEzNyAxMDcgMTAyIDkxTDk5IDY1TDU2IDYzWiIgZmlsbD0iI2ZmZmVmNiIvPgo8cGF0aCBkPSJNMTMwIDE0M1ExMTUgMTYwIDc3IDE1NSIgc3Ryb2tlPSIjZDVkZmQ3IiBzdHJva2Utd2lkdGg9IjYiLz4KPHBhdGggZD0iTTQ4IDk3TDg0IDg2TDEwMiAxNDRMNjAgMTUyWiIgZmlsbD0iIzIwNTg0NiIvPjxwYXRoIGQ9Ik01NSA5OEw4NSA5MU02MiAxNDRMOTQgMTM4IiBzdHJva2U9IiNmN2RlOWUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik02NSAxMTBsMTQtNCIgc3Ryb2tlPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xMTYgMTExUTEyMCAxMzAgOTQgMTQwUTc2IDE0NyA4MiAxMzRRNzAgMTMzIDc5IDEyM1E2OCAxMTcgOTUgMTA2IiBmaWxsPSIjZmZmZWY2Ii8+CjxwYXRoIGQ9Ik01NCA3NlE3NiA4NiAxMDEgNzRMMTA3IDkwUTc2IDEwMyA1MCA5MFoiIGZpbGw9IiMyNzc1NWUiLz4KPHBhdGggZD0iTTcyIDk1bDEwIDEwIDgtMTIiIGZpbGw9IiNmNGIzNGYiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTUgNzMgNTcpIj4KPHBhdGggZD0iTTUyIDc5QzI4IDc0IDI0IDQ5IDM4IDMxUTQ2IDIxIDYzIDIwUTUxIDcgNzIgMTRRODUgMiA4MiAxOEMxMjMgMTYgMTMxIDY4IDEwMSA3OVE3OSA5MCA1MiA3OVoiIGZpbGw9IiNmZmZlZjYiLz4KPHBhdGggZD0iTTQ5IDU4UTM4IDUyIDMwIDU4UTIyIDYxIDkgNjJROCA3MyAzMiA3NFE0NSA3NSA1NCA2NSIgZmlsbD0iI2ZmYWM0NSIvPjxwYXRoIGQ9Ik0xMyA2N1EzNSA2OSA0NyA2MyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPGcgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSI0MiIgY3k9IjQ0IiByPSIxMSIvPjxjaXJjbGUgY3g9Ijc4IiBjeT0iNDgiIHI9IjE1Ii8+PHBhdGggZD0iTTU0IDQ2cTQtMyA5IDFtMzAgMCAxNi01Ii8+PC9nPgo8ZyBmaWxsPSIjMTgzZTM3IiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSI0MiIgY3k9IjQ0IiByeD0iMy4xIiByeT0iNSIvPjxlbGxpcHNlIGN4PSI3NSIgY3k9IjQ4IiByeD0iMy43IiByeT0iNS44Ii8+PC9nPjxwYXRoIGQ9Ik03MCAzOGw5LTIiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxlbGxpcHNlIGN4PSI5NCIgY3k9IjYyIiByeD0iOCIgcnk9IjQiIGZpbGw9IiNmNmI3ODciIHN0cm9rZT0ibm9uZSIvPjwvZz4KPHBhdGggZD0iTTEzNCAyMXYyMm0tMTAtMTFoMjAiIHN0cm9rZT0iI2U4OWEzMiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMTU1IiBjeT0iNTAiIHI9IjMiIGZpbGw9IiNlODlhMzIiIHN0cm9rZT0ibm9uZSIvPjwvc3ZnPg==" alt="阿白"></div></div>
+<label><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input type="search" placeholder="搜测试，比如消费、工作" aria-label="搜索测试"></label>
+<div id="tabs"><button class="on">全部</button><button>性格</button><button>理财</button><small>6 个测试</small></div><section><div class="tiles"><button data-id="0" style="--paper:#f8e2c8">
+ 
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fffdf5" d="M8 27Q8 13 22 13H48Q61 13 61 27V40Q61 51 48 51H32L19 61L21 51Q8 51 8 39Z"/><path fill="#ffbb73" d="M32 45Q32 34 43 34H65Q75 34 75 45V53Q75 63 64 63L65 71L54 63H43Q32 63 32 53Z"/><path d="M21 26H46M44 48h1m8 0h1m8 0h1"/></svg></span><b>聊天冷场、计划突变，你会露出哪一面？</b>
+ <small>性格 · 12 题</small></button><button data-id="1" style="--paper:#e2ebdb">
+ 
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="36" r="24" fill="#ffcf83"/><circle cx="32" cy="36" r="18"/><path d="M25 27l7 9 7-9m-14 9h14m-14 6h14m-7-6v11"/><circle cx="56" cy="52" r="17" fill="#fffdf5"/><path d="M56 41v11l8 4"/></svg></span><b>为了早点财务自由，你会把什么留到以后？</b>
+ <small>理财 · 8 题</small></button><button data-id="2" style="--paper:#dce9e7">
+ 
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="23" width="60" height="43" rx="7" fill="#a3c4ae"/><path d="M29 23v-4q0-6 6-6h10q6 0 6 6v4"/><path fill="#fff9e9" d="M10 34Q40 52 70 34V29Q70 23 64 23H16Q10 23 10 29Z"/><rect x="35" y="38" width="10" height="11" rx="2" fill="#ffbf70"/></svg></span><b>探索适合你的职业方向</b>
+ <small>性格 · 18 题</small></button><button data-id="3" style="--paper:#f8e7bf">
+ 
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fffdf5" d="M11 18h58v42H11z"/><path d="M19 49l13-15 10 8 18-16m-10 0h10v10M30 67h20m-10-7v7"/><circle cx="58" cy="55" r="13" fill="#ffc97e"/><path d="M58 48v14m-5-7h10"/></svg></span><b>行情一涨一跌，你是哪种理财人格？</b>
+ <small>理财 · 12 题</small></button><button data-id="4" style="--paper:#f3dfd2">
+ 
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#9ec5ad" d="M10 63V45h12v18zm20 0V32h12v31zm20 0V18h12v45z"/><circle cx="48" cy="33" r="19" fill="#fff9e7" fill-opacity=".8"/><path d="M60 48l12 17M38 39l8-10 6 5 6-8"/></svg></span><b>股市里赚钱的五种人，你更像哪一种？</b>
+ <small>理财 · 9 题</small></button><button data-id="5" style="--paper:#e7e7d5">
+ 
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="40" r="31" fill="#fff9e9"/><circle cx="40" cy="40" r="25"/><path d="M40 15v5m0 40v5M15 40h5m40 0h5"/><path fill="#ed985f" d="M54 24L45 45 26 56 35 35Z"/><path d="M35 35l10 10"/></svg></span><b>你像历史上哪个投资人？</b>
+ <small>理财 · 18 题</small></button></div></section></main><dialog></dialog>
+</template></quiz-page></div></aside>
+<aside><article>02 · 便签<button>单独看</button></article><div><quiz-page><template shadowrootmode="open"><style>
+*{box-sizing:border-box}:host{margin:0;background:#e3e6df;color:#24483e;font:15px/1.55 system-ui,"PingFang SC",sans-serif}button,input{border:0;background:none;padding:0;color:inherit;font:inherit}button{cursor:pointer}button:hover{filter:brightness(.91)}nav,header,#tabs,label{display:flex;align-items:center}nav{justify-content:center;gap:6px;padding:12px 0;position:sticky;top:0;background:#e3e6df;z-index:3}nav button{font-size:13px;padding:9px 12px;border-radius:22px}nav .on,.go{background:#24483e;color:white}main{max-width:408px;background:#fffcf3;margin:auto;padding:0 20px 40px;min-height:calc(100vh - 62px);border-radius:26px 26px 0 0;box-shadow:0 10px 55px #183e3714}
+header{height:54px;justify-content:center;font-weight:650;position:relative}header span{position:absolute;right:0;border:1px solid #deded5;border-radius:20px;padding:3px 11px;font-size:13px}
+label{background:#f1efe5;border-radius:13px;gap:10px;padding:10px 14px}input{min-width:0;width:100%;outline:none;font-size:16px}label:focus-within{box-shadow:0 0 0 1px #709786}#tabs{gap:22px;padding:9px 0}#tabs button{height:40px;color:#73786f}#tabs .on{font-weight:bold;color:#24483e;background:linear-gradient(transparent 62%,#ffd494 62% 80%,transparent 80%)}#tabs small{margin-left:auto;color:#74786d}dialog{border:none;border-radius:24px;background:#fffcf3;color:inherit;width:min(92%,380px);padding:24px;max-height:85dvh}dialog::backdrop{background:#152f2966}dialog small{color:#89603b}dialog h2{font:700 21px/1.45 "Songti SC",serif}dialog button{display:block;width:100%;border-radius:12px;background:#efeee3;margin-top:10px;padding:12px}dialog button[aria-pressed=true]{background:#d8e8d7;box-shadow:inset 0 0 0 1px #497459}.close{float:right;width:38px;margin:-7px -7px 0 0;padding:4px;font-size:20px}.empty{text-align:center;padding:55px 0}.empty button{text-decoration:underline} @media(max-width:450px){main{border-radius:0;max-width:none}nav button{font-size:12px;padding:8px 7px}}
+ 
+nav button{white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 13px;padding-top:5px}
+.tiles button{display:flex;flex-direction:column;align-items:stretch;text-align:left;position:relative;transition:transform .15s}
+.tiles button:active{transform:scale(.97)}
+.tiles b{font-size:15px;line-height:1.45;text-wrap:pretty}
+.tiles small{font-size:12px;color:#626f63}
+.art{display:grid;place-items:center;position:relative}
+.art svg{width:100%;height:100%;position:absolute}
+.g1 .art{aspect-ratio:1.34;background:var(--paper);border-radius:14px;overflow:hidden;margin-bottom:9px}
+.g1 .art:before{content:"";position:absolute;inset:0;background:radial-gradient(#645d4c1a 1px,transparent 1px) 0 0/10px 10px;mask-image:linear-gradient(110deg,black,transparent 50%,black)}
+.g1 .art:after{content:"✦";position:absolute;right:12%;top:13%;color:#fffdf4;font-size:24px;text-shadow:-92px 57px #fffdf4}
+.g1 svg{height:76%;transform:rotate(-7deg);filter:drop-shadow(0 4px 0 #31473916)}
+.g1 button:nth-child(even) svg{transform:rotate(7deg)}
+.g1 small{margin:auto 2px 0;padding-top:6px}
+.g1 b{margin:0 2px}
+.g1 .tiles small:after{content:"↗";float:right}
+.g2 .tiles{gap:19px 12px;padding-top:12px}
+.g2 button{padding:14px 13px;background:var(--paper);border-radius:3px 3px 16px 3px;box-shadow:0 3px 0 #373c2b10}
+.g2 button:before{content:"";position:absolute;top:-6px;left:35%;width:30%;height:13px;transform:rotate(-4deg);background:repeating-linear-gradient(120deg,#fff9e995 0 5px,#ffffff60 5px 8px);border:1px solid #98886519}
+.g2 .art{width:58px;height:58px;margin:2px 0 9px -3px}
+.g2 b{font:700 16px/1.5 "Songti SC",serif;padding-bottom:12px}
+.g2 small{margin-top:auto;border-top:1px dashed #37574540;padding-top:8px}
+.g2 .num{position:absolute;right:13px;top:18px;font:italic 19px Georgia;color:#39534199}
+.g3 .tiles{gap:0;border-top:1px solid #a8b4a6}
+.g3 button{padding:14px 11px 16px 0;border-bottom:1px solid #dadaca}
+.g3 button:nth-child(even){padding-left:13px;padding-right:0;border-left:1px solid #dadaca}
+.g3 .art{width:42px;height:42px;background:var(--paper);border-radius:50%;margin-bottom:9px}
+.g3 .art svg{width:85%;height:85%}
+.g3 .tiles small{position:absolute;top:26px;right:10px;font-size:11px}
+.g3 button:nth-child(even) small{right:0}
+@media(max-width:355px){.g3 .art{width:34px;height:34px}.g3 .tiles small{top:22px}.g2 button{padding:12px 9px}.tiles b{font-size:14px}}
+</style>
+<style>main{min-height:100%;border-radius:0;max-width:none}:host{background:#fffcf3;display:block;height:100%;overflow:auto;scrollbar-width:none}::-webkit-scrollbar{display:none}</style><main class="v3 g2"><header>测一测<span>•••　│　◉</span></header><div id="intro"><style>
+.v3 .album-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 13px;color:#344f43;container-type:inline-size}
+.v3 .album-head strong{font:700 clamp(19px,7.4cqi,24px)/1.4 "Songti SC",serif}
+.v3 .album-head em{font-style:normal;background:linear-gradient(175deg,transparent 64%,#f8d3a2 65% 88%,transparent 89%)}
+.v3 .album-head img{width:19%;height:65px;object-fit:contain}
+.v3 .album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:4px 0 25px}
+.v3 .album button{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:#fffdf7;border:1px solid #e5dfd0;border-radius:13px;padding:6px;color:#324c40;box-shadow:0 3px 0 #64562b09;transition:transform .15s}
+.v3 .album button:active{transform:scale(.975)}
+.v3 .album .plate{display:grid;place-items:center;border-radius:9px;aspect-ratio:1.55;background:#f8e7cf;position:relative}
+.v3 .album button:nth-child(4n+2) .plate,.v3 .album button:nth-child(4n+3) .plate{background:#e4ecdf}
+.v3 .album .plate svg{display:block;width:58%;height:88%;position:absolute}
+.v3 .album b{font-size:15px;line-height:1.45;margin:10px 5px 8px;overflow-wrap:anywhere;text-wrap:pretty}
+.v3 .album .meta{display:flex;align-items:center;margin:auto 5px 5px;font-size:11px;color:#706e5f;gap:7px}
+.v3 .album .meta i{height:3px;width:3px;background:#c4b69e;border-radius:50%}
+.v3 .album .meta:after{content:'→';margin-left:auto;font:16px/1 Georgia;color:#596e60}
+</style><div class="album-head"><strong>你想了解自己<em>哪一面</em>？</strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJiaXJkIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IumYv+eZvSIgdmlld0JveD0iMCAwIDE4MCAxOTAiIHN0eWxlPSJvdmVyZmxvdzpoaWRkZW4iICBmaWxsPSJub25lIiBzdHJva2U9IiMxODNlMzciIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8ZWxsaXBzZSBjeD0iOTQiIGN5PSIxNzIiIHJ4PSI2NSIgcnk9IjkiIHN0cm9rZT0ibm9uZSIgZmlsbD0iIzE4M2UzNyIgb3BhY2l0eT0iLjExIi8+CjxwYXRoIGQ9Ik03NiAxNTBsLTMgMTdxLTI1IDAtMTkgN2gyOGwyLTIybTI2LTEgNiAxNXEtMTkgNS0xMyAxMGgyNmwtMTAtMjgiIGZpbGw9IiNmZmFjNDUiLz4KPHBhdGggZD0iTTU1IDg3QzMxIDExMiAzNSAxNDYgNjUgMTU1UTEyNiAxNzYgMTYxIDEyNUwxNDEgMTI3UTEzNyAxMDcgMTAyIDkxTDk5IDY1TDU2IDYzWiIgZmlsbD0iI2ZmZmVmNiIvPgo8cGF0aCBkPSJNMTMwIDE0M1ExMTUgMTYwIDc3IDE1NSIgc3Ryb2tlPSIjZDVkZmQ3IiBzdHJva2Utd2lkdGg9IjYiLz4KPHBhdGggZD0iTTQ4IDk3TDg0IDg2TDEwMiAxNDRMNjAgMTUyWiIgZmlsbD0iIzIwNTg0NiIvPjxwYXRoIGQ9Ik01NSA5OEw4NSA5MU02MiAxNDRMOTQgMTM4IiBzdHJva2U9IiNmN2RlOWUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik02NSAxMTBsMTQtNCIgc3Ryb2tlPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xMTYgMTExUTEyMCAxMzAgOTQgMTQwUTc2IDE0NyA4MiAxMzRRNzAgMTMzIDc5IDEyM1E2OCAxMTcgOTUgMTA2IiBmaWxsPSIjZmZmZWY2Ii8+CjxwYXRoIGQ9Ik01NCA3NlE3NiA4NiAxMDEgNzRMMTA3IDkwUTc2IDEwMyA1MCA5MFoiIGZpbGw9IiMyNzc1NWUiLz4KPHBhdGggZD0iTTcyIDk1bDEwIDEwIDgtMTIiIGZpbGw9IiNmNGIzNGYiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTUgNzMgNTcpIj4KPHBhdGggZD0iTTUyIDc5QzI4IDc0IDI0IDQ5IDM4IDMxUTQ2IDIxIDYzIDIwUTUxIDcgNzIgMTRRODUgMiA4MiAxOEMxMjMgMTYgMTMxIDY4IDEwMSA3OVE3OSA5MCA1MiA3OVoiIGZpbGw9IiNmZmZlZjYiLz4KPHBhdGggZD0iTTQ5IDU4UTM4IDUyIDMwIDU4UTIyIDYxIDkgNjJROCA3MyAzMiA3NFE0NSA3NSA1NCA2NSIgZmlsbD0iI2ZmYWM0NSIvPjxwYXRoIGQ9Ik0xMyA2N1EzNSA2OSA0NyA2MyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPGcgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSI0MiIgY3k9IjQ0IiByPSIxMSIvPjxjaXJjbGUgY3g9Ijc4IiBjeT0iNDgiIHI9IjE1Ii8+PHBhdGggZD0iTTU0IDQ2cTQtMyA5IDFtMzAgMCAxNi01Ii8+PC9nPgo8ZyBmaWxsPSIjMTgzZTM3IiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSI0MiIgY3k9IjQ0IiByeD0iMy4xIiByeT0iNSIvPjxlbGxpcHNlIGN4PSI3NSIgY3k9IjQ4IiByeD0iMy43IiByeT0iNS44Ii8+PC9nPjxwYXRoIGQ9Ik03MCAzOGw5LTIiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxlbGxpcHNlIGN4PSI5NCIgY3k9IjYyIiByeD0iOCIgcnk9IjQiIGZpbGw9IiNmNmI3ODciIHN0cm9rZT0ibm9uZSIvPjwvZz4KPHBhdGggZD0iTTEzNCAyMXYyMm0tMTAtMTFoMjAiIHN0cm9rZT0iI2U4OWEzMiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMTU1IiBjeT0iNTAiIHI9IjMiIGZpbGw9IiNlODlhMzIiIHN0cm9rZT0ibm9uZSIvPjwvc3ZnPg==" alt="阿白"></div></div>
+<label><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input type="search" placeholder="搜测试，比如消费、工作" aria-label="搜索测试"></label>
+<div id="tabs"><button class="on">全部</button><button>性格</button><button>理财</button><small>6 个测试</small></div><section><div class="tiles"><button data-id="0" style="--paper:#f8e2c8">
+ <span class="num">01</span>
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fffdf5" d="M8 27Q8 13 22 13H48Q61 13 61 27V40Q61 51 48 51H32L19 61L21 51Q8 51 8 39Z"/><path fill="#ffbb73" d="M32 45Q32 34 43 34H65Q75 34 75 45V53Q75 63 64 63L65 71L54 63H43Q32 63 32 53Z"/><path d="M21 26H46M44 48h1m8 0h1m8 0h1"/></svg></span><b>聊天冷场、计划突变，你会露出哪一面？</b>
+ <small>性格 · 12 题</small></button><button data-id="1" style="--paper:#e2ebdb">
+ <span class="num">02</span>
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="36" r="24" fill="#ffcf83"/><circle cx="32" cy="36" r="18"/><path d="M25 27l7 9 7-9m-14 9h14m-14 6h14m-7-6v11"/><circle cx="56" cy="52" r="17" fill="#fffdf5"/><path d="M56 41v11l8 4"/></svg></span><b>为了早点财务自由，你会把什么留到以后？</b>
+ <small>理财 · 8 题</small></button><button data-id="2" style="--paper:#dce9e7">
+ <span class="num">03</span>
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="23" width="60" height="43" rx="7" fill="#a3c4ae"/><path d="M29 23v-4q0-6 6-6h10q6 0 6 6v4"/><path fill="#fff9e9" d="M10 34Q40 52 70 34V29Q70 23 64 23H16Q10 23 10 29Z"/><rect x="35" y="38" width="10" height="11" rx="2" fill="#ffbf70"/></svg></span><b>探索适合你的职业方向</b>
+ <small>性格 · 18 题</small></button><button data-id="3" style="--paper:#f8e7bf">
+ <span class="num">04</span>
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fffdf5" d="M11 18h58v42H11z"/><path d="M19 49l13-15 10 8 18-16m-10 0h10v10M30 67h20m-10-7v7"/><circle cx="58" cy="55" r="13" fill="#ffc97e"/><path d="M58 48v14m-5-7h10"/></svg></span><b>行情一涨一跌，你是哪种理财人格？</b>
+ <small>理财 · 12 题</small></button><button data-id="4" style="--paper:#f3dfd2">
+ <span class="num">05</span>
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#9ec5ad" d="M10 63V45h12v18zm20 0V32h12v31zm20 0V18h12v45z"/><circle cx="48" cy="33" r="19" fill="#fff9e7" fill-opacity=".8"/><path d="M60 48l12 17M38 39l8-10 6 5 6-8"/></svg></span><b>股市里赚钱的五种人，你更像哪一种？</b>
+ <small>理财 · 9 题</small></button><button data-id="5" style="--paper:#e7e7d5">
+ <span class="num">06</span>
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="40" r="31" fill="#fff9e9"/><circle cx="40" cy="40" r="25"/><path d="M40 15v5m0 40v5M15 40h5m40 0h5"/><path fill="#ed985f" d="M54 24L45 45 26 56 35 35Z"/><path d="M35 35l10 10"/></svg></span><b>你像历史上哪个投资人？</b>
+ <small>理财 · 18 题</small></button></div></section></main><dialog></dialog>
+</template></quiz-page></div></aside>
+<aside><article>03 · 目录<button>单独看</button></article><div><quiz-page><template shadowrootmode="open"><style>
+*{box-sizing:border-box}:host{margin:0;background:#e3e6df;color:#24483e;font:15px/1.55 system-ui,"PingFang SC",sans-serif}button,input{border:0;background:none;padding:0;color:inherit;font:inherit}button{cursor:pointer}button:hover{filter:brightness(.91)}nav,header,#tabs,label{display:flex;align-items:center}nav{justify-content:center;gap:6px;padding:12px 0;position:sticky;top:0;background:#e3e6df;z-index:3}nav button{font-size:13px;padding:9px 12px;border-radius:22px}nav .on,.go{background:#24483e;color:white}main{max-width:408px;background:#fffcf3;margin:auto;padding:0 20px 40px;min-height:calc(100vh - 62px);border-radius:26px 26px 0 0;box-shadow:0 10px 55px #183e3714}
+header{height:54px;justify-content:center;font-weight:650;position:relative}header span{position:absolute;right:0;border:1px solid #deded5;border-radius:20px;padding:3px 11px;font-size:13px}
+label{background:#f1efe5;border-radius:13px;gap:10px;padding:10px 14px}input{min-width:0;width:100%;outline:none;font-size:16px}label:focus-within{box-shadow:0 0 0 1px #709786}#tabs{gap:22px;padding:9px 0}#tabs button{height:40px;color:#73786f}#tabs .on{font-weight:bold;color:#24483e;background:linear-gradient(transparent 62%,#ffd494 62% 80%,transparent 80%)}#tabs small{margin-left:auto;color:#74786d}dialog{border:none;border-radius:24px;background:#fffcf3;color:inherit;width:min(92%,380px);padding:24px;max-height:85dvh}dialog::backdrop{background:#152f2966}dialog small{color:#89603b}dialog h2{font:700 21px/1.45 "Songti SC",serif}dialog button{display:block;width:100%;border-radius:12px;background:#efeee3;margin-top:10px;padding:12px}dialog button[aria-pressed=true]{background:#d8e8d7;box-shadow:inset 0 0 0 1px #497459}.close{float:right;width:38px;margin:-7px -7px 0 0;padding:4px;font-size:20px}.empty{text-align:center;padding:55px 0}.empty button{text-decoration:underline} @media(max-width:450px){main{border-radius:0;max-width:none}nav button{font-size:12px;padding:8px 7px}}
+ 
+nav button{white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 13px;padding-top:5px}
+.tiles button{display:flex;flex-direction:column;align-items:stretch;text-align:left;position:relative;transition:transform .15s}
+.tiles button:active{transform:scale(.97)}
+.tiles b{font-size:15px;line-height:1.45;text-wrap:pretty}
+.tiles small{font-size:12px;color:#626f63}
+.art{display:grid;place-items:center;position:relative}
+.art svg{width:100%;height:100%;position:absolute}
+.g1 .art{aspect-ratio:1.34;background:var(--paper);border-radius:14px;overflow:hidden;margin-bottom:9px}
+.g1 .art:before{content:"";position:absolute;inset:0;background:radial-gradient(#645d4c1a 1px,transparent 1px) 0 0/10px 10px;mask-image:linear-gradient(110deg,black,transparent 50%,black)}
+.g1 .art:after{content:"✦";position:absolute;right:12%;top:13%;color:#fffdf4;font-size:24px;text-shadow:-92px 57px #fffdf4}
+.g1 svg{height:76%;transform:rotate(-7deg);filter:drop-shadow(0 4px 0 #31473916)}
+.g1 button:nth-child(even) svg{transform:rotate(7deg)}
+.g1 small{margin:auto 2px 0;padding-top:6px}
+.g1 b{margin:0 2px}
+.g1 .tiles small:after{content:"↗";float:right}
+.g2 .tiles{gap:19px 12px;padding-top:12px}
+.g2 button{padding:14px 13px;background:var(--paper);border-radius:3px 3px 16px 3px;box-shadow:0 3px 0 #373c2b10}
+.g2 button:before{content:"";position:absolute;top:-6px;left:35%;width:30%;height:13px;transform:rotate(-4deg);background:repeating-linear-gradient(120deg,#fff9e995 0 5px,#ffffff60 5px 8px);border:1px solid #98886519}
+.g2 .art{width:58px;height:58px;margin:2px 0 9px -3px}
+.g2 b{font:700 16px/1.5 "Songti SC",serif;padding-bottom:12px}
+.g2 small{margin-top:auto;border-top:1px dashed #37574540;padding-top:8px}
+.g2 .num{position:absolute;right:13px;top:18px;font:italic 19px Georgia;color:#39534199}
+.g3 .tiles{gap:0;border-top:1px solid #a8b4a6}
+.g3 button{padding:14px 11px 16px 0;border-bottom:1px solid #dadaca}
+.g3 button:nth-child(even){padding-left:13px;padding-right:0;border-left:1px solid #dadaca}
+.g3 .art{width:42px;height:42px;background:var(--paper);border-radius:50%;margin-bottom:9px}
+.g3 .art svg{width:85%;height:85%}
+.g3 .tiles small{position:absolute;top:26px;right:10px;font-size:11px}
+.g3 button:nth-child(even) small{right:0}
+@media(max-width:355px){.g3 .art{width:34px;height:34px}.g3 .tiles small{top:22px}.g2 button{padding:12px 9px}.tiles b{font-size:14px}}
+</style>
+<style>main{min-height:100%;border-radius:0;max-width:none}:host{background:#fffcf3;display:block;height:100%;overflow:auto;scrollbar-width:none}::-webkit-scrollbar{display:none}</style><main class="v3 g3"><header>测一测<span>•••　│　◉</span></header><div id="intro"><style>
+.v3 .album-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 13px;color:#344f43;container-type:inline-size}
+.v3 .album-head strong{font:700 clamp(19px,7.4cqi,24px)/1.4 "Songti SC",serif}
+.v3 .album-head em{font-style:normal;background:linear-gradient(175deg,transparent 64%,#f8d3a2 65% 88%,transparent 89%)}
+.v3 .album-head img{width:19%;height:65px;object-fit:contain}
+.v3 .album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:4px 0 25px}
+.v3 .album button{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:#fffdf7;border:1px solid #e5dfd0;border-radius:13px;padding:6px;color:#324c40;box-shadow:0 3px 0 #64562b09;transition:transform .15s}
+.v3 .album button:active{transform:scale(.975)}
+.v3 .album .plate{display:grid;place-items:center;border-radius:9px;aspect-ratio:1.55;background:#f8e7cf;position:relative}
+.v3 .album button:nth-child(4n+2) .plate,.v3 .album button:nth-child(4n+3) .plate{background:#e4ecdf}
+.v3 .album .plate svg{display:block;width:58%;height:88%;position:absolute}
+.v3 .album b{font-size:15px;line-height:1.45;margin:10px 5px 8px;overflow-wrap:anywhere;text-wrap:pretty}
+.v3 .album .meta{display:flex;align-items:center;margin:auto 5px 5px;font-size:11px;color:#706e5f;gap:7px}
+.v3 .album .meta i{height:3px;width:3px;background:#c4b69e;border-radius:50%}
+.v3 .album .meta:after{content:'→';margin-left:auto;font:16px/1 Georgia;color:#596e60}
+</style><div class="album-head"><strong>你想了解自己<em>哪一面</em>？</strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJiaXJkIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IumYv+eZvSIgdmlld0JveD0iMCAwIDE4MCAxOTAiIHN0eWxlPSJvdmVyZmxvdzpoaWRkZW4iICBmaWxsPSJub25lIiBzdHJva2U9IiMxODNlMzciIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8ZWxsaXBzZSBjeD0iOTQiIGN5PSIxNzIiIHJ4PSI2NSIgcnk9IjkiIHN0cm9rZT0ibm9uZSIgZmlsbD0iIzE4M2UzNyIgb3BhY2l0eT0iLjExIi8+CjxwYXRoIGQ9Ik03NiAxNTBsLTMgMTdxLTI1IDAtMTkgN2gyOGwyLTIybTI2LTEgNiAxNXEtMTkgNS0xMyAxMGgyNmwtMTAtMjgiIGZpbGw9IiNmZmFjNDUiLz4KPHBhdGggZD0iTTU1IDg3QzMxIDExMiAzNSAxNDYgNjUgMTU1UTEyNiAxNzYgMTYxIDEyNUwxNDEgMTI3UTEzNyAxMDcgMTAyIDkxTDk5IDY1TDU2IDYzWiIgZmlsbD0iI2ZmZmVmNiIvPgo8cGF0aCBkPSJNMTMwIDE0M1ExMTUgMTYwIDc3IDE1NSIgc3Ryb2tlPSIjZDVkZmQ3IiBzdHJva2Utd2lkdGg9IjYiLz4KPHBhdGggZD0iTTQ4IDk3TDg0IDg2TDEwMiAxNDRMNjAgMTUyWiIgZmlsbD0iIzIwNTg0NiIvPjxwYXRoIGQ9Ik01NSA5OEw4NSA5MU02MiAxNDRMOTQgMTM4IiBzdHJva2U9IiNmN2RlOWUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik02NSAxMTBsMTQtNCIgc3Ryb2tlPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xMTYgMTExUTEyMCAxMzAgOTQgMTQwUTc2IDE0NyA4MiAxMzRRNzAgMTMzIDc5IDEyM1E2OCAxMTcgOTUgMTA2IiBmaWxsPSIjZmZmZWY2Ii8+CjxwYXRoIGQ9Ik01NCA3NlE3NiA4NiAxMDEgNzRMMTA3IDkwUTc2IDEwMyA1MCA5MFoiIGZpbGw9IiMyNzc1NWUiLz4KPHBhdGggZD0iTTcyIDk1bDEwIDEwIDgtMTIiIGZpbGw9IiNmNGIzNGYiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTUgNzMgNTcpIj4KPHBhdGggZD0iTTUyIDc5QzI4IDc0IDI0IDQ5IDM4IDMxUTQ2IDIxIDYzIDIwUTUxIDcgNzIgMTRRODUgMiA4MiAxOEMxMjMgMTYgMTMxIDY4IDEwMSA3OVE3OSA5MCA1MiA3OVoiIGZpbGw9IiNmZmZlZjYiLz4KPHBhdGggZD0iTTQ5IDU4UTM4IDUyIDMwIDU4UTIyIDYxIDkgNjJROCA3MyAzMiA3NFE0NSA3NSA1NCA2NSIgZmlsbD0iI2ZmYWM0NSIvPjxwYXRoIGQ9Ik0xMyA2N1EzNSA2OSA0NyA2MyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPGcgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSI0MiIgY3k9IjQ0IiByPSIxMSIvPjxjaXJjbGUgY3g9Ijc4IiBjeT0iNDgiIHI9IjE1Ii8+PHBhdGggZD0iTTU0IDQ2cTQtMyA5IDFtMzAgMCAxNi01Ii8+PC9nPgo8ZyBmaWxsPSIjMTgzZTM3IiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSI0MiIgY3k9IjQ0IiByeD0iMy4xIiByeT0iNSIvPjxlbGxpcHNlIGN4PSI3NSIgY3k9IjQ4IiByeD0iMy43IiByeT0iNS44Ii8+PC9nPjxwYXRoIGQ9Ik03MCAzOGw5LTIiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxlbGxpcHNlIGN4PSI5NCIgY3k9IjYyIiByeD0iOCIgcnk9IjQiIGZpbGw9IiNmNmI3ODciIHN0cm9rZT0ibm9uZSIvPjwvZz4KPHBhdGggZD0iTTEzNCAyMXYyMm0tMTAtMTFoMjAiIHN0cm9rZT0iI2U4OWEzMiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMTU1IiBjeT0iNTAiIHI9IjMiIGZpbGw9IiNlODlhMzIiIHN0cm9rZT0ibm9uZSIvPjwvc3ZnPg==" alt="阿白"></div></div>
+<label><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input type="search" placeholder="搜测试，比如消费、工作" aria-label="搜索测试"></label>
+<div id="tabs"><button class="on">全部</button><button>性格</button><button>理财</button><small>6 个测试</small></div><section><div class="tiles"><button data-id="0" style="--paper:#f8e2c8">
+ 
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fffdf5" d="M8 27Q8 13 22 13H48Q61 13 61 27V40Q61 51 48 51H32L19 61L21 51Q8 51 8 39Z"/><path fill="#ffbb73" d="M32 45Q32 34 43 34H65Q75 34 75 45V53Q75 63 64 63L65 71L54 63H43Q32 63 32 53Z"/><path d="M21 26H46M44 48h1m8 0h1m8 0h1"/></svg></span><b>聊天冷场、计划突变，你会露出哪一面？</b>
+ <small>性格 · 12 题</small></button><button data-id="1" style="--paper:#e2ebdb">
+ 
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="36" r="24" fill="#ffcf83"/><circle cx="32" cy="36" r="18"/><path d="M25 27l7 9 7-9m-14 9h14m-14 6h14m-7-6v11"/><circle cx="56" cy="52" r="17" fill="#fffdf5"/><path d="M56 41v11l8 4"/></svg></span><b>为了早点财务自由，你会把什么留到以后？</b>
+ <small>理财 · 8 题</small></button><button data-id="2" style="--paper:#dce9e7">
+ 
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="23" width="60" height="43" rx="7" fill="#a3c4ae"/><path d="M29 23v-4q0-6 6-6h10q6 0 6 6v4"/><path fill="#fff9e9" d="M10 34Q40 52 70 34V29Q70 23 64 23H16Q10 23 10 29Z"/><rect x="35" y="38" width="10" height="11" rx="2" fill="#ffbf70"/></svg></span><b>探索适合你的职业方向</b>
+ <small>性格 · 18 题</small></button><button data-id="3" style="--paper:#f8e7bf">
+ 
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fffdf5" d="M11 18h58v42H11z"/><path d="M19 49l13-15 10 8 18-16m-10 0h10v10M30 67h20m-10-7v7"/><circle cx="58" cy="55" r="13" fill="#ffc97e"/><path d="M58 48v14m-5-7h10"/></svg></span><b>行情一涨一跌，你是哪种理财人格？</b>
+ <small>理财 · 12 题</small></button><button data-id="4" style="--paper:#f3dfd2">
+ 
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#9ec5ad" d="M10 63V45h12v18zm20 0V32h12v31zm20 0V18h12v45z"/><circle cx="48" cy="33" r="19" fill="#fff9e7" fill-opacity=".8"/><path d="M60 48l12 17M38 39l8-10 6 5 6-8"/></svg></span><b>股市里赚钱的五种人，你更像哪一种？</b>
+ <small>理财 · 9 题</small></button><button data-id="5" style="--paper:#e7e7d5">
+ 
+ <span class="art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="40" r="31" fill="#fff9e9"/><circle cx="40" cy="40" r="25"/><path d="M40 15v5m0 40v5M15 40h5m40 0h5"/><path fill="#ed985f" d="M54 24L45 45 26 56 35 35Z"/><path d="M35 35l10 10"/></svg></span><b>你像历史上哪个投资人？</b>
+ <small>理财 · 18 题</small></button></div></section></main><dialog></dialog>
+</template></quiz-page></div></aside>
+</section><script>
+document.querySelectorAll("quiz-page").forEach((host,index)=>{const root=host.shadowRoot||host.attachShadow({mode:"open"});if(!root.childNodes.length)root.append(host.querySelector("template").content.cloneNode(true));
+
+const goose='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJiaXJkIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IumYv+eZvSIgdmlld0JveD0iMCAwIDE4MCAxOTAiIHN0eWxlPSJvdmVyZmxvdzpoaWRkZW4iICBmaWxsPSJub25lIiBzdHJva2U9IiMxODNlMzciIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8ZWxsaXBzZSBjeD0iOTQiIGN5PSIxNzIiIHJ4PSI2NSIgcnk9IjkiIHN0cm9rZT0ibm9uZSIgZmlsbD0iIzE4M2UzNyIgb3BhY2l0eT0iLjExIi8+CjxwYXRoIGQ9Ik03NiAxNTBsLTMgMTdxLTI1IDAtMTkgN2gyOGwyLTIybTI2LTEgNiAxNXEtMTkgNS0xMyAxMGgyNmwtMTAtMjgiIGZpbGw9IiNmZmFjNDUiLz4KPHBhdGggZD0iTTU1IDg3QzMxIDExMiAzNSAxNDYgNjUgMTU1UTEyNiAxNzYgMTYxIDEyNUwxNDEgMTI3UTEzNyAxMDcgMTAyIDkxTDk5IDY1TDU2IDYzWiIgZmlsbD0iI2ZmZmVmNiIvPgo8cGF0aCBkPSJNMTMwIDE0M1ExMTUgMTYwIDc3IDE1NSIgc3Ryb2tlPSIjZDVkZmQ3IiBzdHJva2Utd2lkdGg9IjYiLz4KPHBhdGggZD0iTTQ4IDk3TDg0IDg2TDEwMiAxNDRMNjAgMTUyWiIgZmlsbD0iIzIwNTg0NiIvPjxwYXRoIGQ9Ik01NSA5OEw4NSA5MU02MiAxNDRMOTQgMTM4IiBzdHJva2U9IiNmN2RlOWUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik02NSAxMTBsMTQtNCIgc3Ryb2tlPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xMTYgMTExUTEyMCAxMzAgOTQgMTQwUTc2IDE0NyA4MiAxMzRRNzAgMTMzIDc5IDEyM1E2OCAxMTcgOTUgMTA2IiBmaWxsPSIjZmZmZWY2Ii8+CjxwYXRoIGQ9Ik01NCA3NlE3NiA4NiAxMDEgNzRMMTA3IDkwUTc2IDEwMyA1MCA5MFoiIGZpbGw9IiMyNzc1NWUiLz4KPHBhdGggZD0iTTcyIDk1bDEwIDEwIDgtMTIiIGZpbGw9IiNmNGIzNGYiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTUgNzMgNTcpIj4KPHBhdGggZD0iTTUyIDc5QzI4IDc0IDI0IDQ5IDM4IDMxUTQ2IDIxIDYzIDIwUTUxIDcgNzIgMTRRODUgMiA4MiAxOEMxMjMgMTYgMTMxIDY4IDEwMSA3OVE3OSA5MCA1MiA3OVoiIGZpbGw9IiNmZmZlZjYiLz4KPHBhdGggZD0iTTQ5IDU4UTM4IDUyIDMwIDU4UTIyIDYxIDkgNjJROCA3MyAzMiA3NFE0NSA3NSA1NCA2NSIgZmlsbD0iI2ZmYWM0NSIvPjxwYXRoIGQ9Ik0xMyA2N1EzNSA2OSA0NyA2MyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPGcgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSI0MiIgY3k9IjQ0IiByPSIxMSIvPjxjaXJjbGUgY3g9Ijc4IiBjeT0iNDgiIHI9IjE1Ii8+PHBhdGggZD0iTTU0IDQ2cTQtMyA5IDFtMzAgMCAxNi01Ii8+PC9nPgo8ZyBmaWxsPSIjMTgzZTM3IiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSI0MiIgY3k9IjQ0IiByeD0iMy4xIiByeT0iNSIvPjxlbGxpcHNlIGN4PSI3NSIgY3k9IjQ4IiByeD0iMy43IiByeT0iNS44Ii8+PC9nPjxwYXRoIGQ9Ik03MCAzOGw5LTIiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxlbGxpcHNlIGN4PSI5NCIgY3k9IjYyIiByeD0iOCIgcnk9IjQiIGZpbGw9IiNmNmI3ODciIHN0cm9rZT0ibm9uZSIvPjwvZz4KPHBhdGggZD0iTTEzNCAyMXYyMm0tMTAtMTFoMjAiIHN0cm9rZT0iI2U4OWEzMiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMTU1IiBjeT0iNTAiIHI9IjMiIGZpbGw9IiNlODlhMzIiIHN0cm9rZT0ibm9uZSIvPjwvc3ZnPg==', all=[{"id": 0, "title": "聊天冷场、计划突变，你会露出哪一面？", "desc": "鹅BTI · 社交与性格", "type": "性格", "count": 12, "body": ["小林 · 周六聚一下？", "小周 · 可以啊，去哪吃？", "小陈 · 我都行。", " · 过了十分钟，地点还没定下来。"], "prompt": "这时你更可能做什么？", "options": ["列两家交通方便的店，让大家选一个。", "先看看大家想去哪，有不合适的再说。", "想想谁住得远、谁有什么忌口，再提建议。", "先在群里聊起来，顺势问大家想吃什么。"]}, {"id": 1, "title": "为了早点财务自由，你会把什么留到以后？", "desc": "消费习惯与生活取舍", "type": "理财", "count": 8, "body": ["房租、账单和固定还款都付完了，这个月还剩 2000 元。下个月暂时没有大额支出。"], "prompt": "这笔钱你大概会怎么安排？", "options": ["先约朋友吃饭看电影，最近一直没好好休息", "先放在活期里，家里临时有事能用上", "按原计划分到储蓄和长期投资里", "整笔加到投资账户，想让目标近一点"]}, {"id": 2, "title": "探索适合你的职业方向", "desc": "工作偏好与职业兴趣", "type": "性格", "count": 18, "body": ["把新买的显示器接好，调到画面和声音都正常。"], "prompt": "回想过去一年，工作和生活里都算。你做到过哪一步？", "options": ["独立做成过好几次", "独立做成过一次", "跟着别人做过", "还没碰到过"]}, {"id": 3, "title": "行情一涨一跌，你是哪种理财人格？", "desc": "理财人格与风险偏好", "type": "理财", "count": 12, "body": ["朋友买的一只基金，最近赚了不少。吃饭时他打开收益页面给你看，还把链接发给了你。你点进去，发现它最近已经涨了一段。"], "prompt": "你会怎么做？", "options": ["先买一点，涨得这么好，想跟着试试", "问问朋友还打不打算买，跟着他安排", "先收藏，过几天再看看", "不买，朋友能赚钱，不代表我也能赚到"]}, {"id": 4, "title": "股市里赚钱的五种人，你更像哪一种？", "desc": "选股习惯与投资方法", "type": "理财", "count": 9, "body": ["先从这笔钱的安排说起。"], "prompt": "接下来一段时间，这笔准备投资的钱更接近哪种情况？", "options": ["已经单独安排好，短期没有其他用途", "打算分几次投入，按自己的节奏来", "要看后续安排，可能会调整", "近期可能要用，先留在手边更安心"]}, {"id": 5, "title": "你像历史上哪个投资人？", "desc": "投资风格与决策习惯", "type": "理财", "count": 18, "body": ["你关注的一只股票突然放量上涨 8%，暂时没有看到公司公告。"], "prompt": "你会先根据什么决定下一步？", "options": ["查公告、经营和估值，再决定是否值得研究", "看成交和价格结构，等趋势信号确认", "先买小仓，跟踪强势股能不能继续走强", "先看群里和社交平台在讨论什么"]}]
+function head3(){
+  return `<style>
+.v3 .album-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 13px;color:#344f43;container-type:inline-size}
+.v3 .album-head strong{font:700 clamp(19px,7.4cqi,24px)/1.4 "Songti SC",serif}
+.v3 .album-head em{font-style:normal;background:linear-gradient(175deg,transparent 64%,#f8d3a2 65% 88%,transparent 89%)}
+.v3 .album-head img{width:19%;height:65px;object-fit:contain}
+.v3 .album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:4px 0 25px}
+.v3 .album button{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:#fffdf7;border:1px solid #e5dfd0;border-radius:13px;padding:6px;color:#324c40;box-shadow:0 3px 0 #64562b09;transition:transform .15s}
+.v3 .album button:active{transform:scale(.975)}
+.v3 .album .plate{display:grid;place-items:center;border-radius:9px;aspect-ratio:1.55;background:#f8e7cf;position:relative}
+.v3 .album button:nth-child(4n+2) .plate,.v3 .album button:nth-child(4n+3) .plate{background:#e4ecdf}
+.v3 .album .plate svg{display:block;width:58%;height:88%;position:absolute}
+.v3 .album b{font-size:15px;line-height:1.45;margin:10px 5px 8px;overflow-wrap:anywhere;text-wrap:pretty}
+.v3 .album .meta{display:flex;align-items:center;margin:auto 5px 5px;font-size:11px;color:#706e5f;gap:7px}
+.v3 .album .meta i{height:3px;width:3px;background:#c4b69e;border-radius:50%}
+.v3 .album .meta:after{content:'→';margin-left:auto;font:16px/1 Georgia;color:#596e60}
+</style><div class="album-head"><strong>你想了解自己<em>哪一面</em>？</strong><img src="${goose}" alt="阿白"></div>`
+}
+function view3(rows){
+  return `<div class="album">${rows.map(r=>`
+    <button type="button" data-id="${r.id}">
+      <span class="plate" aria-hidden="true">${r.icon}</span>
+      <b>${r.title}</b>
+      <span class="meta">${r.type}<i></i>${r.count} 题</span>
+    </button>`).join('')}</div>`
+}
+
+function grid(rows){
+ const colors=['#f8e2c8','#e2ebdb','#dce9e7','#f8e7bf','#f3dfd2','#e7e7d5']
+ return '<div class="tiles">'+rows.map(r=>`<button data-id="${r.id}" style="--paper:${colors[r.id]}">
+ ${mode===2?'<span class="num">0'+(r.id+1)+'</span>':''}
+ <span class="art" aria-hidden="true">${r.icon}</span><b>${r.title}</b>
+ <small>${r.type} · ${r.count} 题</small></button>`).join('')+'</div>'
+}
+const drawings=[
+'<path fill="#fffdf5" d="M8 27Q8 13 22 13H48Q61 13 61 27V40Q61 51 48 51H32L19 61L21 51Q8 51 8 39Z"/><path fill="#ffbb73" d="M32 45Q32 34 43 34H65Q75 34 75 45V53Q75 63 64 63L65 71L54 63H43Q32 63 32 53Z"/><path d="M21 26H46M44 48h1m8 0h1m8 0h1"/>',
+'<circle cx="32" cy="36" r="24" fill="#ffcf83"/><circle cx="32" cy="36" r="18"/><path d="M25 27l7 9 7-9m-14 9h14m-14 6h14m-7-6v11"/><circle cx="56" cy="52" r="17" fill="#fffdf5"/><path d="M56 41v11l8 4"/>',
+'<rect x="10" y="23" width="60" height="43" rx="7" fill="#a3c4ae"/><path d="M29 23v-4q0-6 6-6h10q6 0 6 6v4"/><path fill="#fff9e9" d="M10 34Q40 52 70 34V29Q70 23 64 23H16Q10 23 10 29Z"/><rect x="35" y="38" width="10" height="11" rx="2" fill="#ffbf70"/>',
+'<path fill="#fffdf5" d="M11 18h58v42H11z"/><path d="M19 49l13-15 10 8 18-16m-10 0h10v10M30 67h20m-10-7v7"/><circle cx="58" cy="55" r="13" fill="#ffc97e"/><path d="M58 48v14m-5-7h10"/>',
+'<path fill="#9ec5ad" d="M10 63V45h12v18zm20 0V32h12v31zm20 0V18h12v45z"/><circle cx="48" cy="33" r="19" fill="#fff9e7" fill-opacity=".8"/><path d="M60 48l12 17M38 39l8-10 6 5 6-8"/>',
+'<circle cx="40" cy="40" r="31" fill="#fff9e9"/><circle cx="40" cy="40" r="25"/><path d="M40 15v5m0 40v5M15 40h5m40 0h5"/><path fill="#ed985f" d="M54 24L45 45 26 56 35 35Z"/><path d="M35 35l10 10"/>']
+all.forEach((r,i)=>r.icon='<svg viewBox="0 0 80 80" fill="none" stroke="#284b40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+drawings[i]+'</svg>')
+const $=s=>root.querySelector(s), input=$('input'), box=$('dialog'), list=$('section')
+let mode=0,type='全部'
+function paint(){
+ const rows=all.filter(r=>(type==='全部'||type===r.type)&&(r.title+r.desc+r.type).toLowerCase().includes(input.value.trim().toLowerCase()))
+ $('#tabs small').textContent=rows.length+' 个测试'
+ root.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.textContent===type))
+ list.innerHTML=rows.length?(mode?grid(rows):view3(rows)):'<div class="empty">没找到匹配的测试<p><button id="reset">查看全部测试</button></p></div>'
+}
+function show(i){
+ mode=i;$('main').className='v3 g'+i;$('#intro').innerHTML=head3()
+ root.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',i===j));paint();
+}
+root.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>show(i))
+root.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{type=b.textContent;paint()})
+input.oninput=paint
+list.onclick=e=>{
+ if(e.target.id==='reset'){type='全部';input.value='';paint();return}
+ const b=e.target.closest('[data-id]');if(!b)return
+ const r=all[b.dataset.id]
+ box.innerHTML='<button class="close" aria-label="关闭">×</button><small>'+r.desc+' · '+r.count+' 题</small><h2>'+r.title+'</h2><button class="go">试答第一题</button>'
+ box.showModal()
+ $('.close').onclick=()=>box.close()
+ $('.go').onclick=()=>{
+ box.innerHTML='<button class="close" aria-label="关闭">×</button><small>第 1 题 / 共 '+r.count+' 题 · 仅试答</small>'+r.body.map(t=>'<p>'+t+'</p>').join('')+'<h2>'+r.prompt+'</h2>'+r.options.map(t=>'<button aria-pressed="false">'+t+'</button>').join('')+'<button class="go">返回列表</button>'
+ $('.close').onclick=$('.go').onclick=()=>box.close()
+ const opts=box.querySelectorAll('[aria-pressed]');opts.forEach(o=>o.onclick=()=>opts.forEach(a=>a.setAttribute('aria-pressed',a===o)));box.scrollTop=0
+ }
+}
+show(index)
+
+});
+const board=document.querySelector('section'), hint=document.querySelector('small')
+let selected=null, saved=0
+function layout(){
+ const narrow=innerWidth<1000
+ const width=Math.min(390,innerWidth-(innerWidth<=750?24:40))
+ const zoom=narrow||selected?1:Math.min(1,(board.clientWidth-88)/4/390)
+ const height=Math.max(320,Math.min(844*zoom,innerHeight-board.getBoundingClientRect().top-66))
+ hint.textContent=selected?'单版体验':narrow?'左右滑动对比 · 各版可操作':'四版独立操作 · 可单独放大'
+ for(const f of board.querySelectorAll('quiz-page')){
+ const wrap=f.parentElement
+ wrap.style.width=width*zoom+'px';wrap.style.height=height+'px'
+ f.style.width=width+'px';f.style.height=Math.ceil(height/zoom)+'px';f.style.transform='scale('+zoom+')'
+ }
+}
+;board.querySelectorAll("aside").forEach(card=>{const btn=card.querySelector("button");btn.onclick=()=>{
+ if(!selected)saved=board.scrollLeft
+ selected=selected?null:card
+ card.classList.toggle('chosen',!!selected);board.classList.toggle('single',!!selected)
+ btn.textContent=selected?'返回并排':'单独看';layout();board.scrollLeft=selected?0:saved
+ }
+})
+new ResizeObserver(layout).observe(document.documentElement);layout();window.addEventListener('resize',layout)
+</script></html>
