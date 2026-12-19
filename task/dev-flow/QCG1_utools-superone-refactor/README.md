@@ -6,13 +6,15 @@
 
 ## 范围与边界
 
-业务仓为 `business-repo/utools-superone`。本次独立建档，历史任务 QA72 仅供参考。
+业务仓为 `business-repo/utools-gnotes`。本次独立建档，历史任务 QA72 仅供参考。
 
 ## 当前状态与待办
 
-大鹅便签桌面布局、主题设置、扫码版本选择及审核整改已提交并推送到 `utools-superone/release`（`a58f41e`）；`npm run check` 通过，当前 `dist/` 已生成。待 uTools 实机验证登录、编辑与清单流程，以及核验最终发行包；尚未提交审核或发布。
+大鹅便签桌面布局、主题设置、扫码版本选择及审核整改已提交并推送到 `utools-gnotes/release`（`a58f41e`）；`npm run check` 通过，当前 `dist/` 已生成。待 uTools 实机验证登录、编辑与清单流程，以及核验最终发行包；尚未提交审核或发布。
 
 ## 方案索引
+
+- [完成执行按钮样式对照](plans/大鹅便签-完成执行按钮方案.html)，待选择。
 
 - [主题书架单版预览](plans/大鹅便签-主题书架预览.html)，不显示「大鹅宇宙」。
 
