@@ -70,6 +70,42 @@
       "weight_bytes": 74418182,
       "weight_sha256": "d5a3b8671ac7aab11a2c9d0f16e7da94bad5500d785856f438c6bd44c3723944",
       "timestamp_quality": "model_segment"
+    },
+    "yue2-3b-mlx": {
+      "display_name": "YuE2 3B MLX（音乐生成）",
+      "role": "music",
+      "engine": "mlx-yue",
+      "engine_module": "lyra",
+      "repo_id": "vanch007/mlx-Yue2-3B",
+      "revision": "fa66d203dd56d7e033e05ee8b32269768984c4cc",
+      "weight_file": "ar-8bit.safetensors",
+      "weight_bytes": 2656158264,
+      "weight_sha256": "7b7d7796d348e6f2abce0a28e116557f41e16c00c0e03ee47f540e3f3c3e1e45",
+      "additional_weights": [
+        {
+          "weight_file": "ar-bf16.safetensors",
+          "weight_bytes": 4331951136,
+          "weight_sha256": "67275a875e7c717a4ea63c4e7f6a8b5ea2704d04768049f87a6b9e5ecfe16dca"
+        },
+        {
+          "weight_file": "nar-bf16.safetensors",
+          "weight_bytes": 2929490456,
+          "weight_sha256": "e6dbc167e15241447708068ed5efc612aba1934878d04278583ec54d5dc10869"
+        }
+      ],
+      "timestamp_quality": "not_applicable"
+    },
+    "yue2-vae": {
+      "display_name": "YuE2 VAE（音乐解码器）",
+      "role": "music",
+      "engine": "mlx-yue",
+      "engine_module": "lyra",
+      "repo_id": "m-a-p/YuE2-Vae",
+      "revision": "152733a19ad43aa67e367f9b5503ef8075bb5126",
+      "weight_file": "model.safetensors",
+      "weight_bytes": 530512720,
+      "weight_sha256": "807ce9d5149fa27c5ad3e6582058469852e908f6c5acc8c8aa338e7ab7751346",
+      "timestamp_quality": "not_applicable"
     }
   }
 }

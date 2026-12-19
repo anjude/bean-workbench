@@ -83,6 +83,7 @@ python3.12 -m venv .venv-asr
 | SQLite、媒体上传/下载、音频及迁移临时数据 | 工作台 `.agents/local-config/source-collector/` | `HR_COLLECTOR_DATA_DIR` |
 | ASR / 对齐模型权重 | 工作台 `.agents/local-config/models/asr/{模型 ID}/{revision}/` | `HR_MODEL_CACHE_DIR` |
 | TTS 模型权重 | 工作台 `.agents/local-config/models/tts/{模型 ID}/{revision}/` | `HR_TTS_MODEL_CACHE_DIR` |
+| 音乐模型权重 | 工作台 `.agents/local-config/models/music/{模型 ID}/{revision}/` | `HR_MUSIC_MODEL_CACHE_DIR` |
 | YouTube 登录 Cookie 文件 | 默认不读取 | `HR_YOUTUBE_COOKIES_FILE` |
 | XHS-Downloader Python | `tools/xhs-research/XHS-Downloader/.venv/bin/python` | `HR_XHS_DOWNLOADER_PYTHON` |
 
@@ -97,6 +98,8 @@ HR_YOUTUBE_COOKIES_FILE='/私有目录/youtube-cookies.txt' hr collect youtube q
 ## 本机语音模型清单与重建
 
 模型定义集中在 [`model-catalog.json`](src/workbench_source_collector/model-catalog.json)，包括推理引擎、模型仓库、不可变 revision、权重文件大小和 SHA-256。模型 ID 与 Hugging Face repo ID 都可用于 `--model`；默认 ID 为 `qwen3-asr-1.7b-8bit`。`HR_ASR_MODEL` 可覆盖默认值。`hr models list` 显示本机模型校验状态，`hr models download <模型 ID>` 下载并核验模型。无需把大模型文件复制进项目或提交 Git。
+
+音乐生成使用 `yue2-3b-mlx` 和 `yue2-vae` 两个模型条目，分别固定生成器和解码器的来源、版本及权重校验值。它们可通过同一 `hr models list/download` 管理；YuE2 的 Apple Silicon 运行环境与使用方法见 [YuE2 说明](../yue2/README.md)。
 
 当前目录中的模型来源如下。新机器只要能访问 Hugging Face Hub，执行上面的安装和下载命令即可重建相同环境；如 Hub 不可达，可从可信镜像取得完全相同 revision 的文件放进对应目录，再执行 `hr models list` 让校验器检查。
 

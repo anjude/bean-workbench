@@ -1,11 +1,10 @@
 """本机 ASR、强制对齐和 TTS 模型注册与校验；推理接口按能力隔离。"""
 import hashlib
-import importlib
-import importlib.util
 import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -52,8 +51,9 @@ def resolve_model(model=None):
 
 def model_root(spec=None):
     is_tts = isinstance(spec, dict) and spec.get("role") == "tts"
-    override = os.environ.get("HR_TTS_MODEL_CACHE_DIR") if is_tts else os.environ.get("HR_MODEL_CACHE_DIR")
-    category = "tts" if is_tts else "asr"
+    is_music = isinstance(spec, dict) and spec.get("role") == "music"
+    override = os.environ.get("HR_MUSIC_MODEL_CACHE_DIR") if is_music else (os.environ.get("HR_TTS_MODEL_CACHE_DIR") if is_tts else os.environ.get("HR_MODEL_CACHE_DIR"))
+    category = "music" if is_music else ("tts" if is_tts else "asr")
     return Path(override).expanduser() if override else workbench_root() / ".agents/local-config/models" / category
 
 
@@ -102,16 +102,22 @@ def download_model(model=None):
 def available(model=None):
     try:
         _, spec = resolve_model(model)
-        importlib.import_module(spec["engine_module"])
-        return True
-    except (ImportError, ValueError):
+        if spec.get("role") == "music":
+            python = workbench_root() / ".agents/local-config/yue2-studio/.venv/bin/python"
+        else:
+            python = Path(sys.executable)
+        return python.is_file() and subprocess.run(
+            [str(python), "-c", "import importlib; importlib.import_module({!r})".format(spec["engine_module"])],
+            capture_output=True,
+        ).returncode == 0
+    except (OSError, ValueError):
         return False
 
 
 def aligner_available(model=None):
     try:
         _, spec = resolve_model(model or DEFAULT_ALIGNER)
-        return spec["engine"] == "mlx-audio-aligner" and importlib.util.find_spec(spec["engine_module"]) is not None
+        return spec["engine"] == "mlx-audio-aligner" and available(model or DEFAULT_ALIGNER)
     except (ImportError, ValueError):
         return False
 
@@ -220,8 +226,8 @@ def list_models():
 
 def transcribe(audio_path, model=None, language=None):
     model_id, spec = resolve_model(model)
-    if spec.get("role") == "tts":
-        raise ValueError("TTS 模型不能用于语音转写：{}".format(model_id))
+    if spec.get("role") in ("tts", "music"):
+        raise ValueError("该模型不能用于语音转写：{}".format(model_id))
     if not available(model_id):
         raise RuntimeError("未安装 {} 推理依赖；请按 tools/source-collector/README.md 重建 ASR 环境".format(spec["engine"]))
     checkpoint = download_model(model_id)

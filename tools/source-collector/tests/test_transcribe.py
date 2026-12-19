@@ -37,6 +37,16 @@ class ModelRegistryTests(unittest.TestCase):
             self.assertEqual(path, Path(tmp) / "qwen3-asr-1.7b-8bit" /
                              "a8379a2e2f9e313c9292cdf1af4055ab56d50d55")
 
+    def test_music_model_cache_is_separate_and_can_be_overridden(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict("os.environ", {"HR_MUSIC_MODEL_CACHE_DIR": tmp}):
+            for model in ("yue2-3b-mlx", "yue2-vae"):
+                self.assertEqual(transcribe.model_path(model), Path(tmp) / model /
+                                 transcribe.resolve_model(model)[1]["revision"])
+
+    def test_music_model_is_rejected_by_transcription(self):
+        with self.assertRaisesRegex(ValueError, "不能用于语音转写"):
+            transcribe.transcribe("sample.wav", model="yue2-3b-mlx")
+
     def test_qwen_adapter_normalizes_dict_segments_and_language_list(self):
         result = SimpleNamespace(
             segments=[{"start": 1.0, "end": 30.0, "text": "第一段"}, {"start": 30.0, "end": 45.0, "text": "第二段"}],
