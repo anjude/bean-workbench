@@ -17,7 +17,10 @@ import time
 import webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
+
+import metrics
+import hot_topics
 
 ROOT = Path(__file__).resolve().parents[3]
 APP_DIR = Path(__file__).resolve().parent
@@ -30,7 +33,47 @@ PLATFORM_FILES = {
     "wechat": ("发布稿_公众号.md", "发布稿.md"),
     "xhs": ("发布稿_小红书.md",),
 }
+WECHAT_TEMPLATES = {"微信绿", "经典红", "商务蓝", "清新绿", "优雅紫", "温暖橙", "质感风", "杂志风"}
 DRAFT_LOCK = threading.Lock()
+XHS_LOCK = threading.RLock()
+XHS_JOBS = {}
+XHS_HELPER = APP_DIR / "xhs_workspace.py"
+XHS_PYTHON = ROOT / ".agents/local-config/models/xhs-image-venv/bin/python"
+XHS_MODEL = ROOT / "tools/local-image/generate.py"
+
+
+def xhs_call(data: dict) -> dict:
+    if not XHS_PYTHON.is_file():
+        raise ValueError("找不到本机图片环境，请先按本机图片生成说明安装")
+    result = subprocess.run([str(XHS_PYTHON), str(XHS_HELPER)], input=json.dumps(data, ensure_ascii=False),
+                            capture_output=True, text=True, cwd=ROOT, timeout=180)
+    try:
+        response = json.loads(result.stdout)
+    except json.JSONDecodeError:
+        raise ValueError((result.stderr or "图文工作区未返回结果")[-500:]) from None
+    if result.returncode or response.get("error"):
+        raise ValueError(response.get("error") or "图文工作区操作失败")
+    return response
+
+
+def xhs_busy(slug):
+    return XHS_JOBS.get(slug, {}).get("status") == "running"
+
+
+def xhs_generate_worker(slug, number, prompt, dest):
+    try:
+        result = subprocess.run([sys.executable, str(XHS_MODEL), "--prompt", prompt, "--output", str(dest)],
+                                cwd=ROOT, capture_output=True, text=True, timeout=900)
+        if result.returncode:
+            raise ValueError((result.stderr or result.stdout or "图片生成失败")[-500:])
+        topic = topic_path(slug)
+        with XHS_LOCK:
+            xhs_call({"action": "generated", "slug": slug, "number": number,
+                      "image": str(dest.relative_to(topic)), "prompt": prompt})
+            XHS_JOBS[slug] = {"status": "done", "number": number, "message": "插画已生成并排版"}
+    except Exception as exc:
+        with XHS_LOCK:
+            XHS_JOBS[slug] = {"status": "error", "number": number, "message": str(exc)[:500]}
 
 
 def topic_path(slug: str) -> Path:
@@ -113,6 +156,21 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urlparse(self.path)
+        if parsed.path in {"/api/xhs-workspace", "/api/xhs-workspace/job"}:
+            try:
+                slug = parse_qs(parsed.query).get("slug", [""])[0]
+                topic_path(slug)
+                with XHS_LOCK:
+                    if parsed.path.endswith("/job"):
+                        return self.send_json(200, XHS_JOBS.get(slug, {"status": "idle"}))
+                    return self.send_json(200, xhs_call({"action": "get", "slug": slug}))
+            except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
+                return self.send_json(400, {"error": str(exc)[:500]})
+        if parsed.path == "/api/metrics":
+            query = parse_qs(parsed.query)
+            return self.send_json(200, metrics.get_metrics(
+                query.get("platform", [None])[0],
+                query.get("topic_slug", query.get("topic", [None]))[0]))
         if parsed.path == "/api/topics":
             topics = [topic_info(path) for path in sorted(TOPICS.iterdir(), reverse=True) if path.is_dir() and not path.name.startswith(".")]
             return self.send_json(200, {"topics": topics})
@@ -146,14 +204,24 @@ class Handler(SimpleHTTPRequestHandler):
         parsed = urlparse(self.path)
         try:
             data = self.body_json()
+            if parsed.path == "/api/hot-topics/refresh":
+                return self.send_json(200, hot_topics.refresh())
             if parsed.path == "/api/topics":
                 return self.create_topic(data)
             if parsed.path == "/api/preview/wechat":
                 return self.wechat_preview(data)
             if parsed.path == "/api/cards/export":
                 return self.export_cards(data)
+            if parsed.path.startswith("/api/xhs-workspace/"):
+                return self.xhs_action(parsed.path.rsplit("/", 1)[-1], data)
             if parsed.path == "/api/wechat/draft":
                 return self.create_wechat_draft(data)
+            if parsed.path == "/api/metrics/sync":
+                result = metrics.sync_all()
+                return self.send_json(409 if result.get("busy") else 200, result)
+            if parsed.path == "/api/metrics/xhs/login":
+                result = metrics.start_xhs_login()
+                return self.send_json(200 if result.get("ok") else 500, result)
             return self.send_json(404, {"error": "接口不存在"})
         except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
             return self.send_json(400, {"error": str(exc)[:400]})
@@ -163,6 +231,14 @@ class Handler(SimpleHTTPRequestHandler):
             return
         try:
             data = self.body_json()
+            parsed = urlparse(self.path)
+            if parsed.path == "/api/xhs-workspace/page":
+                return self.xhs_action("save", data)
+            match = re.fullmatch(r"/api/metrics/items/(wechat|xhs)/([^/]+)", parsed.path)
+            if match:
+                metrics.set_topic(match.group(1), unquote(match.group(2)),
+                                  data.get("topic_slug", data.get("topic", "")))
+                return self.send_json(200, {"ok": True})
             topic = topic_path(data.get("slug", ""))
             platform = data.get("platform")
             if platform not in PLATFORM_FILES:
@@ -175,6 +251,28 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json(200, {"ok": True, "filename": path.name, "saved_at": time.strftime("%Y-%m-%d %H:%M:%S")})
         except (ValueError, OSError) as exc:
             return self.send_json(400, {"error": str(exc)})
+
+    def xhs_action(self, action, data):
+        slug = data.get("slug", "")
+        topic = topic_path(slug)
+        with XHS_LOCK:
+            if xhs_busy(slug):
+                return self.send_json(409, {"error": "该主题正在生成插画，请等待完成"})
+            if action == "generate":
+                number = data.get("number")
+                prompt = str(data.get("prompt", "")).strip()
+                workspace = xhs_call({"action": "get", "slug": slug}).get("workspace")
+                if not workspace or not isinstance(number, int) or not 1 <= number <= len(workspace["pages"]):
+                    raise ValueError("请先选择有效的页面")
+                if not prompt:
+                    raise ValueError("请填写插画描述")
+                dest = topic / "publish/xhs-editor/assets" / f"generated-{number:02d}-{time.time_ns()}.png"
+                XHS_JOBS[slug] = {"status": "running", "number": number, "message": "正在本机生成插画"}
+                threading.Thread(target=xhs_generate_worker, args=(slug, number, prompt, dest), daemon=True).start()
+                return self.send_json(202, XHS_JOBS[slug])
+            if action not in {"init", "save", "add", "render", "upload", "export"}:
+                return self.send_json(404, {"error": "操作不存在"})
+            return self.send_json(200, xhs_call({**data, "action": action}))
 
     def create_topic(self, data: dict):
         name = re.sub(r"[\\/:*?\"<>|\r\n]", " ", str(data.get("name", ""))).strip()
@@ -202,13 +300,16 @@ class Handler(SimpleHTTPRequestHandler):
 
     def wechat_preview(self, data: dict):
         topic = topic_path(data.get("slug", ""))
+        template = data.get("template", "微信绿")
+        if template not in WECHAT_TEMPLATES:
+            return self.send_json(400, {"error": "公众号排版模板无效"})
         path = draft_file(topic, "wechat")
         if not path:
             return self.send_json(400, {"error": "请先保存公众号稿件"})
         out = topic / "publish" / "media-workbench"
         out.mkdir(parents=True, exist_ok=True)
         title = draft_title(path.read_text(encoding="utf-8"))
-        result = subprocess.run([sys.executable, str(FORMATTER), str(path), "--title", title, "--output-dir", str(out)], cwd=ROOT, capture_output=True, text=True, timeout=120)
+        result = subprocess.run([sys.executable, str(FORMATTER), str(path), "--title", title, "--template", template, "--output-dir", str(out)], cwd=ROOT, capture_output=True, text=True, timeout=120)
         if result.returncode:
             return self.send_json(400, {"error": (result.stderr or result.stdout)[-800:]})
         preview = out / "preview.html"
@@ -386,6 +487,7 @@ def main():
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+    metrics.start_scheduler()
     url = f"http://127.0.0.1:{args.port}"
     print(f"自媒体工作台已启动：{url}（仅本机可访问，按 Ctrl+C 停止）")
     if not args.no_browser:
