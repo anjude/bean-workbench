@@ -4,8 +4,8 @@
 - 测试 key：`investor-behavior`
 - 更新前：live `content_version=2`、`test_status=0`，12 道题、20 个行为维度、18 个结果。
 - 更新后：live `content_version=3`、`test_status=0`，18 道题、20 个行为维度、18 个结果。
-- 本地内容与快照：项目 [`assessment.json`](../../../../business-repo/uni-gknow/docs/content/assessments/investor-behavior/content/assessment.json)、[`assessment-live-v3.json`](../../../../business-repo/uni-gknow/docs/content/assessments/investor-behavior/content/assessment-live-v3.json)。
-- 覆盖与去重说明：项目 [`coverage-matrix-v3.md`](../../../../business-repo/uni-gknow/docs/content/assessments/investor-behavior/content/coverage-matrix-v3.md)。
+- 本地内容与快照：项目 [`assessment.json`](../../../../business-repo/uni-chill-goose/docs/content/assessments/investor-behavior/content/assessment.json)、[`assessment-live-v3.json`](../../../../business-repo/uni-chill-goose/docs/content/assessments/investor-behavior/content/assessment-live-v3.json)。
+- 覆盖与去重说明：项目 [`coverage-matrix-v3.md`](../../../../business-repo/uni-chill-goose/docs/content/assessments/investor-behavior/content/coverage-matrix-v3.md)。
 
 ## 修改依据
 

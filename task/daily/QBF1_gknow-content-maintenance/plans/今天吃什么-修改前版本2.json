@@ -1,0 +1,644 @@
+{
+  "wheel_key": "food",
+  "title": "今天吃什么",
+  "summary": "把“都行”交给鹅，看看这顿饭落在哪儿。",
+  "icon_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/ukEzL1MVZzKjlicmSTeEqo2YTvrBrrQ1B12y52LWHyBYEJRaleveHmiar6GTT2dUC7iaeyzibg5ENR6jOxHMAGPX0WZ9ichbKlDqFGLv7aeA2XibI/0?from=appmsg",
+  "display_order": 1,
+  "content_json": "{\"subtitle\":\"选好候选项，鹅来拍板。\",\"hint\":\"至少勾选 2 个选项，才能开始转。\",\"footnote\":\"\",\"custom_option_placeholder\":\"加一个你想吃的\",\"filter_dimensions\":[{\"key\":\"category\",\"title\":\"类别\",\"display_order\":1,\"selection\":\"multiple\"},{\"key\":\"scene\",\"title\":\"特点\",\"display_order\":2,\"selection\":\"multiple\"}]}",
+  "options": [
+    {
+      "id": "food-baozaifan",
+      "name": "煲仔饭",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "热乎",
+          "快速解决"
+        ]
+      },
+      "display_order": 1
+    },
+    {
+      "id": "food-shaolaofan",
+      "name": "广式烧腊饭",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "快速解决"
+        ]
+      },
+      "display_order": 2
+    },
+    {
+      "id": "food-zaocha",
+      "name": "粤式早茶",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "适合多人"
+        ]
+      },
+      "display_order": 3,
+      "note": "更适合上午或午间"
+    },
+    {
+      "id": "food-changfen",
+      "name": "肠粉",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "快速解决",
+          "清淡可选"
+        ]
+      },
+      "display_order": 4
+    },
+    {
+      "id": "food-hun-tun-mian",
+      "name": "云吞面",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "快速解决"
+        ]
+      },
+      "display_order": 5
+    },
+    {
+      "id": "food-zhou",
+      "name": "粥和小菜",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "一人食",
+          "清淡"
+        ]
+      },
+      "display_order": 6
+    },
+    {
+      "id": "food-jiaozi",
+      "name": "饺子或锅贴",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "一人食",
+          "适合多人"
+        ]
+      },
+      "display_order": 7
+    },
+    {
+      "id": "food-niurouwan",
+      "name": "牛肉丸粿条",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "快速解决"
+        ]
+      },
+      "display_order": 8
+    },
+    {
+      "id": "food-kejia",
+      "name": "客家菜",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "适合多人"
+        ]
+      },
+      "display_order": 9
+    },
+    {
+      "id": "food-yuecai",
+      "name": "粤菜小炒",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "适合多人",
+          "清淡可选"
+        ]
+      },
+      "display_order": 10
+    },
+    {
+      "id": "food-chaoshan-hotpot",
+      "name": "潮汕牛肉火锅",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "适合多人"
+        ]
+      },
+      "display_order": 11
+    },
+    {
+      "id": "food-dabianlu",
+      "name": "粤式打边炉",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "适合多人"
+        ]
+      },
+      "display_order": 12
+    },
+    {
+      "id": "food-seafood",
+      "name": "海鲜排档",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "适合多人",
+          "海鲜"
+        ]
+      },
+      "display_order": 13,
+      "note": "留意过敏与时价"
+    },
+    {
+      "id": "food-bbq",
+      "name": "烧烤",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "适合多人",
+          "夜宵"
+        ]
+      },
+      "display_order": 14,
+      "note": "留意过敏与忌口"
+    },
+    {
+      "id": "food-sichuan",
+      "name": "川菜",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "适合多人",
+          "可能含辣"
+        ]
+      },
+      "display_order": 15
+    },
+    {
+      "id": "food-xiang",
+      "name": "湘菜",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "适合多人",
+          "可能含辣"
+        ]
+      },
+      "display_order": 16
+    },
+    {
+      "id": "food-japanese",
+      "name": "日料或寿司",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "一人食",
+          "适合多人"
+        ]
+      },
+      "display_order": 17,
+      "note": "生食可作为忌口项"
+    },
+    {
+      "id": "food-korean",
+      "name": "韩餐或韩式烤肉",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "适合多人"
+        ]
+      },
+      "display_order": 18
+    },
+    {
+      "id": "food-seasia",
+      "name": "东南亚菜",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "适合多人",
+          "可能含辣"
+        ]
+      },
+      "display_order": 19
+    },
+    {
+      "id": "food-western",
+      "name": "西餐、汉堡或披萨",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "一人食",
+          "适合多人"
+        ]
+      },
+      "display_order": 20
+    },
+    {
+      "id": "food-salad",
+      "name": "轻食沙拉",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "一人食",
+          "清淡"
+        ]
+      },
+      "display_order": 21
+    },
+    {
+      "id": "food-vegetarian",
+      "name": "素食简餐",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "一人食",
+          "清淡"
+        ]
+      },
+      "display_order": 22
+    },
+    {
+      "id": "food-malatang",
+      "name": "麻辣烫或冒菜",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "快速解决",
+          "可能含辣"
+        ]
+      },
+      "display_order": 23
+    },
+    {
+      "id": "food-noodle",
+      "name": "自选粉面",
+      "tags": {
+        "category": [
+          "正餐"
+        ],
+        "scene": [
+          "快速解决"
+        ]
+      },
+      "display_order": 24
+    },
+    {
+      "id": "food-beijing-duck",
+      "name": "北京烤鸭",
+      "tags": {
+        "category": [
+          "地方菜系"
+        ],
+        "scene": [
+          "适合多人"
+        ]
+      },
+      "display_order": 25
+    },
+    {
+      "id": "food-northeast-guobao-rou",
+      "name": "东北锅包肉",
+      "tags": {
+        "category": [
+          "地方菜系"
+        ],
+        "scene": [
+          "酸甜口",
+          "适合多人"
+        ]
+      },
+      "display_order": 26
+    },
+    {
+      "id": "food-lanzhou-noodles",
+      "name": "兰州牛肉面",
+      "tags": {
+        "category": [
+          "地方菜系"
+        ],
+        "scene": [
+          "快速解决"
+        ]
+      },
+      "display_order": 27
+    },
+    {
+      "id": "food-yunnan-crossing-bridge-noodles",
+      "name": "云南过桥米线",
+      "tags": {
+        "category": [
+          "地方菜系"
+        ],
+        "scene": [
+          "热乎",
+          "一人食"
+        ]
+      },
+      "display_order": 28
+    },
+    {
+      "id": "food-xinjiang-big-plate-chicken",
+      "name": "新疆大盘鸡",
+      "tags": {
+        "category": [
+          "地方菜系"
+        ],
+        "scene": [
+          "适合多人",
+          "可能含辣"
+        ]
+      },
+      "display_order": 29
+    },
+    {
+      "id": "food-guangxi-luosifen",
+      "name": "广西螺蛳粉",
+      "tags": {
+        "category": [
+          "地方菜系"
+        ],
+        "scene": [
+          "一人食",
+          "风味浓"
+        ]
+      },
+      "display_order": 30
+    },
+    {
+      "id": "food-guizhou-sour-soup-fish",
+      "name": "贵州酸汤鱼",
+      "tags": {
+        "category": [
+          "地方菜系"
+        ],
+        "scene": [
+          "适合多人",
+          "酸辣口"
+        ]
+      },
+      "display_order": 31
+    },
+    {
+      "id": "food-jiangzhe-cuisine",
+      "name": "江浙菜或本帮菜",
+      "tags": {
+        "category": [
+          "地方菜系"
+        ],
+        "scene": [
+          "适合多人",
+          "口味清鲜"
+        ]
+      },
+      "display_order": 32
+    },
+    {
+      "id": "food-northwest-lamb-pita-soup",
+      "name": "西北羊肉泡馍",
+      "tags": {
+        "category": [
+          "地方菜系"
+        ],
+        "scene": [
+          "饱腹",
+          "适合多人"
+        ]
+      },
+      "display_order": 33
+    },
+    {
+      "id": "food-taiwanese-braised-pork-rice",
+      "name": "台式卤肉饭",
+      "tags": {
+        "category": [
+          "地方菜系"
+        ],
+        "scene": [
+          "一人食",
+          "下饭"
+        ]
+      },
+      "display_order": 34
+    },
+    {
+      "id": "food-egg-waffle",
+      "name": "鸡蛋仔",
+      "tags": {
+        "category": [
+          "小吃甜品"
+        ],
+        "scene": [
+          "边走边吃"
+        ]
+      },
+      "display_order": 35
+    },
+    {
+      "id": "food-fishball",
+      "name": "鱼蛋或牛杂",
+      "tags": {
+        "category": [
+          "小吃甜品"
+        ],
+        "scene": [
+          "小吃",
+          "夜宵"
+        ]
+      },
+      "display_order": 36
+    },
+    {
+      "id": "food-sticky-rice",
+      "name": "糯米鸡",
+      "tags": {
+        "category": [
+          "小吃甜品"
+        ],
+        "scene": [
+          "小吃",
+          "饱腹"
+        ]
+      },
+      "display_order": 37
+    },
+    {
+      "id": "food-jianbing",
+      "name": "煎饼果子",
+      "tags": {
+        "category": [
+          "小吃甜品"
+        ],
+        "scene": [
+          "小吃",
+          "快速解决"
+        ]
+      },
+      "display_order": 38
+    },
+    {
+      "id": "food-fried-skewer",
+      "name": "炸串",
+      "tags": {
+        "category": [
+          "小吃甜品"
+        ],
+        "scene": [
+          "小吃",
+          "适合分享"
+        ]
+      },
+      "display_order": 39
+    },
+    {
+      "id": "food-egg-tart",
+      "name": "蛋挞",
+      "tags": {
+        "category": [
+          "小吃甜品"
+        ],
+        "scene": [
+          "甜口"
+        ]
+      },
+      "display_order": 40
+    },
+    {
+      "id": "food-double-skin-milk",
+      "name": "双皮奶",
+      "tags": {
+        "category": [
+          "小吃甜品"
+        ],
+        "scene": [
+          "甜品"
+        ]
+      },
+      "display_order": 41
+    },
+    {
+      "id": "food-guilinggao",
+      "name": "龟苓膏或凉茶",
+      "tags": {
+        "category": [
+          "小吃甜品"
+        ],
+        "scene": [
+          "甜品",
+          "清凉"
+        ]
+      },
+      "display_order": 42
+    },
+    {
+      "id": "food-tofu-pudding",
+      "name": "豆花",
+      "tags": {
+        "category": [
+          "小吃甜品"
+        ],
+        "scene": [
+          "甜品",
+          "清淡"
+        ]
+      },
+      "display_order": 43
+    },
+    {
+      "id": "food-sugar-water",
+      "name": "糖水",
+      "tags": {
+        "category": [
+          "小吃甜品"
+        ],
+        "scene": [
+          "甜品"
+        ]
+      },
+      "display_order": 44
+    },
+    {
+      "id": "food-fruit",
+      "name": "鲜果捞",
+      "tags": {
+        "category": [
+          "小吃甜品"
+        ],
+        "scene": [
+          "甜品",
+          "清爽"
+        ]
+      },
+      "display_order": 45
+    },
+    {
+      "id": "food-drink",
+      "name": "奶茶或柠茶",
+      "tags": {
+        "category": [
+          "小吃甜品"
+        ],
+        "scene": [
+          "饮品"
+        ]
+      },
+      "display_order": 46,
+      "note": "甜度可自选"
+    }
+  ],
+  "option_mode": 0
+}

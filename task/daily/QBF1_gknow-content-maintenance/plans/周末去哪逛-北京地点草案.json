@@ -1,0 +1,1495 @@
+[
+  {
+    "id": "bj-tiantan",
+    "name": "天坛公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "东城"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "散步",
+        "文化古迹"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 89,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/sjfb/mlxx/202503/P020250303546122361951.pdf",
+    "note": "逛古建筑与园林｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-ditan",
+    "name": "地坛公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "东城"
+      ],
+      "duration": [
+        "2小时内"
+      ],
+      "activity": [
+        "散步",
+        "文化古迹"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 90,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/sjfb/mlxx/202503/P020250303546122361951.pdf",
+    "note": "林荫道散步、看古坛｜1–2 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-jingshan",
+    "name": "景山公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "西城"
+      ],
+      "duration": [
+        "2小时内"
+      ],
+      "activity": [
+        "散步",
+        "文化古迹"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会"
+      ],
+      "condition": []
+    },
+    "display_order": 91,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/sjfb/mlxx/202503/P020250303546122361951.pdf",
+    "note": "登高看故宫中轴线｜1–2 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-beihai",
+    "name": "北海公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "西城"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "散步",
+        "文化古迹"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 92,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/sjfb/mlxx/202503/P020250303546122361951.pdf",
+    "note": "绕湖逛皇家园林｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-taoranting",
+    "name": "陶然亭公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "西城"
+      ],
+      "duration": [
+        "2小时内"
+      ],
+      "activity": [
+        "散步"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 93,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/sjfb/mlxx/202503/P020250303546122361951.pdf",
+    "note": "绕湖走走、看看亭阁｜1–2 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-zoo",
+    "name": "北京动物园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "西城"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "乐园",
+        "散步"
+      ],
+      "companion": [
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 94,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/sjfb/mlxx/202503/P020250303546122361951.pdf",
+    "note": "看动物、逛园区｜3–4 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-summer-palace",
+    "name": "颐和园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "海淀"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "散步",
+        "文化古迹"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 95,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/sjfb/mlxx/202503/P020250303546122361951.pdf",
+    "note": "逛长廊、昆明湖和园林｜3–4 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-xiangshan",
+    "name": "香山公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "海淀"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "爬山徒步",
+        "散步"
+      ],
+      "companion": [
+        "一个人",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 96,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/sjfb/mlxx/202503/P020250303546122361951.pdf",
+    "note": "沿山路登高、看园林｜3–4 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-botanical",
+    "name": "国家植物园北园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "海淀"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "散步"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 97,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/sjfb/mlxx/202503/P020250303546122361951.pdf",
+    "note": "逛植物园和温室｜2–4 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-yuyuantan",
+    "name": "玉渊潭公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "海淀"
+      ],
+      "duration": [
+        "2小时内"
+      ],
+      "activity": [
+        "散步"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 98,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/sjfb/mlxx/202503/P020250303546122361951.pdf",
+    "note": "绕湖散步、看园林｜1–2 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-zizhuyuan",
+    "name": "紫竹院公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "海淀"
+      ],
+      "duration": [
+        "2小时内"
+      ],
+      "activity": [
+        "散步"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 99,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/sjfb/mlxx/202503/P020250303546122361951.pdf",
+    "note": "看竹林、沿湖散步｜1–2 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-chaoyang-park",
+    "name": "朝阳公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "朝阳"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "散步"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 100,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/2024nzcwj/2024nqtwj/202509/P020250925602743776021.pdf",
+    "note": "沿湖散步、草地休闲｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-olympic-forest",
+    "name": "奥林匹克森林公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "朝阳"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "散步"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 101,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/2024nzcwj/2024nqtwj/202509/P020250925602743776021.pdf",
+    "note": "走湖边步道、逛森林公园｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-wenyuhe",
+    "name": "温榆河公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "朝阳"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "散步"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 102,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/2024nzcwj/2024nqtwj/202509/P020250925602743776021.pdf",
+    "note": "逛河岸湿地和绿道｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-garden-expo",
+    "name": "北京园博园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "丰台"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "散步"
+      ],
+      "companion": [
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 103,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/2024nzcwj/2024nqtwj/202509/P020250925602743776021.pdf",
+    "note": "逛各地园林展园｜3–4 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-lianhuachi",
+    "name": "莲花池公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "丰台"
+      ],
+      "duration": [
+        "2小时内"
+      ],
+      "activity": [
+        "散步"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 104,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/2024nzcwj/2024nqtwj/202509/P020250925602743776021.pdf",
+    "note": "绕湖散步、看看园林｜1–2 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-green-heart",
+    "name": "城市绿心森林公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "通州"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "散步"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 105,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/2024nzcwj/2024nqtwj/202509/P020250925602743776021.pdf",
+    "note": "走绿道、逛城市绿心｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-grand-canal-park",
+    "name": "大运河森林公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "通州"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "散步"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 106,
+    "source_url": "https://yllhj.beijing.gov.cn/ggfw/bjsggml/zhgy/tzq/202206/t20220614_2740374.shtml",
+    "note": "沿运河散步、逛滨水绿地｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-changping-riverside",
+    "name": "昌平新城滨河森林公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "昌平"
+      ],
+      "duration": [
+        "2小时内"
+      ],
+      "activity": [
+        "散步"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 107,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/2024nzcwj/2024nqtwj/202509/P020250925602743776021.pdf",
+    "note": "沿河散步、逛绿地｜1–2 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-niantan",
+    "name": "念坛公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "大兴"
+      ],
+      "duration": [
+        "2小时内"
+      ],
+      "activity": [
+        "散步"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 108,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/2024nzcwj/2024nqtwj/202509/P020250925602743776021.pdf",
+    "note": "沿湖散步、逛绿地｜1–2 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-changyang",
+    "name": "长阳公园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "房山"
+      ],
+      "duration": [
+        "2小时内"
+      ],
+      "activity": [
+        "散步"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 109,
+    "source_url": "https://yllhj.beijing.gov.cn/zwgk/2024nzcwj/2024nqtwj/202509/P020250925602743776021.pdf",
+    "note": "逛城市公园、走步道｜1–2 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-palace-museum",
+    "name": "故宫博物院",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "东城"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "文化古迹",
+        "看展"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": [
+        "需预约"
+      ]
+    },
+    "display_order": 110,
+    "source_url": "https://whlyj.beijing.gov.cn/zwgk/zxgs/tjxx/202507/P020250729573817391800.pdf",
+    "note": "看宫殿建筑和文物展｜3–4 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-national-museum",
+    "name": "中国国家博物馆",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "东城"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "看展"
+      ],
+      "companion": [
+        "一个人",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": [
+        "室内为主",
+        "雨天可去",
+        "需预约"
+      ]
+    },
+    "display_order": 111,
+    "source_url": "https://whlyj.beijing.gov.cn/zwgk/zxgs/tjxx/202507/P020250729573817391800.pdf",
+    "note": "看历史文物和专题展｜2–4 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-natural-history",
+    "name": "国家自然博物馆",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "东城"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "看展"
+      ],
+      "companion": [
+        "一个人",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": [
+        "室内为主",
+        "雨天可去"
+      ]
+    },
+    "display_order": 112,
+    "source_url": "https://whlyj.beijing.gov.cn/zwgk/zxgs/tjxx/202507/P020250729573817391800.pdf",
+    "note": "看自然史展览｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-national-art",
+    "name": "中国美术馆",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "东城"
+      ],
+      "duration": [
+        "2小时内"
+      ],
+      "activity": [
+        "看展"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会"
+      ],
+      "condition": [
+        "室内为主",
+        "雨天可去"
+      ]
+    },
+    "display_order": 113,
+    "source_url": "https://whlyj.beijing.gov.cn/zwgk/zxgs/tjxx/202507/P020250729573817391800.pdf",
+    "note": "看美术展览｜1–2 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-capital-museum",
+    "name": "首都博物馆",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "西城"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "看展"
+      ],
+      "companion": [
+        "一个人",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": [
+        "室内为主",
+        "雨天可去"
+      ]
+    },
+    "display_order": 114,
+    "source_url": "https://whlyj.beijing.gov.cn/zwgk/zxgs/tjxx/202507/P020250729573817391800.pdf",
+    "note": "看北京历史和专题展｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-military-museum",
+    "name": "中国人民革命军事博物馆",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "海淀"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "看展"
+      ],
+      "companion": [
+        "一个人",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": [
+        "室内为主",
+        "雨天可去"
+      ]
+    },
+    "display_order": 115,
+    "source_url": "https://whlyj.beijing.gov.cn/zwgk/zxgs/tjxx/202507/P020250729573817391800.pdf",
+    "note": "看军事历史和装备展｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-science-museum",
+    "name": "中国科学技术馆",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "朝阳"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "看展"
+      ],
+      "companion": [
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": [
+        "室内为主",
+        "雨天可去"
+      ]
+    },
+    "display_order": 116,
+    "source_url": "https://whlyj.beijing.gov.cn/zwgk/zxgs/tjxx/202507/P020250729573817391800.pdf",
+    "note": "逛科学展厅、体验互动展项｜3–4 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-canal-museum",
+    "name": "北京大运河博物馆",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "通州"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "看展"
+      ],
+      "companion": [
+        "一个人",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": [
+        "室内为主",
+        "雨天可去"
+      ]
+    },
+    "display_order": 117,
+    "source_url": "https://wwj.beijing.gov.cn/bjww/362679/362680/642963/436324265/index.html",
+    "note": "看运河文化和历史展｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-city-library",
+    "name": "北京城市图书馆",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "通州"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "阅读"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": [
+        "室内为主",
+        "雨天可去"
+      ]
+    },
+    "display_order": 118,
+    "source_url": "https://www.beijing.gov.cn/renwen/cshd/202312/t20231227_3516057.html",
+    "note": "看书、逛城市图书馆｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-wangfujing",
+    "name": "王府井步行街",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "东城"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "逛街吃饭"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 119,
+    "source_url": "https://www.beijing.gov.cn/zhengce/gfxwj/sj/202212/W020221201321005754524.pdf",
+    "note": "逛步行街、吃饭购物｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-xidan",
+    "name": "西单商圈",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "西城"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "逛街吃饭"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会"
+      ],
+      "condition": []
+    },
+    "display_order": 120,
+    "source_url": "https://www.beijing.gov.cn/zhengce/gfxwj/sj/202212/W020221201321005754524.pdf",
+    "note": "逛商场、吃饭购物｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-sanlitun",
+    "name": "三里屯太古里",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "朝阳"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "逛街吃饭"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会"
+      ],
+      "condition": []
+    },
+    "display_order": 121,
+    "source_url": "https://www.beijing.gov.cn/ywdt/zwzt/gjxxfxcs/gjf/xftyq/tsssml/index.html",
+    "note": "逛街区、看店吃饭｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-guomao",
+    "name": "国贸商城",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "朝阳"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "逛街吃饭"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会"
+      ],
+      "condition": [
+        "室内为主",
+        "雨天可去"
+      ]
+    },
+    "display_order": 122,
+    "source_url": "https://www.beijing.gov.cn/ywdt/zwzt/gjxxfxcs/gjf/xftyq/tsssml/index.html",
+    "note": "逛商场、吃饭购物｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-parkview-green",
+    "name": "侨福芳草地",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "朝阳"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "逛街吃饭",
+        "看展"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会"
+      ],
+      "condition": [
+        "室内为主",
+        "雨天可去"
+      ]
+    },
+    "display_order": 123,
+    "source_url": "https://www.beijing.gov.cn/ywdt/zwzt/gjxxfxcs/gjf/xftyq/tsssml/index.html",
+    "note": "逛商场、看公共艺术｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-798",
+    "name": "798艺术区",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "朝阳"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "看展",
+        "逛街吃饭"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会"
+      ],
+      "condition": []
+    },
+    "display_order": 124,
+    "source_url": "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202308/t20230829_3234882.html",
+    "note": "逛艺术空间和街区｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-solana",
+    "name": "蓝色港湾",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "朝阳"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "逛街吃饭",
+        "看夜景"
+      ],
+      "companion": [
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 125,
+    "source_url": "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202308/t20230829_3234882.html",
+    "note": "逛街吃饭、看夜间街景｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-joy-city",
+    "name": "朝阳大悦城",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "朝阳"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "逛街吃饭"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": [
+        "室内为主",
+        "雨天可去"
+      ]
+    },
+    "display_order": 126,
+    "source_url": "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202308/t20230829_3234882.html",
+    "note": "逛商场、吃饭购物｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-shougang",
+    "name": "首钢园",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "石景山"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "散步",
+        "逛街吃饭"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会"
+      ],
+      "condition": []
+    },
+    "display_order": 127,
+    "source_url": "https://www.beijing.gov.cn/ywdt/gqrd/202207/t20220722_2777372.html",
+    "note": "逛工业遗址、看园区景观｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-moshikou",
+    "name": "模式口历史文化街区",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "石景山"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "散步",
+        "文化古迹",
+        "逛街吃饭"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会"
+      ],
+      "condition": []
+    },
+    "display_order": 128,
+    "source_url": "https://www.beijing.gov.cn/ywdt/gqrd/202207/t20220722_2777372.html",
+    "note": "逛历史街区、看老建筑｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-tongzhou-mixc",
+    "name": "通州万象汇",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "通州"
+      ],
+      "duration": [
+        "半天"
+      ],
+      "activity": [
+        "逛街吃饭"
+      ],
+      "companion": [
+        "一个人",
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": [
+        "室内为主",
+        "雨天可去"
+      ]
+    },
+    "display_order": 129,
+    "source_url": "https://www.beijing.gov.cn/ywdt/gzdt/202610/t20261010_4895905.html",
+    "note": "逛商场、吃饭购物｜2–3 小时｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  },
+  {
+    "id": "bj-universal",
+    "name": "北京环球度假区",
+    "tags": {
+      "country": [
+        "中国"
+      ],
+      "region1": [
+        "北京"
+      ],
+      "city": [
+        "北京"
+      ],
+      "district": [
+        "通州"
+      ],
+      "duration": [
+        "一天"
+      ],
+      "activity": [
+        "乐园"
+      ],
+      "companion": [
+        "约会",
+        "朋友聚会",
+        "亲子"
+      ],
+      "condition": []
+    },
+    "display_order": 130,
+    "source_url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202110/t20211012_2510817.html",
+    "note": "玩主题游乐设施和园区｜一整天｜出发前查开放、票务及预约信息。",
+    "recommendation_score": 70
+  }
+]

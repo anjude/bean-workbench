@@ -3,7 +3,7 @@
 - 日期：2026-11-22
 - 测试 key：`investor-behavior`
 - 标题：你像哪种投资人？
-- 内容目录：[投资行为测试](../../../../business-repo/uni-gknow/docs/content/assessments/investor-behavior/README.md)
+- 内容目录：[投资行为测试](../../../../business-repo/uni-chill-goose/docs/content/assessments/investor-behavior/README.md)
 
 ## 配置内容
 

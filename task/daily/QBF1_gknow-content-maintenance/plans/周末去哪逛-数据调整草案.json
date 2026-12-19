@@ -1,0 +1,1601 @@
+{
+  "wheel_key": "where-to-go",
+  "title": "周末去哪逛",
+  "summary": "先选城市，再挑一处今天想去的地方。",
+  "icon_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/ukEzL1MVZzLAl5shywaoh1iboDXpLhXONQlNy4v970TCufhloYibT1od4iboq98B07ia6O9uPtW009cvxjPjh4XDnhrYxfiaOicbZ3ygHlvMLI40s/0?from=appmsg",
+  "display_order": 2,
+  "content_json": "{\"subtitle\":\"选好想逛的范围，鹅来拍板。\",\"hint\":\"至少勾选 2 个选项，才能开始转。\",\"footnote\":\"地点开放、票价和预约信息可能变化，出发前请核验。\",\"custom_option_placeholder\":\"加一个你想去的地方\",\"filter_dimensions\":[{\"key\":\"country\",\"title\":\"国家/地区\",\"display_order\":1,\"selection\":\"multiple\",\"default_selected\":true},{\"key\":\"region1\",\"title\":\"省份\",\"display_order\":2,\"selection\":\"multiple\",\"default_selected\":true},{\"key\":\"city\",\"title\":\"城市\",\"display_order\":3,\"selection\":\"multiple\",\"default_selected\":true},{\"key\":\"district\",\"title\":\"区县\",\"display_order\":4,\"selection\":\"multiple\",\"default_selected\":false},{\"key\":\"scene\",\"title\":\"场景\",\"display_order\":5,\"selection\":\"multiple\",\"default_selected\":false}],\"default_filters\":{\"city\":[\"深圳\"]}}",
+  "options": [
+    {
+      "id": "sz-lianhuashan",
+      "name": "莲花山公园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "福田"
+        ],
+        "scene": [
+          "公园自然",
+          "轻松散步"
+        ]
+      },
+      "display_order": 1,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "走缓坡登顶看福田天际线｜1–2 小时｜想拍日落，给下山留点亮天时间。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-xiangmi",
+      "name": "香蜜公园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "福田"
+        ],
+        "scene": [
+          "公园自然",
+          "轻松散步"
+        ]
+      },
+      "display_order": 2,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "绕湖散步、在草地边歇脚｜1–1.5 小时｜晴天带水，别把亲子行程排太满。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-central-park",
+      "name": "深圳中心公园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "福田"
+        ],
+        "scene": [
+          "公园自然",
+          "轻松散步"
+        ]
+      },
+      "display_order": 3,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "沿城市绿带散步、看河景｜1–1.5 小时｜公园分段，约人先定入口。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-childrens-park",
+      "name": "深圳市儿童乐园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "福田"
+        ],
+        "scene": [
+          "公园自然",
+          "亲子"
+        ]
+      },
+      "display_order": 4,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "带娃玩户外游乐设施｜1.5–3 小时｜设施可能停开，出门先查公告。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-bay-park",
+      "name": "深圳湾公园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "南山",
+          "福田"
+        ],
+        "scene": [
+          "公园自然",
+          "海边",
+          "轻松散步"
+        ]
+      },
+      "display_order": 5,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "沿海散步、看海鸟｜1–2 小时｜海岸线长，挑一段走，不必走全程。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-talent-park",
+      "name": "深圳人才公园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "南山"
+        ],
+        "scene": [
+          "公园自然",
+          "海边",
+          "夜景",
+          "轻松散步"
+        ]
+      },
+      "display_order": 6,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "绕湖看后海天际线｜1–2 小时｜想看夜景就傍晚到，湖边风大可带薄外套。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-dasha-river",
+      "name": "大沙河生态长廊",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "南山"
+        ],
+        "scene": [
+          "公园自然",
+          "轻松散步"
+        ]
+      },
+      "display_order": 7,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "沿河走绿道或骑行｜1–2 小时｜先挑一个折返点，步行别占骑行道。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-honghu",
+      "name": "洪湖公园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "罗湖"
+        ],
+        "scene": [
+          "公园自然",
+          "轻松散步"
+        ]
+      },
+      "display_order": 8,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "绕湖散步，花季看荷｜1–1.5 小时｜专程看花先查花期，不必特地绕全湖。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-donghu",
+      "name": "东湖公园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "罗湖"
+        ],
+        "scene": [
+          "公园自然",
+          "轻松散步"
+        ]
+      },
+      "display_order": 9,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "逛湖边绿地、找阴凉走走｜1–2 小时｜园子不小，先选一个入口和折返点。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-wutong",
+      "name": "梧桐山",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "罗湖",
+          "盐田"
+        ],
+        "scene": [
+          "公园自然",
+          "徒步登山"
+        ]
+      },
+      "display_order": 10,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "登高看深圳山海｜登顶预留 4–6 小时｜带足水，雨后石阶易滑。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-xianhu",
+      "name": "仙湖植物园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "罗湖"
+        ],
+        "scene": [
+          "公园自然"
+        ]
+      },
+      "display_order": 11,
+      "source_url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/",
+      "note": "逛植物园、在山间走走｜2–4 小时｜园区起伏大，先查票务和预约。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-dameisha",
+      "name": "大梅沙海滨公园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "盐田"
+        ],
+        "scene": [
+          "公园自然",
+          "海边",
+          "轻松散步"
+        ]
+      },
+      "display_order": 12,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "踩沙、看海、走海滨步道｜2–3 小时｜假日先查入园和交通；下水看旗示。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-yantian-boardwalk",
+      "name": "盐田海滨栈道",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "盐田"
+        ],
+        "scene": [
+          "公园自然",
+          "海边"
+        ]
+      },
+      "display_order": 13,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "沿海栈道看港口和山海｜1.5–3 小时｜分段走更轻松，出发前确认改道。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-enshang-wetland",
+      "name": "恩上古村生态公园（湿地）",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "盐田"
+        ],
+        "scene": [
+          "公园自然",
+          "徒步登山"
+        ]
+      },
+      "display_order": 14,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774757.html",
+      "last_checked_at": "2026-11-01",
+      "note": "逛湿地步道、看山间绿地｜1.5–2.5 小时｜出发前查步道开放，雨后穿防滑鞋。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-kongcuitai",
+      "name": "空翠台（盐田高级中学前门）",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "盐田"
+        ],
+        "scene": [
+          "公园自然",
+          "山海观景",
+          "轻松散步"
+        ]
+      },
+      "display_order": 15,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/szlh/jpld/content/post_11170534.html",
+      "last_checked_at": "2026-11-01",
+      "note": "在盐田半山绿道看山海｜45–90 分钟｜只走公共步道，不进学校。",
+      "recommendation_score": 50
+    },
+    {
+      "id": "sz-fenghuang-mountain",
+      "name": "凤凰山森林公园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "宝安"
+        ],
+        "scene": [
+          "公园自然",
+          "徒步登山"
+        ]
+      },
+      "display_order": 16,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "走森林山径、登高望远｜2–4 小时｜上坡较多，带水、留足下山时间。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-xiwan",
+      "name": "西湾红树林",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "宝安"
+        ],
+        "scene": [
+          "公园自然",
+          "海边",
+          "山海观景"
+        ]
+      },
+      "display_order": 17,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "在滨海步道看海、等日落｜1–2 小时｜看日落先查云量，海边风大。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-hongqiao",
+      "name": "虹桥公园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "光明"
+        ],
+        "scene": [
+          "公园自然",
+          "亲子"
+        ]
+      },
+      "display_order": 18,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "沿红桥穿过林地、登高看景｜1.5–3 小时｜桥长有坡，带娃可以择段原路返回。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-malongshan",
+      "name": "马峦山郊野公园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "坪山"
+        ],
+        "scene": [
+          "公园自然",
+          "徒步登山"
+        ]
+      },
+      "display_order": 19,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "走山林步道、看溪瀑｜2.5–4 小时｜雨后石滑，别涉水，先查步道开放。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-longgang-childrens-park",
+      "name": "龙岗儿童公园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "龙岗"
+        ],
+        "scene": [
+          "公园自然",
+          "亲子"
+        ]
+      },
+      "display_order": 20,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/",
+      "note": "带娃玩户外设施、逛公园｜2–3 小时｜先查设施开放和身高限制。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-nantou",
+      "name": "南头古城",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "南山"
+        ],
+        "scene": [
+          "街区文化",
+          "历史文化",
+          "逛吃"
+        ]
+      },
+      "display_order": 21,
+      "source_url": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11440212.html",
+      "note": "逛老街、看展喝咖啡｜1.5–2.5 小时｜专程看展，先查展馆当天是否开放。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-oct-loft",
+      "name": "华侨城创意文化园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "南山"
+        ],
+        "scene": [
+          "街区文化",
+          "展览艺术"
+        ]
+      },
+      "display_order": 22,
+      "source_url": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11440212.html",
+      "note": "逛创意街区、看展喝咖啡｜1.5–2.5 小时｜冲展览去，先确认展期和开放时间。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-sea-world",
+      "name": "蛇口海上世界",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "南山"
+        ],
+        "scene": [
+          "街区文化",
+          "逛吃",
+          "夜景"
+        ]
+      },
+      "display_order": 23,
+      "source_url": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11440212.html",
+      "note": "绕明华轮逛吃、吹海风｜1.5–3 小时｜想吃晚饭可避开高峰，别把时间全留给排队。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-huaqiangbei",
+      "name": "华强北步行街",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "福田"
+        ],
+        "scene": [
+          "街区文化"
+        ]
+      },
+      "display_order": 24,
+      "source_url": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11440212.html",
+      "note": "逛数码卖场、看电子零件｜1–2 小时｜想买东西先对型号和保修，再比价。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-dongmen",
+      "name": "东门老街",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "罗湖"
+        ],
+        "scene": [
+          "街区文化",
+          "逛吃"
+        ]
+      },
+      "display_order": 25,
+      "source_url": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11440212.html",
+      "note": "钻老街、边走边吃小吃｜1.5–2.5 小时｜周末人多，约同伴先定好会合点。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-zhongying-street",
+      "name": "中英街",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "盐田"
+        ],
+        "scene": [
+          "街区文化",
+          "历史文化",
+          "逛吃"
+        ]
+      },
+      "display_order": 26,
+      "source_url": "https://www.yantian.gov.cn/cn/zjyt/rdzt/zwzt/zyj2026/index.html",
+      "last_checked_at": "2026-11-01",
+      "note": "看界碑、走边境历史街区｜1–2 小时｜先走盐田官方预约和通行流程。",
+      "recommendation_score": 50
+    },
+    {
+      "id": "sz-gankeng",
+      "name": "甘坑古镇",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "龙岗"
+        ],
+        "scene": [
+          "街区文化",
+          "历史文化",
+          "逛吃"
+        ]
+      },
+      "display_order": 27,
+      "source_url": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11440212.html",
+      "note": "逛客家古镇、看巷子和老屋｜1.5–3 小时｜想进特定场馆，再查当日开放和票务。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-dafen",
+      "name": "大芬油画村",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "龙岗"
+        ],
+        "scene": [
+          "街区文化",
+          "展览艺术",
+          "轻松散步"
+        ]
+      },
+      "display_order": 28,
+      "source_url": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11440212.html",
+      "note": "逛画廊、看油画和画材店｜1.5–2.5 小时｜想体验画画，先问时长和费用。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-hehuxinju",
+      "name": "鹤湖新居",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "龙岗"
+        ],
+        "scene": [
+          "街区文化",
+          "历史文化"
+        ]
+      },
+      "display_order": 29,
+      "source_url": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11440212.html",
+      "note": "看客家围屋和传统居住格局｜1–1.5 小时｜专程前往，先查馆方开放公告。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-guanlan-print",
+      "name": "观澜版画村",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "龙华"
+        ],
+        "scene": [
+          "街区文化",
+          "展览艺术"
+        ]
+      },
+      "display_order": 30,
+      "source_url": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11440212.html",
+      "note": "逛客家村落、看版画艺术｜1.5–2.5 小时｜版画体验是否开放，以现场公示为准。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-guanlan-oldtown",
+      "name": "观澜古墟",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "龙华"
+        ],
+        "scene": [
+          "街区文化",
+          "历史文化"
+        ]
+      },
+      "display_order": 31,
+      "source_url": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11440212.html",
+      "note": "沿古墟街巷慢走、看老建筑｜1–2 小时｜专程看展或吃饭，提前查店馆营业。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-dalang",
+      "name": "大浪时尚小镇",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "龙华"
+        ],
+        "scene": [
+          "街区文化"
+        ]
+      },
+      "display_order": 32,
+      "source_url": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11440212.html",
+      "note": "逛时尚街区、看设计活动｜1–2 小时｜专程为活动去的话，先查日程和报名。",
+      "recommendation_score": 50
+    },
+    {
+      "id": "sz-dawan",
+      "name": "大万世居",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "坪山"
+        ],
+        "scene": [
+          "街区文化",
+          "历史文化"
+        ]
+      },
+      "display_order": 33,
+      "source_url": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11440212.html",
+      "note": "看客家围屋、在老建筑间慢逛｜1–1.5 小时｜先核实开放，遇到围挡不要进。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-dapeng-fortress",
+      "name": "大鹏所城",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "大鹏新区"
+        ],
+        "scene": [
+          "街区文化",
+          "历史文化"
+        ]
+      },
+      "display_order": 34,
+      "remote": true,
+      "source_url": "https://www.dpxq.gov.cn/ztzl/pyxsj/index.html",
+      "note": "逛明清古城街巷、看城门｜1.5–3 小时｜周末自驾先查大鹏通行预约。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-jiaochangwei",
+      "name": "较场尾",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "大鹏新区"
+        ],
+        "scene": [
+          "街区文化",
+          "海边",
+          "逛吃"
+        ]
+      },
+      "display_order": 35,
+      "remote": true,
+      "source_url": "https://www.dpxq.gov.cn/ztzl/pyxsj/index.html",
+      "note": "逛海边民宿街、沿沙滩散步｜1.5–3 小时｜假日路上易耽搁，停车先做打算。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-guanhu",
+      "name": "官湖村",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "大鹏新区"
+        ],
+        "scene": [
+          "街区文化",
+          "海边",
+          "轻松散步"
+        ]
+      },
+      "display_order": 36,
+      "remote": true,
+      "source_url": "https://www.dpxq.gov.cn/ztzl/pyxsj/index.html",
+      "note": "逛海边小村、找一段海岸走走｜1.5–3 小时｜返程交通提前安排，海况不好别下水。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-museum",
+      "name": "深圳博物馆（历史民俗馆）",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "福田"
+        ],
+        "scene": [
+          "场馆展览",
+          "雨天可去",
+          "展览艺术"
+        ]
+      },
+      "display_order": 37,
+      "source_url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/",
+      "note": "看深圳历史与民俗展｜1.5–3 小时｜认准历史民俗馆，先查预约和开放。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-book-city",
+      "name": "深圳中心书城",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "福田"
+        ],
+        "scene": [
+          "场馆展览",
+          "阅读",
+          "雨天可去"
+        ]
+      },
+      "display_order": 38,
+      "note": "逛书架、挑书找个地方坐坐｜1–2 小时｜想参加活动，先看报名和场次。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-coast-city",
+      "name": "欢乐海岸",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "南山"
+        ],
+        "scene": [
+          "街区文化",
+          "逛吃",
+          "夜景"
+        ]
+      },
+      "display_order": 39,
+      "source_url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/",
+      "note": "逛水岸商业街、吃饭散步｜1.5–3 小时｜演出或付费项目先查场次，不必盲等。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-oct-east",
+      "name": "东部华侨城",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "盐田"
+        ],
+        "scene": [
+          "主题乐园",
+          "山海观景"
+        ]
+      },
+      "display_order": 40,
+      "source_url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/content/post_11729448.html",
+      "last_checked_at": "2026-11-01",
+      "note": "逛山间度假区、挑一个主题片区｜半天起｜先确认分区开放、票务和交通。",
+      "recommendation_score": 50
+    },
+    {
+      "id": "sz-yunhai-bookbar",
+      "name": "云海公园·云海书吧",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "盐田"
+        ],
+        "scene": [
+          "公园自然",
+          "阅读",
+          "山海观景"
+        ]
+      },
+      "display_order": 41,
+      "source_url": "https://www.yantian.gov.cn/cn/zjyt/jjyt/bmxx/content/post_12231983.html",
+      "last_checked_at": "2026-11-01",
+      "note": "在山间书吧看书、看山海｜1–2 小时（不含上山）｜出发前查接驳和开放。",
+      "recommendation_score": 50
+    },
+    {
+      "id": "sz-window-world",
+      "name": "世界之窗",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "南山"
+        ],
+        "scene": [
+          "主题乐园"
+        ]
+      },
+      "display_order": 42,
+      "source_url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/",
+      "note": "看世界地标微缩景观｜4–6 小时｜想看演出先查节目时刻，留足步行时间。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-happy-valley",
+      "name": "欢乐谷",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "南山"
+        ],
+        "scene": [
+          "主题乐园"
+        ]
+      },
+      "display_order": 43,
+      "source_url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/",
+      "note": "玩主题乐园项目、看演出｜半天到一天｜先查项目开放和身高限制。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-safari",
+      "name": "深圳野生动物园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "南山"
+        ],
+        "scene": [
+          "主题乐园",
+          "亲子"
+        ]
+      },
+      "display_order": 44,
+      "source_url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/",
+      "note": "带娃看动物、走园区游览线｜3–5 小时｜先查演出场次，园区大要穿好走的鞋。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-xiaomeisha",
+      "name": "小梅沙海洋世界",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "盐田"
+        ],
+        "scene": [
+          "场馆展览",
+          "亲子"
+        ]
+      },
+      "display_order": 45,
+      "source_url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/",
+      "note": "逛海洋展馆、看水下生物｜2–4 小时｜先查票务和演出场次。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-happy-harbor",
+      "name": "欢乐港湾",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "宝安"
+        ],
+        "scene": [
+          "公园自然",
+          "轻松散步"
+        ]
+      },
+      "display_order": 46,
+      "source_url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/",
+      "note": "沿湾散步、看摩天轮和夜景｜1.5–3 小时｜散步不必坐摩天轮，想坐先查票。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-sea-farm",
+      "name": "海上田园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "宝安"
+        ],
+        "scene": [
+          "公园自然",
+          "亲子"
+        ]
+      },
+      "display_order": 47,
+      "source_url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/",
+      "note": "逛田园水景、带娃边走边玩｜2–4 小时｜先查开放项目和是否单独收费。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-mission-hills",
+      "name": "观澜湖旅游休闲度假区",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "龙华"
+        ],
+        "scene": [
+          "主题乐园"
+        ]
+      },
+      "display_order": 48,
+      "source_url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/",
+      "note": "从度假区里挑一项体验｜2–4 小时｜不同项目各算费用，先定项目再查预约。",
+      "recommendation_score": 50
+    },
+    {
+      "id": "sz-bright-farm",
+      "name": "光明农场大观园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "光明"
+        ],
+        "scene": [
+          "公园自然",
+          "亲子"
+        ]
+      },
+      "display_order": 49,
+      "source_url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/",
+      "note": "逛农场、带娃看动物和田园｜2–3 小时｜采摘看季节，先查当日活动和票务。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-bright-culture",
+      "name": "光明文化艺术中心",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "光明"
+        ],
+        "scene": [
+          "场馆展览",
+          "展览艺术",
+          "雨天可去"
+        ]
+      },
+      "display_order": 50,
+      "note": "看展、听演出或逛文化场馆｜1.5–3 小时｜按当期节目挑时间，演出先看票。",
+      "recommendation_score": 80
+    },
+    {
+      "id": "sz-yangmeikeng",
+      "name": "杨梅坑",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "大鹏新区"
+        ],
+        "scene": [
+          "海边山海",
+          "海边",
+          "轻松散步"
+        ]
+      },
+      "display_order": 51,
+      "remote": true,
+      "source_url": "https://swj.sz.gov.cn/ztzl/swhjs/swllx/content/post_11742978.html",
+      "last_checked_at": "2026-11-01",
+      "note": "沿滨海步道看山海｜2–4 小时｜假日前先查交通管制和接驳安排。",
+      "recommendation_score": 65
+    },
+    {
+      "id": "sz-shenzhen-observatory",
+      "name": "深圳天文台",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "大鹏新区"
+        ],
+        "scene": [
+          "海边山海",
+          "山海观景"
+        ]
+      },
+      "display_order": 52,
+      "remote": true,
+      "source_url": "https://weather.sz.gov.cn/mobile/qixiangfuwu/tianwenfuwu/yuyuexuzhi/index.html",
+      "last_checked_at": "2026-11-01",
+      "note": "上山看海岸和天文科普｜2–3 小时｜进天文台先预约，给上山接驳留时间。",
+      "recommendation_score": 50
+    },
+    {
+      "id": "sz-luzui",
+      "name": "鹿嘴山庄",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "大鹏新区"
+        ],
+        "scene": [
+          "海边山海",
+          "海边",
+          "山海观景"
+        ]
+      },
+      "display_order": 53,
+      "remote": true,
+      "source_url": "https://www.dpxq.gov.cn/ztzl/pyxsj/index.html",
+      "note": "看海崖、沿滨海路走走｜1.5–3 小时（不含接驳）｜先查接驳和步道开放。",
+      "recommendation_score": 50
+    },
+    {
+      "id": "sz-xichong",
+      "name": "西涌海滨",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "大鹏新区"
+        ],
+        "scene": [
+          "海边山海",
+          "海边"
+        ]
+      },
+      "display_order": 54,
+      "remote": true,
+      "source_url": "https://www.dpxq.gov.cn/ztzl/pyxsj/index.html",
+      "note": "踩沙看海、在沙滩上走走｜2–4 小时｜先查入园和海况，下水听现场指引。",
+      "recommendation_score": 50
+    },
+    {
+      "id": "sz-dongchong",
+      "name": "东涌海岸",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "大鹏新区"
+        ],
+        "scene": [
+          "海边山海"
+        ]
+      },
+      "display_order": 55,
+      "remote": true,
+      "source_url": "https://www.dpxq.gov.cn/ztzl/pyxsj/index.html",
+      "note": "在东涌沿岸看海、短距离走走｜1.5–3 小时｜不等于穿越东西涌，别贸然走野线。",
+      "recommendation_score": 50
+    },
+    {
+      "id": "sz-rose-coast",
+      "name": "玫瑰海岸",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "大鹏新区"
+        ],
+        "scene": [
+          "海边山海"
+        ]
+      },
+      "display_order": 56,
+      "remote": true,
+      "source_url": "https://www.dpxq.gov.cn/ztzl/pyxsj/index.html",
+      "note": "逛滨海景区、拍海岸风景｜1.5–3 小时｜出发前核对票务、开放和海况。",
+      "recommendation_score": 50
+    },
+    {
+      "id": "sz-julongshan-park",
+      "name": "聚龙山生态公园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "坪山"
+        ],
+        "scene": [
+          "公园自然",
+          "轻松散步"
+        ]
+      },
+      "display_order": 57,
+      "recommendation_score": 65,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10775014.html",
+      "note": "走公园步道、登九龙顶远眺｜1.5–2.5 小时｜上山有坡，带水并留意开放时间。"
+    },
+    {
+      "id": "sz-pingshan-childrens-park",
+      "name": "坪山儿童公园",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "坪山"
+        ],
+        "scene": [
+          "公园自然",
+          "亲子"
+        ]
+      },
+      "display_order": 58,
+      "recommendation_score": 65,
+      "source_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10775141.html",
+      "note": "带娃探索自然游乐区、逛儿童书房｜1.5–2.5 小时｜各区域开放和活动安排出发前查看。"
+    },
+    {
+      "id": "sz-art-museum-new",
+      "name": "深圳美术馆（新馆）",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "龙华"
+        ],
+        "scene": [
+          "场馆展览",
+          "展览艺术",
+          "雨天可去"
+        ]
+      },
+      "display_order": 59,
+      "recommendation_score": 65,
+      "source_url": "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/post_11127097.html",
+      "note": "看美术展、逛艺术空间｜1.5–2.5 小时｜先查当期展览、开放时间和预约。"
+    },
+    {
+      "id": "sz-library-north",
+      "name": "深圳图书馆（北馆）",
+      "tags": {
+        "country": [
+          "中国"
+        ],
+        "region1": [
+          "广东"
+        ],
+        "city": [
+          "深圳"
+        ],
+        "district": [
+          "龙华"
+        ],
+        "scene": [
+          "场馆展览",
+          "阅读",
+          "雨天可去"
+        ]
+      },
+      "display_order": 60,
+      "recommendation_score": 65,
+      "source_url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_13029085.html",
+      "note": "看书、逛公共文化空间｜1–2 小时｜入馆和阅览规则出发前查看。"
+    }
+  ],
+  "option_mode": 1
+}

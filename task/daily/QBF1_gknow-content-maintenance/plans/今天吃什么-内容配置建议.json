@@ -1,0 +1,1968 @@
+{
+  "wheel_key": "food",
+  "title": "今天吃什么",
+  "summary": "把“都行”交给鹅，看看这顿饭落在哪儿。",
+  "icon_url": "https://mmbiz.qpic.cn/sz_mmbiz_png/ukEzL1MVZzKjlicmSTeEqo2YTvrBrrQ1B12y52LWHyBYEJRaleveHmiar6GTT2dUC7iaeyzibg5ENR6jOxHMAGPX0WZ9ichbKlDqFGLv7aeA2XibI/0?from=appmsg",
+  "display_order": 1,
+  "content_json": "{\"subtitle\":\"选好候选项，鹅来拍板。\",\"hint\":\"至少勾选 2 个选项，才能开始转。\",\"footnote\":\"\",\"custom_option_placeholder\":\"加一个你想吃的\",\"filter_dimensions\":[{\"key\":\"meal\",\"title\":\"这次想吃\",\"display_order\":1,\"selection\":\"multiple\"},{\"key\":\"period\",\"title\":\"用餐时段\",\"display_order\":2,\"selection\":\"multiple\"},{\"key\":\"dining\",\"title\":\"用餐场景\",\"display_order\":3,\"selection\":\"multiple\"},{\"key\":\"foodtype\",\"title\":\"吃什么\",\"display_order\":4,\"selection\":\"multiple\"},{\"key\":\"people\",\"title\":\"几个人\",\"display_order\":5,\"selection\":\"multiple\"},{\"key\":\"time\",\"title\":\"时间\",\"display_order\":6,\"selection\":\"multiple\"},{\"key\":\"flavor\",\"title\":\"口味\",\"display_order\":7,\"selection\":\"multiple\"}]}",
+  "options": [
+    {
+      "id": "food-baozaifan",
+      "name": "煲仔饭",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "米饭"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 1
+    },
+    {
+      "id": "food-shaolaofan",
+      "name": "广式烧腊饭",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "米饭"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 2
+    },
+    {
+      "id": "food-zaocha",
+      "name": "粤式早茶",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "聚餐菜"
+        ],
+        "period": [
+          "早餐",
+          "午餐"
+        ]
+      },
+      "display_order": 3,
+      "note": "更适合上午或午间，周末留意排队。"
+    },
+    {
+      "id": "food-changfen",
+      "name": "肠粉",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选"
+        ],
+        "dining": [
+          "下楼吃",
+          "点外卖"
+        ],
+        "foodtype": [
+          "面点小吃"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 4
+    },
+    {
+      "id": "food-hun-tun-mian",
+      "name": "云吞面",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "粉面"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 5
+    },
+    {
+      "id": "food-zhou",
+      "name": "粥和小菜",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "粥汤"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 6
+    },
+    {
+      "id": "food-dumplings",
+      "name": "饺子",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食",
+          "多人聚餐"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃",
+          "和朋友出去吃"
+        ],
+        "foodtype": [
+          "面点小吃"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 7
+    },
+    {
+      "id": "food-guotie",
+      "name": "锅贴",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食",
+          "多人聚餐"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃",
+          "和朋友出去吃"
+        ],
+        "foodtype": [
+          "面点小吃"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 8
+    },
+    {
+      "id": "food-niurouwan",
+      "name": "牛肉丸粿条",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "粉面"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 9
+    },
+    {
+      "id": "food-kejia",
+      "name": "客家菜",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "聚餐菜"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 10
+    },
+    {
+      "id": "food-yuecai",
+      "name": "粤菜小炒",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "聚餐菜"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 11
+    },
+    {
+      "id": "food-chaoshan-hotpot",
+      "name": "潮汕牛肉火锅",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "火锅 / 麻辣烫"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 12
+    },
+    {
+      "id": "food-dabianlu",
+      "name": "粤式打边炉",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "火锅 / 麻辣烫"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 13
+    },
+    {
+      "id": "food-seafood",
+      "name": "海鲜排档",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "聚餐菜"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 14,
+      "note": "点单前确认时价和忌口。"
+    },
+    {
+      "id": "food-bbq",
+      "name": "烧烤",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食",
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [
+          "偏辣可选"
+        ],
+        "dining": [
+          "点外卖",
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "烧烤烤肉"
+        ],
+        "period": [
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 15
+    },
+    {
+      "id": "food-sichuan",
+      "name": "川菜",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [
+          "偏辣可选"
+        ],
+        "dining": [
+          "点外卖",
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "聚餐菜"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 16
+    },
+    {
+      "id": "food-xiang",
+      "name": "湘菜",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [
+          "偏辣可选"
+        ],
+        "dining": [
+          "点外卖",
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "聚餐菜"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 17
+    },
+    {
+      "id": "food-japanese-meal",
+      "name": "日式定食",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "西式日式"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 18
+    },
+    {
+      "id": "food-sushi",
+      "name": "寿司",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食",
+          "多人聚餐"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选"
+        ],
+        "dining": [
+          "点外卖",
+          "和朋友出去吃",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "西式日式"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 19
+    },
+    {
+      "id": "food-korean-meal",
+      "name": "韩式拌饭",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "偏辣可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "米饭"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 20
+    },
+    {
+      "id": "food-korean-bbq",
+      "name": "韩式烤肉",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "烧烤烤肉"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 21
+    },
+    {
+      "id": "food-seasia",
+      "name": "东南亚菜",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "聚餐菜"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 22
+    },
+    {
+      "id": "food-western-steak",
+      "name": "西式简餐",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "下楼吃",
+          "和朋友出去吃",
+          "点外卖"
+        ],
+        "foodtype": [
+          "西式日式"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 23
+    },
+    {
+      "id": "food-burger",
+      "name": "汉堡",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "西式日式"
+        ],
+        "period": [
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 24
+    },
+    {
+      "id": "food-pizza",
+      "name": "披萨",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食",
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "和朋友出去吃",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "西式日式"
+        ],
+        "period": [
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 25
+    },
+    {
+      "id": "food-salad",
+      "name": "轻食沙拉",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "轻食素食"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 26
+    },
+    {
+      "id": "food-vegetarian",
+      "name": "素食简餐",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "轻食素食"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 27,
+      "note": "是否含蛋奶、葱蒜或其他配料，点单前确认。"
+    },
+    {
+      "id": "food-malatang-single",
+      "name": "麻辣烫",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "偏辣可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "火锅 / 麻辣烫"
+        ],
+        "period": [
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 28,
+      "note": "可自选食材，辣度和费用以店铺为准。"
+    },
+    {
+      "id": "food-maocai",
+      "name": "冒菜",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "偏辣可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "火锅 / 麻辣烫"
+        ],
+        "period": [
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 29,
+      "note": "可自选食材，辣度和费用以店铺为准。"
+    },
+    {
+      "id": "food-noodle",
+      "name": "自选粉面",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选",
+          "偏辣可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "粉面"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 30
+    },
+    {
+      "id": "food-beijing-duck",
+      "name": "北京烤鸭",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "聚餐菜"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 31
+    },
+    {
+      "id": "food-northeast-guobao-rou",
+      "name": "东北菜",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "和朋友出去吃"
+        ],
+        "foodtype": [
+          "聚餐菜"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 32
+    },
+    {
+      "id": "food-lanzhou-noodles",
+      "name": "兰州牛肉面",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选",
+          "偏辣可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "粉面"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 33
+    },
+    {
+      "id": "food-yunnan-crossing-bridge-noodles",
+      "name": "云南过桥米线",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选",
+          "偏辣可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "粉面"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 34
+    },
+    {
+      "id": "food-xinjiang-big-plate-chicken",
+      "name": "新疆大盘鸡",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [
+          "偏辣可选"
+        ],
+        "dining": [
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "聚餐菜"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 35
+    },
+    {
+      "id": "food-guangxi-luosifen",
+      "name": "广西螺蛳粉",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "偏辣可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "粉面"
+        ],
+        "period": [
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 36
+    },
+    {
+      "id": "food-guizhou-sour-soup-fish",
+      "name": "贵州酸汤鱼",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [
+          "偏辣可选"
+        ],
+        "dining": [
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "聚餐菜"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 37
+    },
+    {
+      "id": "food-jiangzhe",
+      "name": "江浙菜",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "聚餐菜"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 38
+    },
+    {
+      "id": "food-shanghai-cuisine",
+      "name": "本帮菜",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "和朋友出去吃",
+          "团建聚餐",
+          "点外卖"
+        ],
+        "foodtype": [
+          "聚餐菜"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 39
+    },
+    {
+      "id": "food-northwest-lamb-pita-soup",
+      "name": "西北羊肉泡馍",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "下楼吃"
+        ],
+        "foodtype": [
+          "粉面"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 40
+    },
+    {
+      "id": "food-taiwanese-braised-pork-rice",
+      "name": "台式卤肉饭",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "米饭"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 41
+    },
+    {
+      "id": "food-egg-waffle",
+      "name": "鸡蛋仔",
+      "tags": {
+        "meal": [
+          "小吃"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "面点小吃"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 42
+    },
+    {
+      "id": "food-fishball-single",
+      "name": "咖喱鱼蛋",
+      "tags": {
+        "meal": [
+          "小吃"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "面点小吃"
+        ],
+        "period": [
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 43
+    },
+    {
+      "id": "food-beef-offal",
+      "name": "牛杂",
+      "tags": {
+        "meal": [
+          "小吃"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "面点小吃"
+        ],
+        "period": [
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 44
+    },
+    {
+      "id": "food-sticky-rice",
+      "name": "糯米鸡",
+      "tags": {
+        "meal": [
+          "小吃"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "面点小吃"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 45
+    },
+    {
+      "id": "food-jianbing",
+      "name": "煎饼果子",
+      "tags": {
+        "meal": [
+          "小吃"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "面点小吃"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 46
+    },
+    {
+      "id": "food-fried-skewer",
+      "name": "炸串",
+      "tags": {
+        "meal": [
+          "小吃"
+        ],
+        "people": [
+          "一人食",
+          "多人聚餐"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "偏辣可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "面点小吃"
+        ],
+        "period": [
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 47
+    },
+    {
+      "id": "food-egg-tart",
+      "name": "蛋挞",
+      "tags": {
+        "meal": [
+          "甜品饮品"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "甜品饮品"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 48
+    },
+    {
+      "id": "food-double-skin-milk",
+      "name": "双皮奶",
+      "tags": {
+        "meal": [
+          "甜品饮品"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "甜品饮品"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 49
+    },
+    {
+      "id": "food-guilinggao-single",
+      "name": "龟苓膏",
+      "tags": {
+        "meal": [
+          "甜品饮品"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "下楼吃",
+          "点外卖"
+        ],
+        "foodtype": [
+          "甜品饮品"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 50
+    },
+    {
+      "id": "food-herbal-tea",
+      "name": "凉茶",
+      "tags": {
+        "meal": [
+          "甜品饮品"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "下楼吃",
+          "点外卖"
+        ],
+        "foodtype": [
+          "甜品饮品"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 51
+    },
+    {
+      "id": "food-tofu-pudding",
+      "name": "豆花",
+      "tags": {
+        "meal": [
+          "甜品饮品"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "甜品饮品"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 52
+    },
+    {
+      "id": "food-sugar-water",
+      "name": "糖水",
+      "tags": {
+        "meal": [
+          "甜品饮品"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "甜品饮品"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 53
+    },
+    {
+      "id": "food-fruit",
+      "name": "鲜果捞",
+      "tags": {
+        "meal": [
+          "甜品饮品"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "甜品饮品"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 54
+    },
+    {
+      "id": "food-milk-tea",
+      "name": "奶茶",
+      "tags": {
+        "meal": [
+          "甜品饮品"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "甜品饮品"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 55
+    },
+    {
+      "id": "food-lemon-tea",
+      "name": "柠檬茶",
+      "tags": {
+        "meal": [
+          "甜品饮品"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "甜品饮品"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 56
+    },
+    {
+      "id": "food-fried-rice",
+      "name": "炒饭",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "米饭"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 57
+    },
+    {
+      "id": "food-curry-rice",
+      "name": "咖喱饭",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "偏辣可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "米饭"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 58
+    },
+    {
+      "id": "food-egg-tomato-noodle",
+      "name": "番茄鸡蛋面",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "粉面"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 59
+    },
+    {
+      "id": "food-rice-noodle-soup",
+      "name": "汤米粉",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "粉面"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 60
+    },
+    {
+      "id": "food-braised-noodle",
+      "name": "卤肉拌面",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "偏辣可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "粉面"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 61
+    },
+    {
+      "id": "food-sandwich",
+      "name": "三明治",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选"
+        ],
+        "dining": [
+          "下楼吃",
+          "点外卖"
+        ],
+        "foodtype": [
+          "西式日式"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 62
+    },
+    {
+      "id": "food-steamed-dumplings",
+      "name": "蒸饺",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食",
+          "多人聚餐"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃",
+          "和朋友出去吃"
+        ],
+        "foodtype": [
+          "面点小吃"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 63
+    },
+    {
+      "id": "food-clay-pot-congee",
+      "name": "砂锅粥",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食",
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [
+          "清淡可选"
+        ],
+        "dining": [
+          "下楼吃",
+          "和朋友出去吃",
+          "点外卖"
+        ],
+        "foodtype": [
+          "粥汤"
+        ],
+        "period": [
+          "早餐",
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 64
+    },
+    {
+      "id": "food-roast-meat",
+      "name": "烤肉",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [],
+        "dining": [
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "烧烤烤肉"
+        ],
+        "period": [
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 65
+    },
+    {
+      "id": "food-grilled-fish",
+      "name": "烤鱼",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "多人聚餐"
+        ],
+        "time": [],
+        "flavor": [
+          "偏辣可选"
+        ],
+        "dining": [
+          "点外卖",
+          "和朋友出去吃",
+          "团建聚餐"
+        ],
+        "foodtype": [
+          "聚餐菜"
+        ],
+        "period": [
+          "午餐",
+          "晚餐",
+          "夜宵"
+        ]
+      },
+      "display_order": 66
+    },
+    {
+      "id": "food-braised-chicken-rice",
+      "name": "黄焖鸡米饭",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "米饭"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 67
+    },
+    {
+      "id": "food-bento",
+      "name": "便当",
+      "tags": {
+        "meal": [
+          "正餐"
+        ],
+        "people": [
+          "一人食"
+        ],
+        "time": [
+          "省时可选"
+        ],
+        "flavor": [
+          "清淡可选"
+        ],
+        "dining": [
+          "点外卖",
+          "下楼吃"
+        ],
+        "foodtype": [
+          "米饭"
+        ],
+        "period": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      "display_order": 68
+    }
+  ],
+  "option_mode": 0
+}

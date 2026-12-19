@@ -1,0 +1,5052 @@
+[
+  {
+    "name": "肖申克的救赎",
+    "year": "1994",
+    "douban_url": "https://movie.douban.com/subject/1292052/",
+    "country": "美国",
+    "genres": "剧情, 犯罪",
+    "runtime": "142分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "霸王别姬",
+    "year": "1993",
+    "douban_url": "https://movie.douban.com/subject/1291546/",
+    "country": "中国大陆 / 中国香港",
+    "genres": "剧情, 爱情, 同性",
+    "runtime": "171分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "泰坦尼克号",
+    "year": "1997",
+    "douban_url": "https://movie.douban.com/subject/1292722/",
+    "country": "美国 / 墨西哥",
+    "genres": "剧情, 爱情, 灾难",
+    "runtime": "194分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "阿甘正传",
+    "year": "1994",
+    "douban_url": "https://movie.douban.com/subject/1292720/",
+    "country": "美国",
+    "genres": "剧情, 爱情",
+    "runtime": "142分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "千与千寻",
+    "year": "2001",
+    "douban_url": "https://movie.douban.com/subject/1291561/",
+    "country": "日本",
+    "genres": "剧情, 动画, 奇幻",
+    "runtime": "125分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "亲子"
+    ],
+    "regions": [
+      "日韩"
+    ],
+    "age_note": "Common Sense Media 建议 9+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/spirited-away"
+  },
+  {
+    "name": "美丽人生",
+    "year": "1997",
+    "douban_url": "https://movie.douban.com/subject/1292063/",
+    "country": "意大利",
+    "genres": "剧情, 喜剧, 爱情, 战争",
+    "runtime": "116分钟(国际版)",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "星际穿越",
+    "year": "2014",
+    "douban_url": "https://movie.douban.com/subject/1889243/",
+    "country": "美国 / 英国 / 加拿大",
+    "genres": "剧情, 科幻, 冒险",
+    "runtime": "169分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "这个杀手不太冷",
+    "year": "1994",
+    "douban_url": "https://movie.douban.com/subject/1295644/",
+    "country": "法国 / 美国",
+    "genres": "剧情, 动作, 犯罪",
+    "runtime": "133分钟(中国大陆)",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "盗梦空间",
+    "year": "2010",
+    "douban_url": "https://movie.douban.com/subject/3541415/",
+    "country": "美国 / 英国",
+    "genres": "剧情, 科幻, 悬疑, 冒险",
+    "runtime": "148分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "楚门的世界",
+    "year": "1998",
+    "douban_url": "https://movie.douban.com/subject/1292064/",
+    "country": "美国",
+    "genres": "剧情, 科幻",
+    "runtime": "103分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "烧脑反转",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "辛德勒的名单",
+    "year": "1993",
+    "douban_url": "https://movie.douban.com/subject/1295124/",
+    "country": "美国",
+    "genres": "剧情, 历史, 战争",
+    "runtime": "195分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "忠犬八公的故事",
+    "year": "2009",
+    "douban_url": "https://movie.douban.com/subject/3011091/",
+    "country": "美国 / 英国",
+    "genres": "剧情",
+    "runtime": "93分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "海上钢琴师",
+    "year": "1998",
+    "douban_url": "https://movie.douban.com/subject/1292001/",
+    "country": "意大利",
+    "genres": "剧情, 音乐",
+    "runtime": "120分钟(国际版)",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "疯狂动物城",
+    "year": "2016",
+    "douban_url": "https://movie.douban.com/subject/25662329/",
+    "country": "美国",
+    "genres": "喜剧, 动画, 冒险",
+    "runtime": "109分钟(中国大陆)",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "亲子"
+    ],
+    "age_note": "Common Sense Media 建议 8+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/zootopia",
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "三傻大闹宝莱坞",
+    "year": "2009",
+    "douban_url": "https://movie.douban.com/subject/3793023/",
+    "country": "印度",
+    "genres": "剧情, 喜剧, 爱情, 歌舞",
+    "runtime": "171分钟(印度)",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "其他地区"
+    ]
+  },
+  {
+    "name": "机器人总动员",
+    "year": "2008",
+    "douban_url": "https://movie.douban.com/subject/2131459/",
+    "country": "美国",
+    "genres": "科幻, 动画, 冒险",
+    "runtime": "98分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "亲子"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ],
+    "age_note": "Common Sense Media 建议 5+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/wall-e"
+  },
+  {
+    "name": "放牛班的春天",
+    "year": "2004",
+    "douban_url": "https://movie.douban.com/subject/1291549/",
+    "country": "法国 / 瑞士 / 德国",
+    "genres": "剧情, 音乐",
+    "runtime": "97分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "无间道",
+    "year": "2002",
+    "douban_url": "https://movie.douban.com/subject/1307914/",
+    "country": "中国香港",
+    "genres": "剧情, 惊悚, 犯罪",
+    "runtime": "101分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "控方证人",
+    "year": "1957",
+    "douban_url": "https://movie.douban.com/subject/1296141/",
+    "country": "美国",
+    "genres": "剧情, 悬疑, 惊悚, 犯罪",
+    "runtime": "116分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "寻梦环游记",
+    "year": "2017",
+    "douban_url": "https://movie.douban.com/subject/20495023/",
+    "country": "美国",
+    "genres": "喜剧, 动画, 音乐, 奇幻",
+    "runtime": "105分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心",
+      "温暖治愈",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "亲子"
+    ],
+    "age_note": "Common Sense Media 建议 7+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/coco",
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "大话西游之大圣娶亲",
+    "year": "1995",
+    "douban_url": "https://movie.douban.com/subject/1292213/",
+    "country": "中国香港 / 中国大陆",
+    "genres": "喜剧, 爱情, 奇幻, 古装",
+    "runtime": "95分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "熔炉",
+    "year": "2011",
+    "douban_url": "https://movie.douban.com/subject/5912992/",
+    "country": "韩国",
+    "genres": "剧情",
+    "runtime": "125分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激",
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "触不可及",
+    "year": "2011",
+    "douban_url": "https://movie.douban.com/subject/6786002/",
+    "country": "法国",
+    "genres": "剧情, 喜剧",
+    "runtime": "112分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "教父",
+    "year": "1972",
+    "douban_url": "https://movie.douban.com/subject/1291841/",
+    "country": "美国",
+    "genres": "剧情, 犯罪",
+    "runtime": "175 分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "末代皇帝",
+    "year": "1987",
+    "douban_url": "https://movie.douban.com/subject/1293172/",
+    "country": "英国 / 意大利 / 中国大陆 / 法国",
+    "genres": "剧情, 传记, 历史",
+    "runtime": "163分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区",
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "哈利·波特与魔法石",
+    "year": "2001",
+    "douban_url": "https://movie.douban.com/subject/1295038/",
+    "country": "美国 / 英国",
+    "genres": "奇幻, 冒险",
+    "runtime": "152分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "轻松开心",
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "当幸福来敲门",
+    "year": "2006",
+    "douban_url": "https://movie.douban.com/subject/1849031/",
+    "country": "美国",
+    "genres": "剧情, 家庭, 传记",
+    "runtime": "117分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "龙猫",
+    "year": "1988",
+    "douban_url": "https://movie.douban.com/subject/1291560/",
+    "country": "日本",
+    "genres": "动画, 奇幻, 冒险",
+    "runtime": "86分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母",
+      "亲子"
+    ],
+    "age_note": "Common Sense Media 建议 5+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/my-neighbor-totoro",
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "活着",
+    "year": "1994",
+    "douban_url": "https://movie.douban.com/subject/1292365/",
+    "country": "中国大陆 / 中国香港",
+    "genres": "剧情, 家庭, 历史",
+    "runtime": "132分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "怦然心动",
+    "year": "2010",
+    "douban_url": "https://movie.douban.com/subject/3319755/",
+    "country": "美国",
+    "genres": "剧情, 喜剧, 爱情",
+    "runtime": "90分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "蝙蝠侠：黑暗骑士",
+    "year": "2008",
+    "douban_url": "https://movie.douban.com/subject/1851857/",
+    "country": "美国 / 英国",
+    "genres": "剧情, 动作, 科幻, 惊悚, 犯罪",
+    "runtime": "152分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "指环王3：王者无敌",
+    "year": "2003",
+    "douban_url": "https://movie.douban.com/subject/1291552/",
+    "country": "美国 / 新西兰",
+    "genres": "剧情, 动作, 奇幻, 冒险",
+    "runtime": "201分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "我不是药神",
+    "year": "2018",
+    "douban_url": "https://movie.douban.com/subject/26752088/",
+    "country": "中国大陆",
+    "genres": "剧情, 喜剧",
+    "runtime": "117分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "乱世佳人",
+    "year": "1939",
+    "douban_url": "https://movie.douban.com/subject/1300267/",
+    "country": "美国",
+    "genres": "剧情, 爱情, 历史, 战争",
+    "runtime": "233分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "飞屋环游记",
+    "year": "2009",
+    "douban_url": "https://movie.douban.com/subject/2129039/",
+    "country": "美国",
+    "genres": "剧情, 喜剧, 动画, 冒险",
+    "runtime": "96分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心",
+      "温暖治愈",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "亲子"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ],
+    "age_note": "Common Sense Media 建议 6+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/up"
+  },
+  {
+    "name": "让子弹飞",
+    "year": "2010",
+    "douban_url": "https://movie.douban.com/subject/3742360/",
+    "country": "中国大陆 / 中国香港",
+    "genres": "剧情, 喜剧, 动作, 西部",
+    "runtime": "132分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "哈尔的移动城堡",
+    "year": "2004",
+    "douban_url": "https://movie.douban.com/subject/1308807/",
+    "country": "日本",
+    "genres": "爱情, 动画, 奇幻, 冒险",
+    "runtime": "119分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "十二怒汉",
+    "year": "1957",
+    "douban_url": "https://movie.douban.com/subject/1293182/",
+    "country": "美国",
+    "genres": "剧情",
+    "runtime": "96分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "烧脑反转",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "海蒂和爷爷",
+    "year": "2015",
+    "douban_url": "https://movie.douban.com/subject/25958717/",
+    "country": "德国 / 瑞士",
+    "genres": "剧情, 家庭, 冒险",
+    "runtime": "111分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "素媛",
+    "year": "2013",
+    "douban_url": "https://movie.douban.com/subject/21937452/",
+    "country": "韩国",
+    "genres": "剧情",
+    "runtime": "122分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "猫鼠游戏",
+    "year": "2002",
+    "douban_url": "https://movie.douban.com/subject/1305487/",
+    "country": "美国 / 加拿大",
+    "genres": "剧情, 传记, 犯罪",
+    "runtime": "141 分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "天空之城",
+    "year": "1986",
+    "douban_url": "https://movie.douban.com/subject/1291583/",
+    "country": "日本",
+    "genres": "动画, 奇幻, 冒险",
+    "runtime": "125分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "鬼子来了",
+    "year": "2000",
+    "douban_url": "https://movie.douban.com/subject/1291858/",
+    "country": "中国大陆",
+    "genres": "剧情, 喜剧",
+    "runtime": "139分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "摔跤吧！爸爸",
+    "year": "2016",
+    "douban_url": "https://movie.douban.com/subject/26387939/",
+    "country": "印度",
+    "genres": "剧情, 家庭, 传记, 运动",
+    "runtime": "161分钟(印度)",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "陪父母"
+    ],
+    "regions": [
+      "其他地区"
+    ]
+  },
+  {
+    "name": "少年派的奇幻漂流",
+    "year": "2012",
+    "douban_url": "https://movie.douban.com/subject/1929463/",
+    "country": "美国 / 中国台湾 / 英国 / 加拿大",
+    "genres": "剧情, 奇幻, 冒险",
+    "runtime": "127分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区",
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "钢琴家",
+    "year": "2002",
+    "douban_url": "https://movie.douban.com/subject/1296736/",
+    "country": "英国 / 法国 / 波兰 / 德国 / 美国",
+    "genres": "剧情, 音乐, 传记, 战争",
+    "runtime": "149分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "指环王2：双塔奇兵",
+    "year": "2002",
+    "douban_url": "https://movie.douban.com/subject/1291572/",
+    "country": "美国 / 新西兰",
+    "genres": "剧情, 动作, 奇幻, 冒险",
+    "runtime": "180分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "死亡诗社",
+    "year": "1989",
+    "douban_url": "https://movie.douban.com/subject/1291548/",
+    "country": "美国",
+    "genres": "剧情",
+    "runtime": "128 分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "大话西游之月光宝盒",
+    "year": "1995",
+    "douban_url": "https://movie.douban.com/subject/1299398/",
+    "country": "中国香港 / 中国大陆",
+    "genres": "喜剧, 爱情, 奇幻, 古装",
+    "runtime": "88分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "绿皮书",
+    "year": "2018",
+    "douban_url": "https://movie.douban.com/subject/27060077/",
+    "country": "美国 / 中国大陆",
+    "genres": "剧情, 喜剧, 音乐, 传记",
+    "runtime": "130分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "华语地区",
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "何以为家",
+    "year": "2018",
+    "douban_url": "https://movie.douban.com/subject/30170448/",
+    "country": "黎巴嫩 / 美国 / 法国 / 塞浦路斯 / 卡塔尔 / 英国",
+    "genres": "剧情",
+    "runtime": "126分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "闻香识女人",
+    "year": "1992",
+    "douban_url": "https://movie.douban.com/subject/1298624/",
+    "country": "美国",
+    "genres": "剧情",
+    "runtime": "157 分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "大闹天宫",
+    "year": "1961",
+    "douban_url": "https://movie.douban.com/subject/1418019/",
+    "country": "中国大陆",
+    "genres": "剧情, 动画, 奇幻, 古装",
+    "runtime": "113分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "黑客帝国",
+    "year": "1999",
+    "douban_url": "https://movie.douban.com/subject/1291843/",
+    "country": "美国",
+    "genres": "动作, 科幻",
+    "runtime": "136分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "指环王1：护戒使者",
+    "year": "2001",
+    "douban_url": "https://movie.douban.com/subject/1291571/",
+    "country": "新西兰 / 美国",
+    "genres": "剧情, 动作, 奇幻, 冒险",
+    "runtime": "179分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "罗马假日",
+    "year": "1953",
+    "douban_url": "https://movie.douban.com/subject/1293839/",
+    "country": "美国",
+    "genres": "剧情, 喜剧, 爱情",
+    "runtime": "118分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "教父2",
+    "year": "1974",
+    "douban_url": "https://movie.douban.com/subject/1299131/",
+    "country": "美国",
+    "genres": "剧情, 犯罪",
+    "runtime": "202分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "狮子王",
+    "year": "1994",
+    "douban_url": "https://movie.douban.com/subject/1301753/",
+    "country": "美国",
+    "genres": "动画, 歌舞, 冒险",
+    "runtime": "89 分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "温暖治愈",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母",
+      "亲子"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ],
+    "age_note": "Common Sense Media 建议 6+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/the-lion-king-1994"
+  },
+  {
+    "name": "天堂电影院",
+    "year": "1988",
+    "douban_url": "https://movie.douban.com/subject/1291828/",
+    "country": "意大利 / 法国",
+    "genres": "剧情, 爱情",
+    "runtime": "173分钟(导演剪辑版)",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "温暖治愈",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "饮食男女",
+    "year": "1994",
+    "douban_url": "https://movie.douban.com/subject/1291818/",
+    "country": "中国台湾 / 美国",
+    "genres": "剧情, 家庭",
+    "runtime": "124分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "陪父母"
+    ],
+    "regions": [
+      "华语地区",
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "辩护人",
+    "year": "2013",
+    "douban_url": "https://movie.douban.com/subject/21937445/",
+    "country": "韩国",
+    "genres": "剧情",
+    "runtime": "127分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "本杰明·巴顿奇事",
+    "year": "2008",
+    "douban_url": "https://movie.douban.com/subject/1485260/",
+    "country": "美国",
+    "genres": "剧情, 爱情, 奇幻",
+    "runtime": "166分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "搏击俱乐部",
+    "year": "1999",
+    "douban_url": "https://movie.douban.com/subject/1292000/",
+    "country": "美国",
+    "genres": "剧情, 动作, 悬疑, 惊悚",
+    "runtime": "139 分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "烧脑反转",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "美丽心灵",
+    "year": "2001",
+    "douban_url": "https://movie.douban.com/subject/1306029/",
+    "country": "美国",
+    "genres": "剧情, 传记",
+    "runtime": "135分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "穿条纹睡衣的男孩",
+    "year": "2008",
+    "douban_url": "https://movie.douban.com/subject/3008247/",
+    "country": "英国 / 美国",
+    "genres": "剧情, 战争",
+    "runtime": "94分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "哈利·波特与死亡圣器(下)",
+    "year": "2011",
+    "douban_url": "https://movie.douban.com/subject/3011235/",
+    "country": "美国 / 英国",
+    "genres": "奇幻, 冒险",
+    "runtime": "130分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "情书",
+    "year": "1995",
+    "douban_url": "https://movie.douban.com/subject/1292220/",
+    "country": "日本",
+    "genres": "剧情, 爱情",
+    "runtime": "117分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "两杆大烟枪",
+    "year": "1998",
+    "douban_url": "https://movie.douban.com/subject/1293350/",
+    "country": "英国",
+    "genres": "剧情, 喜剧, 犯罪",
+    "runtime": "107分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "窃听风暴",
+    "year": "2006",
+    "douban_url": "https://movie.douban.com/subject/1900841/",
+    "country": "德国",
+    "genres": "剧情, 悬疑",
+    "runtime": "137分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "烧脑反转",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "功夫",
+    "year": "2004",
+    "douban_url": "https://movie.douban.com/subject/1291543/",
+    "country": "中国大陆 / 中国香港",
+    "genres": "喜剧, 动作, 犯罪, 奇幻",
+    "runtime": "100分钟(3D重映)",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "音乐之声",
+    "year": "1965",
+    "douban_url": "https://movie.douban.com/subject/1294408/",
+    "country": "美国",
+    "genres": "剧情, 爱情, 歌舞, 传记",
+    "runtime": "174分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "轻松开心",
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "哈利·波特与阿兹卡班的囚徒",
+    "year": "2004",
+    "douban_url": "https://movie.douban.com/subject/1291544/",
+    "country": "英国 / 美国",
+    "genres": "奇幻, 冒险",
+    "runtime": "141分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "阿凡达",
+    "year": "2009",
+    "douban_url": "https://movie.douban.com/subject/1652587/",
+    "country": "美国",
+    "genres": "动作, 科幻, 冒险",
+    "runtime": "162分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "西西里的美丽传说",
+    "year": "2000",
+    "douban_url": "https://movie.douban.com/subject/1292402/",
+    "country": "意大利 / 美国",
+    "genres": "剧情, 情色, 战争",
+    "runtime": "108分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "看不见的客人",
+    "year": "2016",
+    "douban_url": "https://movie.douban.com/subject/26580232/",
+    "country": "西班牙",
+    "genres": "剧情, 悬疑, 惊悚, 犯罪",
+    "runtime": "106分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "拯救大兵瑞恩",
+    "year": "1998",
+    "douban_url": "https://movie.douban.com/subject/1292849/",
+    "country": "美国",
+    "genres": "剧情, 战争",
+    "runtime": "169分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "沉默的羔羊",
+    "year": "1991",
+    "douban_url": "https://movie.douban.com/subject/1293544/",
+    "country": "美国",
+    "genres": "剧情, 惊悚, 犯罪",
+    "runtime": "118分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "小鞋子",
+    "year": "1997",
+    "douban_url": "https://movie.douban.com/subject/1303021/",
+    "country": "伊朗",
+    "genres": "剧情, 家庭, 儿童",
+    "runtime": "89分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "温暖治愈",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母",
+      "亲子"
+    ],
+    "regions": [
+      "其他地区"
+    ],
+    "age_note": "Common Sense Media 建议 10+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/children-of-heaven"
+  },
+  {
+    "name": "布达佩斯大饭店",
+    "year": "2014",
+    "douban_url": "https://movie.douban.com/subject/11525673/",
+    "country": "美国 / 德国 / 英国",
+    "genres": "剧情, 喜剧, 冒险",
+    "runtime": "99分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "蝴蝶效应",
+    "year": "2004",
+    "douban_url": "https://movie.douban.com/subject/1292343/",
+    "country": "美国 / 加拿大",
+    "genres": "剧情, 科幻, 悬疑, 惊悚",
+    "runtime": "113分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "飞越疯人院",
+    "year": "1975",
+    "douban_url": "https://movie.douban.com/subject/1292224/",
+    "country": "美国",
+    "genres": "剧情",
+    "runtime": "133分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "还有明天",
+    "year": "2023",
+    "douban_url": "https://movie.douban.com/subject/36445098/",
+    "country": "意大利",
+    "genres": "剧情, 喜剧, 历史",
+    "runtime": "118分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "禁闭岛",
+    "year": "2010",
+    "douban_url": "https://movie.douban.com/subject/2334904/",
+    "country": "美国",
+    "genres": "剧情, 悬疑, 惊悚",
+    "runtime": "138分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "心灵捕手",
+    "year": "1997",
+    "douban_url": "https://movie.douban.com/subject/1292656/",
+    "country": "美国",
+    "genres": "剧情",
+    "runtime": "126分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "致命魔术",
+    "year": "2006",
+    "douban_url": "https://movie.douban.com/subject/1780330/",
+    "country": "英国 / 美国",
+    "genres": "剧情, 悬疑, 惊悚",
+    "runtime": "130分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "低俗小说",
+    "year": "1994",
+    "douban_url": "https://movie.douban.com/subject/1291832/",
+    "country": "美国",
+    "genres": "剧情, 喜剧, 犯罪",
+    "runtime": "154分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "哈利·波特与密室",
+    "year": "2002",
+    "douban_url": "https://movie.douban.com/subject/1296996/",
+    "country": "英国 / 美国",
+    "genres": "奇幻, 冒险",
+    "runtime": "161分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "超脱",
+    "year": "2011",
+    "douban_url": "https://movie.douban.com/subject/5322596/",
+    "country": "美国",
+    "genres": "剧情",
+    "runtime": "98分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "一一",
+    "year": "2000",
+    "douban_url": "https://movie.douban.com/subject/1292434/",
+    "country": "中国台湾 / 日本",
+    "genres": "剧情, 爱情, 家庭",
+    "runtime": "173分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区",
+      "日韩"
+    ]
+  },
+  {
+    "name": "喜剧之王",
+    "year": "1999",
+    "douban_url": "https://movie.douban.com/subject/1302425/",
+    "country": "中国香港",
+    "genres": "剧情, 喜剧, 爱情",
+    "runtime": "89分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "轻松开心",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "杀人回忆",
+    "year": "2003",
+    "douban_url": "https://movie.douban.com/subject/1300299/",
+    "country": "韩国",
+    "genres": "剧情, 动作, 悬疑, 惊悚, 犯罪",
+    "runtime": "132分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "致命ID",
+    "year": "2003",
+    "douban_url": "https://movie.douban.com/subject/1297192/",
+    "country": "美国",
+    "genres": "剧情, 悬疑, 惊悚",
+    "runtime": "90分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "摩登时代",
+    "year": "1936",
+    "douban_url": "https://movie.douban.com/subject/1294371/",
+    "country": "美国",
+    "genres": "剧情, 喜剧, 爱情",
+    "runtime": "87分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "春光乍泄",
+    "year": "1997",
+    "douban_url": "https://movie.douban.com/subject/1292679/",
+    "country": "中国香港 / 日本 / 韩国",
+    "genres": "剧情, 爱情, 同性",
+    "runtime": "96分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区",
+      "日韩"
+    ]
+  },
+  {
+    "name": "加勒比海盗",
+    "year": "2003",
+    "douban_url": "https://movie.douban.com/subject/1298070/",
+    "country": "美国",
+    "genres": "动作, 奇幻, 冒险",
+    "runtime": "143 分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "轻松开心",
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "海豚湾",
+    "year": "2009",
+    "douban_url": "https://movie.douban.com/subject/3442220/",
+    "country": "美国",
+    "genres": "纪录片",
+    "runtime": "92分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "美国往事",
+    "year": "1984",
+    "douban_url": "https://movie.douban.com/subject/1292262/",
+    "country": "美国 / 意大利",
+    "genres": "剧情, 犯罪",
+    "runtime": "229分钟(导演剪辑版)",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "红辣椒",
+    "year": "2006",
+    "douban_url": "https://movie.douban.com/subject/1865703/",
+    "country": "日本",
+    "genres": "科幻, 动画, 悬疑, 惊悚",
+    "runtime": "90 分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "七宗罪",
+    "year": "1995",
+    "douban_url": "https://movie.douban.com/subject/1292223/",
+    "country": "美国",
+    "genres": "剧情, 悬疑, 惊悚, 犯罪",
+    "runtime": "127分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "唐伯虎点秋香",
+    "year": "",
+    "douban_url": "https://movie.douban.com/subject/1306249/",
+    "country": "中国香港",
+    "genres": "喜剧, 爱情, 古装",
+    "runtime": "102 分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "狩猎",
+    "year": "2012",
+    "douban_url": "https://movie.douban.com/subject/6985810/",
+    "country": "丹麦 / 瑞典",
+    "genres": "剧情",
+    "runtime": "115分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "幽灵公主",
+    "year": "1997",
+    "douban_url": "https://movie.douban.com/subject/1297359/",
+    "country": "日本",
+    "genres": "动画, 奇幻, 冒险",
+    "runtime": "134分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "甜蜜蜜",
+    "year": "1996",
+    "douban_url": "https://movie.douban.com/subject/1305164/",
+    "country": "中国香港",
+    "genres": "剧情, 爱情",
+    "runtime": "118分钟(中国大陆)",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "寄生虫",
+    "year": "2019",
+    "douban_url": "https://movie.douban.com/subject/27010768/",
+    "country": "韩国",
+    "genres": "剧情",
+    "runtime": "132分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "天书奇谭",
+    "year": "1983",
+    "douban_url": "https://movie.douban.com/subject/1428581/",
+    "country": "中国大陆",
+    "genres": "动画, 奇幻",
+    "runtime": "89分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "蝙蝠侠：黑暗骑士崛起",
+    "year": "2012",
+    "douban_url": "https://movie.douban.com/subject/3395373/",
+    "country": "美国 / 英国",
+    "genres": "剧情, 动作, 科幻, 惊悚, 犯罪",
+    "runtime": "165分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "超能陆战队",
+    "year": "2014",
+    "douban_url": "https://movie.douban.com/subject/11026735/",
+    "country": "美国",
+    "genres": "喜剧, 动作, 科幻, 动画, 冒险",
+    "runtime": "102分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "亲子"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ],
+    "age_note": "Common Sense Media 建议 7+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/big-hero-6"
+  },
+  {
+    "name": "7号房的礼物",
+    "year": "2013",
+    "douban_url": "https://movie.douban.com/subject/10777687/",
+    "country": "韩国",
+    "genres": "剧情, 喜剧, 家庭",
+    "runtime": "127分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "轻松开心",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "茶馆",
+    "year": "1982",
+    "douban_url": "https://movie.douban.com/subject/1461403/",
+    "country": "中国大陆",
+    "genres": "剧情, 历史",
+    "runtime": "118分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "第六感",
+    "year": "1999",
+    "douban_url": "https://movie.douban.com/subject/1297630/",
+    "country": "美国",
+    "genres": "剧情, 悬疑, 惊悚",
+    "runtime": "107分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "爱在黎明破晓前",
+    "year": "1995",
+    "douban_url": "https://movie.douban.com/subject/1296339/",
+    "country": "美国 / 奥地利 / 瑞士",
+    "genres": "剧情, 爱情",
+    "runtime": "101分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "爱在日落黄昏时",
+    "year": "2004",
+    "douban_url": "https://movie.douban.com/subject/1291990/",
+    "country": "美国 / 法国",
+    "genres": "剧情, 爱情",
+    "runtime": "80 分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "被嫌弃的松子的一生",
+    "year": "2006",
+    "douban_url": "https://movie.douban.com/subject/1787291/",
+    "country": "日本",
+    "genres": "剧情, 歌舞",
+    "runtime": "130 分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "头脑特工队",
+    "year": "2015",
+    "douban_url": "https://movie.douban.com/subject/10533913/",
+    "country": "美国",
+    "genres": "喜剧, 动画, 冒险",
+    "runtime": "95分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "哈利·波特与火焰杯",
+    "year": "2005",
+    "douban_url": "https://movie.douban.com/subject/1309055/",
+    "country": "英国 / 美国",
+    "genres": "悬疑, 奇幻, 冒险",
+    "runtime": "157分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "未麻的部屋",
+    "year": "1997",
+    "douban_url": "https://movie.douban.com/subject/1395091/",
+    "country": "日本",
+    "genres": "剧情, 动画, 悬疑, 惊悚, 犯罪",
+    "runtime": "81分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "重庆森林",
+    "year": "1994",
+    "douban_url": "https://movie.douban.com/subject/1291999/",
+    "country": "中国香港",
+    "genres": "剧情, 爱情",
+    "runtime": "102分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "借东西的小人阿莉埃蒂",
+    "year": "2010",
+    "douban_url": "https://movie.douban.com/subject/4202302/",
+    "country": "日本",
+    "genres": "动画, 奇幻, 冒险",
+    "runtime": "94分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "亲子"
+    ],
+    "regions": [
+      "日韩"
+    ],
+    "age_note": "Common Sense Media 建议 5+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/the-secret-world-of-arrietty"
+  },
+  {
+    "name": "菊次郎的夏天",
+    "year": "1999",
+    "douban_url": "https://movie.douban.com/subject/1293359/",
+    "country": "日本",
+    "genres": "剧情, 喜剧",
+    "runtime": "121分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "入殓师",
+    "year": "2008",
+    "douban_url": "https://movie.douban.com/subject/2149806/",
+    "country": "日本",
+    "genres": "剧情",
+    "runtime": "130分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "断背山",
+    "year": "2005",
+    "douban_url": "https://movie.douban.com/subject/1418834/",
+    "country": "美国 / 加拿大",
+    "genres": "剧情, 爱情, 同性, 家庭",
+    "runtime": "134分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "剪刀手爱德华",
+    "year": "1990",
+    "douban_url": "https://movie.douban.com/subject/1292370/",
+    "country": "美国",
+    "genres": "剧情, 爱情, 奇幻",
+    "runtime": "105分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "勇敢的心",
+    "year": "1995",
+    "douban_url": "https://movie.douban.com/subject/1294639/",
+    "country": "美国",
+    "genres": "剧情, 动作, 传记, 历史, 战争",
+    "runtime": "178分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "时空恋旅人",
+    "year": "2013",
+    "douban_url": "https://movie.douban.com/subject/10577869/",
+    "country": "英国 / 美国",
+    "genres": "喜剧, 爱情, 奇幻",
+    "runtime": "123分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "轻松开心",
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "驯龙高手",
+    "year": "2010",
+    "douban_url": "https://movie.douban.com/subject/2353023/",
+    "country": "美国",
+    "genres": "动画, 奇幻, 冒险",
+    "runtime": "98分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "亲子"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ],
+    "age_note": "Common Sense Media 建议 6+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/how-to-train-your-dragon"
+  },
+  {
+    "name": "傲慢与偏见",
+    "year": "2005",
+    "douban_url": "https://movie.douban.com/subject/1418200/",
+    "country": "法国 / 英国 / 美国",
+    "genres": "剧情, 爱情",
+    "runtime": "129 分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "消失的爱人",
+    "year": "2014",
+    "douban_url": "https://movie.douban.com/subject/21318488/",
+    "country": "美国",
+    "genres": "剧情, 悬疑, 惊悚, 犯罪",
+    "runtime": "149分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "无人知晓",
+    "year": "2004",
+    "douban_url": "https://movie.douban.com/subject/1292337/",
+    "country": "日本",
+    "genres": "剧情",
+    "runtime": "141分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "倩女幽魂",
+    "year": "1987",
+    "douban_url": "https://movie.douban.com/subject/1297447/",
+    "country": "中国香港",
+    "genres": "爱情, 奇幻, 武侠, 古装",
+    "runtime": "96分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "新世界",
+    "year": "2013",
+    "douban_url": "https://movie.douban.com/subject/10437779/",
+    "country": "韩国",
+    "genres": "剧情, 犯罪",
+    "runtime": "135分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "花样年华",
+    "year": "2000",
+    "douban_url": "https://movie.douban.com/subject/1291557/",
+    "country": "中国香港",
+    "genres": "剧情, 爱情",
+    "runtime": "103分钟(导演剪辑版)",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "玩具总动员3",
+    "year": "2010",
+    "douban_url": "https://movie.douban.com/subject/1858711/",
+    "country": "美国",
+    "genres": "喜剧, 动画, 奇幻, 冒险",
+    "runtime": "103分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心",
+      "温暖治愈",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "亲子"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ],
+    "age_note": "Common Sense Media 建议 6+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/toy-story-3"
+  },
+  {
+    "name": "一个叫欧维的男人决定去死",
+    "year": "2015",
+    "douban_url": "https://movie.douban.com/subject/26628357/",
+    "country": "瑞典",
+    "genres": "剧情",
+    "runtime": "116分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "色，戒",
+    "year": "2007",
+    "douban_url": "https://movie.douban.com/subject/1828115/",
+    "country": "中国台湾 / 中国大陆 / 美国 / 中国香港",
+    "genres": "剧情, 爱情, 情色",
+    "runtime": "158分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区",
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "完美的世界",
+    "year": "1993",
+    "douban_url": "https://movie.douban.com/subject/1300992/",
+    "country": "美国",
+    "genres": "剧情, 犯罪",
+    "runtime": "138分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "怪兽电力公司",
+    "year": "2001",
+    "douban_url": "https://movie.douban.com/subject/1291579/",
+    "country": "美国",
+    "genres": "喜剧, 动画, 儿童, 奇幻, 冒险",
+    "runtime": "92分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "亲子"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ],
+    "age_note": "Common Sense Media 建议 5+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/monsters-inc"
+  },
+  {
+    "name": "阳光灿烂的日子",
+    "year": "1994",
+    "douban_url": "https://movie.douban.com/subject/1291875/",
+    "country": "中国大陆 / 中国香港",
+    "genres": "剧情, 爱情",
+    "runtime": "134分钟(中国大陆)",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "教父3",
+    "year": "1990",
+    "douban_url": "https://movie.douban.com/subject/1294240/",
+    "country": "美国",
+    "genres": "剧情, 犯罪",
+    "runtime": "162分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "小森林 夏秋篇",
+    "year": "2014",
+    "douban_url": "https://movie.douban.com/subject/25814705/",
+    "country": "日本",
+    "genres": "剧情",
+    "runtime": "111分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "天使爱美丽",
+    "year": "2001",
+    "douban_url": "https://movie.douban.com/subject/1292215/",
+    "country": "法国 / 德国",
+    "genres": "剧情, 喜剧, 爱情",
+    "runtime": "122分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "侧耳倾听",
+    "year": "1995",
+    "douban_url": "https://movie.douban.com/subject/1297052/",
+    "country": "日本",
+    "genres": "剧情, 爱情, 动画",
+    "runtime": "111分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "哪吒闹海",
+    "year": "1979",
+    "douban_url": "https://movie.douban.com/subject/1307315/",
+    "country": "中国大陆",
+    "genres": "动画, 奇幻, 冒险",
+    "runtime": "62分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "九品芝麻官",
+    "year": "1994",
+    "douban_url": "https://movie.douban.com/subject/1297518/",
+    "country": "中国香港",
+    "genres": "剧情, 喜剧, 古装",
+    "runtime": "108分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "被解救的姜戈",
+    "year": "2012",
+    "douban_url": "https://movie.douban.com/subject/6307447/",
+    "country": "美国",
+    "genres": "剧情, 动作, 西部, 冒险",
+    "runtime": "163分钟(中国大陆)",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "请以你的名字呼唤我",
+    "year": "2017",
+    "douban_url": "https://movie.douban.com/subject/26799731/",
+    "country": "意大利 / 法国 / 巴西 / 美国",
+    "genres": "剧情, 爱情, 同性",
+    "runtime": "132分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "幸福终点站",
+    "year": "2004",
+    "douban_url": "https://movie.douban.com/subject/1292274/",
+    "country": "美国",
+    "genres": "剧情, 喜剧, 爱情",
+    "runtime": "128分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "轻松开心",
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "釜山行",
+    "year": "2016",
+    "douban_url": "https://movie.douban.com/subject/25986180/",
+    "country": "韩国",
+    "genres": "动作, 惊悚, 灾难",
+    "runtime": "118分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "神偷奶爸",
+    "year": "2010",
+    "douban_url": "https://movie.douban.com/subject/3287562/",
+    "country": "美国 / 法国",
+    "genres": "喜剧, 动画, 冒险",
+    "runtime": "95分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心",
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "亲子"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ],
+    "age_note": "Common Sense Media 建议 6+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/despicable-me"
+  },
+  {
+    "name": "小森林 冬春篇",
+    "year": "2015",
+    "douban_url": "https://movie.douban.com/subject/25814707/",
+    "country": "日本",
+    "genres": "剧情",
+    "runtime": "120分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "喜宴",
+    "year": "1993",
+    "douban_url": "https://movie.douban.com/subject/1303037/",
+    "country": "中国台湾 / 美国",
+    "genres": "剧情, 喜剧, 爱情, 同性, 家庭",
+    "runtime": "108分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "华语地区",
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "萤火之森",
+    "year": "2011",
+    "douban_url": "https://movie.douban.com/subject/5989818/",
+    "country": "日本",
+    "genres": "剧情, 爱情, 动画, 奇幻",
+    "runtime": "45分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "告白",
+    "year": "2010",
+    "douban_url": "https://movie.douban.com/subject/4268598/",
+    "country": "日本",
+    "genres": "剧情, 悬疑",
+    "runtime": "106分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "七武士",
+    "year": "1954",
+    "douban_url": "https://movie.douban.com/subject/1295399/",
+    "country": "日本",
+    "genres": "剧情, 动作, 冒险",
+    "runtime": "207分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "玛丽和麦克斯",
+    "year": "2009",
+    "douban_url": "https://movie.douban.com/subject/3072124/",
+    "country": "澳大利亚 / 美国",
+    "genres": "剧情, 喜剧, 动画",
+    "runtime": "90分钟(中国大陆)",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "温暖治愈",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "头号玩家",
+    "year": "2018",
+    "douban_url": "https://movie.douban.com/subject/4920389/",
+    "country": "美国",
+    "genres": "动作, 科幻, 冒险",
+    "runtime": "140分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "模仿游戏",
+    "year": "2014",
+    "douban_url": "https://movie.douban.com/subject/10463953/",
+    "country": "英国 / 美国",
+    "genres": "剧情, 同性, 传记, 战争",
+    "runtime": "114分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "惊魂记",
+    "year": "1960",
+    "douban_url": "https://movie.douban.com/subject/1293181/",
+    "country": "美国",
+    "genres": "悬疑, 惊悚, 恐怖",
+    "runtime": "109分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "机器人之梦",
+    "year": "2023",
+    "douban_url": "https://movie.douban.com/subject/35426925/",
+    "country": "西班牙 / 法国",
+    "genres": "剧情, 动画, 音乐",
+    "runtime": "102分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "大鱼",
+    "year": "2003",
+    "douban_url": "https://movie.douban.com/subject/1291545/",
+    "country": "美国",
+    "genres": "剧情, 爱情, 奇幻, 冒险",
+    "runtime": "125分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "心灵奇旅",
+    "year": "2020",
+    "douban_url": "https://movie.douban.com/subject/24733428/",
+    "country": "美国",
+    "genres": "动画, 音乐, 奇幻",
+    "runtime": "101分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "背靠背，脸对脸",
+    "year": "1994",
+    "douban_url": "https://movie.douban.com/subject/1307856/",
+    "country": "中国大陆 / 中国香港",
+    "genres": "剧情",
+    "runtime": "148分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "血战钢锯岭",
+    "year": "2016",
+    "douban_url": "https://movie.douban.com/subject/26325320/",
+    "country": "澳大利亚 / 美国",
+    "genres": "剧情, 传记, 历史, 战争",
+    "runtime": "139分钟(中国大陆)",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "射雕英雄传之东成西就",
+    "year": "1993",
+    "douban_url": "https://movie.douban.com/subject/1316510/",
+    "country": "中国香港",
+    "genres": "喜剧, 奇幻, 武侠, 古装",
+    "runtime": "113分钟(香港)",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "你的名字。",
+    "year": "2016",
+    "douban_url": "https://movie.douban.com/subject/26683290/",
+    "country": "日本",
+    "genres": "剧情, 爱情, 动画",
+    "runtime": "106分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "我是山姆",
+    "year": "2001",
+    "douban_url": "https://movie.douban.com/subject/1306861/",
+    "country": "美国",
+    "genres": "剧情, 家庭",
+    "runtime": "132 分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "温暖治愈",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "阳光姐妹淘",
+    "year": "2011",
+    "douban_url": "https://movie.douban.com/subject/4917726/",
+    "country": "韩国",
+    "genres": "剧情, 喜剧",
+    "runtime": "124分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "轻松开心",
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "末路狂花",
+    "year": "1991",
+    "douban_url": "https://movie.douban.com/subject/1291992/",
+    "country": "美国 / 英国 / 法国",
+    "genres": "剧情, 惊悚, 犯罪",
+    "runtime": "130 分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "恐怖直播",
+    "year": "2013",
+    "douban_url": "https://movie.douban.com/subject/21360417/",
+    "country": "韩国",
+    "genres": "剧情, 悬疑, 犯罪",
+    "runtime": "97分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "黑客帝国3：矩阵革命",
+    "year": "2003",
+    "douban_url": "https://movie.douban.com/subject/1302467/",
+    "country": "美国",
+    "genres": "动作, 科幻",
+    "runtime": "129 分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "高山下的花环",
+    "year": "1984",
+    "douban_url": "https://movie.douban.com/subject/1422283/",
+    "country": "中国大陆",
+    "genres": "剧情, 战争",
+    "runtime": "146分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "小丑",
+    "year": "2019",
+    "douban_url": "https://movie.douban.com/subject/27119724/",
+    "country": "美国 / 加拿大",
+    "genres": "剧情, 惊悚, 犯罪",
+    "runtime": "122分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "谍影重重3",
+    "year": "2007",
+    "douban_url": "https://movie.douban.com/subject/1578507/",
+    "country": "美国 / 德国 / 法国 / 英国",
+    "genres": "动作, 悬疑, 惊悚",
+    "runtime": "115分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "三块广告牌",
+    "year": "2017",
+    "douban_url": "https://movie.douban.com/subject/26611804/",
+    "country": "英国 / 美国",
+    "genres": "剧情, 犯罪",
+    "runtime": "115分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "电锯惊魂",
+    "year": "2004",
+    "douban_url": "https://movie.douban.com/subject/1417598/",
+    "country": "美国",
+    "genres": "悬疑, 惊悚, 恐怖",
+    "runtime": "103分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "无间道2",
+    "year": "2003",
+    "douban_url": "https://movie.douban.com/subject/1307106/",
+    "country": "中国香港",
+    "genres": "剧情, 惊悚, 犯罪",
+    "runtime": "119分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "达拉斯买家俱乐部",
+    "year": "2013",
+    "douban_url": "https://movie.douban.com/subject/1793929/",
+    "country": "美国",
+    "genres": "剧情, 同性, 传记",
+    "runtime": "117分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "疯狂原始人",
+    "year": "2013",
+    "douban_url": "https://movie.douban.com/subject/1907966/",
+    "country": "美国",
+    "genres": "喜剧, 动画, 冒险",
+    "runtime": "98分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "亲子"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ],
+    "age_note": "Common Sense Media 建议 8+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/the-croods"
+  },
+  {
+    "name": "绿里奇迹",
+    "year": "1999",
+    "douban_url": "https://movie.douban.com/subject/1300374/",
+    "country": "美国",
+    "genres": "剧情, 悬疑, 犯罪, 奇幻",
+    "runtime": "189 分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "爱在午夜降临前",
+    "year": "2013",
+    "douban_url": "https://movie.douban.com/subject/10808442/",
+    "country": "美国 / 希腊",
+    "genres": "剧情, 爱情",
+    "runtime": "109分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "疯狂的石头",
+    "year": "2006",
+    "douban_url": "https://movie.douban.com/subject/1862151/",
+    "country": "中国大陆 / 中国香港",
+    "genres": "喜剧, 犯罪",
+    "runtime": "106分钟(香港)",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "雨中曲",
+    "year": "1952",
+    "douban_url": "https://movie.douban.com/subject/1293460/",
+    "country": "美国",
+    "genres": "喜剧, 爱情, 歌舞",
+    "runtime": "103分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "2001太空漫游",
+    "year": "1968",
+    "douban_url": "https://movie.douban.com/subject/1292226/",
+    "country": "英国 / 美国",
+    "genres": "科幻, 惊悚, 冒险",
+    "runtime": "149分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "海街日记",
+    "year": "2015",
+    "douban_url": "https://movie.douban.com/subject/25895901/",
+    "country": "日本",
+    "genres": "剧情, 家庭",
+    "runtime": "127分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "风之谷",
+    "year": "1984",
+    "douban_url": "https://movie.douban.com/subject/1291585/",
+    "country": "日本",
+    "genres": "动画, 奇幻, 冒险",
+    "runtime": "117分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "上帝之城",
+    "year": "2002",
+    "douban_url": "https://movie.douban.com/subject/1292208/",
+    "country": "巴西 / 法国",
+    "genres": "剧情, 犯罪",
+    "runtime": "130分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "心迷宫",
+    "year": "2014",
+    "douban_url": "https://movie.douban.com/subject/25917973/",
+    "country": "中国大陆",
+    "genres": "剧情, 悬疑, 犯罪",
+    "runtime": "110分钟(中国大陆)",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "英雄本色",
+    "year": "1986",
+    "douban_url": "https://movie.douban.com/subject/1297574/",
+    "country": "中国香港",
+    "genres": "剧情, 动作, 犯罪",
+    "runtime": "95分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "记忆碎片",
+    "year": "2000",
+    "douban_url": "https://movie.douban.com/subject/1304447/",
+    "country": "美国",
+    "genres": "剧情, 悬疑, 惊悚, 犯罪",
+    "runtime": "113分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "纵横四海",
+    "year": "1991",
+    "douban_url": "https://movie.douban.com/subject/1295409/",
+    "country": "中国香港",
+    "genres": "剧情, 喜剧, 动作, 犯罪",
+    "runtime": "108分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "无敌破坏王",
+    "year": "2012",
+    "douban_url": "https://movie.douban.com/subject/6534248/",
+    "country": "美国",
+    "genres": "喜剧, 动画, 奇幻, 冒险",
+    "runtime": "101分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "卢旺达饭店",
+    "year": "2004",
+    "douban_url": "https://movie.douban.com/subject/1291822/",
+    "country": "英国 / 南非 / 意大利 / 美国",
+    "genres": "剧情, 传记, 历史, 战争",
+    "runtime": "121分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "牯岭街少年杀人事件",
+    "year": "1991",
+    "douban_url": "https://movie.douban.com/subject/1292329/",
+    "country": "中国台湾",
+    "genres": "剧情, 犯罪",
+    "runtime": "237分钟(导演剪辑版)",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "恐怖游轮",
+    "year": "2009",
+    "douban_url": "https://movie.douban.com/subject/3011051/",
+    "country": "英国 / 澳大利亚",
+    "genres": "科幻, 悬疑, 惊悚, 奇幻",
+    "runtime": "99分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "东京教父",
+    "year": "2003",
+    "douban_url": "https://movie.douban.com/subject/1310177/",
+    "country": "日本",
+    "genres": "剧情, 喜剧, 动画",
+    "runtime": "92分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "小偷家族",
+    "year": "2018",
+    "douban_url": "https://movie.douban.com/subject/27622447/",
+    "country": "日本",
+    "genres": "剧情, 家庭, 犯罪",
+    "runtime": "117分钟(中国大陆)",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "魔女宅急便",
+    "year": "1989",
+    "douban_url": "https://movie.douban.com/subject/1307811/",
+    "country": "日本",
+    "genres": "动画, 奇幻, 冒险",
+    "runtime": "103分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "亲子"
+    ],
+    "regions": [
+      "日韩"
+    ],
+    "age_note": "Common Sense Media 建议 5+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/kikis-delivery-service"
+  },
+  {
+    "name": "冰川时代",
+    "year": "2002",
+    "douban_url": "https://movie.douban.com/subject/1291578/",
+    "country": "美国",
+    "genres": "喜剧, 动画, 冒险",
+    "runtime": "81分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "轻松开心",
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "亲子"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ],
+    "age_note": "Common Sense Media 建议 6+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/ice-age"
+  },
+  {
+    "name": "芙蓉镇",
+    "year": "1987",
+    "douban_url": "https://movie.douban.com/subject/1297880/",
+    "country": "中国大陆",
+    "genres": "剧情, 爱情",
+    "runtime": "164 分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "忠犬八公物语",
+    "year": "1987",
+    "douban_url": "https://movie.douban.com/subject/1959195/",
+    "country": "日本",
+    "genres": "剧情",
+    "runtime": "107 分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "岁月神偷",
+    "year": "2010",
+    "douban_url": "https://movie.douban.com/subject/3792799/",
+    "country": "中国香港 / 中国大陆",
+    "genres": "剧情, 家庭",
+    "runtime": "117分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "遗愿清单",
+    "year": "2007",
+    "douban_url": "https://movie.douban.com/subject/1867345/",
+    "country": "美国",
+    "genres": "剧情, 喜剧, 冒险",
+    "runtime": "97 分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈",
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "荒蛮故事",
+    "year": "2014",
+    "douban_url": "https://movie.douban.com/subject/24750126/",
+    "country": "阿根廷 / 西班牙",
+    "genres": "剧情, 喜剧, 犯罪",
+    "runtime": "122分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "大佛普拉斯",
+    "year": "2017",
+    "douban_url": "https://movie.douban.com/subject/27059130/",
+    "country": "中国台湾",
+    "genres": "剧情, 喜剧",
+    "runtime": "102分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "源代码",
+    "year": "2011",
+    "douban_url": "https://movie.douban.com/subject/3075287/",
+    "country": "美国 / 加拿大",
+    "genres": "科幻, 悬疑, 惊悚",
+    "runtime": "93分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "花束般的恋爱",
+    "year": "2021",
+    "douban_url": "https://movie.douban.com/subject/34874432/",
+    "country": "日本",
+    "genres": "剧情, 爱情",
+    "runtime": "124分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "白日梦想家",
+    "year": "2013",
+    "douban_url": "https://movie.douban.com/subject/2133323/",
+    "country": "美国 / 英国",
+    "genres": "剧情, 喜剧, 冒险",
+    "runtime": "114分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心",
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "爱乐之城",
+    "year": "2016",
+    "douban_url": "https://movie.douban.com/subject/25934014/",
+    "country": "美国",
+    "genres": "剧情, 爱情, 歌舞",
+    "runtime": "128分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "疯狂的麦克斯4：狂暴之路",
+    "year": "2015",
+    "douban_url": "https://movie.douban.com/subject/3592854/",
+    "country": "澳大利亚 / 美国",
+    "genres": "动作, 科幻, 冒险",
+    "runtime": "120分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "可可西里",
+    "year": "2004",
+    "douban_url": "https://movie.douban.com/subject/1308857/",
+    "country": "中国大陆 / 中国香港",
+    "genres": "剧情, 犯罪",
+    "runtime": "85分钟(中国大陆)",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "你看起来好像很好吃",
+    "year": "2010",
+    "douban_url": "https://movie.douban.com/subject/4848115/",
+    "country": "日本",
+    "genres": "剧情, 动画, 儿童",
+    "runtime": "90分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "贫民窟的百万富翁",
+    "year": "2008",
+    "douban_url": "https://movie.douban.com/subject/2209573/",
+    "country": "英国",
+    "genres": "剧情, 爱情",
+    "runtime": "120分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "波西米亚狂想曲",
+    "year": "2018",
+    "douban_url": "https://movie.douban.com/subject/5300054/",
+    "country": "英国 / 美国",
+    "genres": "剧情, 同性, 音乐, 传记",
+    "runtime": "135分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "城市之光",
+    "year": "1931",
+    "douban_url": "https://movie.douban.com/subject/1293908/",
+    "country": "美国",
+    "genres": "剧情, 喜剧, 爱情",
+    "runtime": "87分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "爆裂鼓手",
+    "year": "2014",
+    "douban_url": "https://movie.douban.com/subject/25773932/",
+    "country": "美国",
+    "genres": "剧情, 音乐",
+    "runtime": "107分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "青蛇",
+    "year": "1993",
+    "douban_url": "https://movie.douban.com/subject/1303394/",
+    "country": "中国香港 / 中国大陆",
+    "genres": "剧情, 爱情, 奇幻, 古装",
+    "runtime": "99分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "哈利·波特与死亡圣器(上)",
+    "year": "2010",
+    "douban_url": "https://movie.douban.com/subject/2051007/",
+    "country": "英国 / 美国",
+    "genres": "奇幻, 冒险",
+    "runtime": "146分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "无耻混蛋",
+    "year": "2009",
+    "douban_url": "https://movie.douban.com/subject/1438652/",
+    "country": "德国 / 美国",
+    "genres": "剧情, 犯罪",
+    "runtime": "153分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "东邪西毒",
+    "year": "1994",
+    "douban_url": "https://movie.douban.com/subject/1292328/",
+    "country": "中国香港 / 中国台湾",
+    "genres": "剧情, 动作, 爱情, 武侠, 古装",
+    "runtime": "98分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "大红灯笼高高挂",
+    "year": "1991",
+    "douban_url": "https://movie.douban.com/subject/1293323/",
+    "country": "中国大陆 / 中国香港 / 中国台湾",
+    "genres": "剧情",
+    "runtime": "125 分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "终结者2：审判日",
+    "year": "1991",
+    "douban_url": "https://movie.douban.com/subject/1291844/",
+    "country": "美国 / 法国",
+    "genres": "动作, 科幻",
+    "runtime": "137分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "黑天鹅",
+    "year": "2010",
+    "douban_url": "https://movie.douban.com/subject/1978709/",
+    "country": "美国",
+    "genres": "剧情, 惊悚",
+    "runtime": "108分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "新龙门客栈",
+    "year": "1992",
+    "douban_url": "https://movie.douban.com/subject/1292287/",
+    "country": "中国香港 / 中国大陆",
+    "genres": "动作, 爱情, 武侠, 古装",
+    "runtime": "103分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "初恋这件小事",
+    "year": "2010",
+    "douban_url": "https://movie.douban.com/subject/4739952/",
+    "country": "泰国",
+    "genres": "剧情, 喜剧, 爱情",
+    "runtime": "118分钟(泰国)",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "其他地区"
+    ]
+  },
+  {
+    "name": "千钧一发",
+    "year": "1997",
+    "douban_url": "https://movie.douban.com/subject/1300117/",
+    "country": "美国",
+    "genres": "剧情, 科幻, 惊悚",
+    "runtime": "106分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "人工智能",
+    "year": "2001",
+    "douban_url": "https://movie.douban.com/subject/1302827/",
+    "country": "美国 / 英国",
+    "genres": "剧情, 科幻",
+    "runtime": "146分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "崖上的波妞",
+    "year": "2008",
+    "douban_url": "https://movie.douban.com/subject/1959877/",
+    "country": "日本",
+    "genres": "动画, 奇幻, 冒险",
+    "runtime": "101分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "亲子"
+    ],
+    "age_note": "Common Sense Media 建议 5+ 岁",
+    "age_source": "https://www.commonsensemedia.org/movie-reviews/ponyo",
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "雨人",
+    "year": "1988",
+    "douban_url": "https://movie.douban.com/subject/1291870/",
+    "country": "美国",
+    "genres": "剧情",
+    "runtime": "133分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "虎口脱险",
+    "year": "1966",
+    "douban_url": "https://movie.douban.com/subject/1296909/",
+    "country": "法国 / 英国",
+    "genres": "喜剧, 战争",
+    "runtime": "132分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "哈利·波特与凤凰社",
+    "year": "2007",
+    "douban_url": "https://movie.douban.com/subject/1457217/",
+    "country": "英国 / 美国",
+    "genres": "奇幻, 冒险",
+    "runtime": "138分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "彗星来的那一夜",
+    "year": "2013",
+    "douban_url": "https://movie.douban.com/subject/25807345/",
+    "country": "美国 / 英国",
+    "genres": "科幻, 悬疑, 惊悚",
+    "runtime": "89分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "罗生门",
+    "year": "1950",
+    "douban_url": "https://movie.douban.com/subject/1291879/",
+    "country": "日本",
+    "genres": "剧情, 悬疑, 犯罪",
+    "runtime": "88分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "烧脑反转",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "海边的曼彻斯特",
+    "year": "2016",
+    "douban_url": "https://movie.douban.com/subject/25980443/",
+    "country": "美国",
+    "genres": "剧情, 家庭",
+    "runtime": "137分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "恋恋笔记本",
+    "year": "2004",
+    "douban_url": "https://movie.douban.com/subject/1309163/",
+    "country": "美国",
+    "genres": "剧情, 爱情",
+    "runtime": "123分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "火星救援",
+    "year": "2015",
+    "douban_url": "https://movie.douban.com/subject/25864085/",
+    "country": "英国 / 美国 / 匈牙利 / 约旦",
+    "genres": "剧情, 科幻, 冒险",
+    "runtime": "142分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "轻松开心",
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "真爱至上",
+    "year": "2003",
+    "douban_url": "https://movie.douban.com/subject/1292401/",
+    "country": "英国 / 美国 / 法国",
+    "genres": "剧情, 喜剧, 爱情",
+    "runtime": "135分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "轻松开心"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "黑客帝国2：重装上阵",
+    "year": "2003",
+    "douban_url": "https://movie.douban.com/subject/1304141/",
+    "country": "美国",
+    "genres": "动作, 科幻",
+    "runtime": "138分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "冰雪奇缘",
+    "year": "2013",
+    "douban_url": "https://movie.douban.com/subject/4202982/",
+    "country": "美国",
+    "genres": "喜剧, 动画, 歌舞, 奇幻",
+    "runtime": "102分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心",
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "步履不停",
+    "year": "2008",
+    "douban_url": "https://movie.douban.com/subject/2222996/",
+    "country": "日本",
+    "genres": "剧情, 家庭",
+    "runtime": "115分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "奇迹男孩",
+    "year": "2017",
+    "douban_url": "https://movie.douban.com/subject/26787574/",
+    "country": "美国 / 中国香港",
+    "genres": "剧情, 家庭, 儿童",
+    "runtime": "113分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "华语地区",
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "千年女优",
+    "year": "2001",
+    "douban_url": "https://movie.douban.com/subject/1307394/",
+    "country": "日本",
+    "genres": "剧情, 爱情, 动画",
+    "runtime": "87 分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "谍影重重2",
+    "year": "2004",
+    "douban_url": "https://movie.douban.com/subject/1308767/",
+    "country": "美国 / 德国",
+    "genres": "动作, 悬疑, 惊悚",
+    "runtime": "108分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "战争之王",
+    "year": "2005",
+    "douban_url": "https://movie.douban.com/subject/1419936/",
+    "country": "美国 / 德国",
+    "genres": "剧情, 犯罪",
+    "runtime": "122 分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "蜘蛛侠：平行宇宙",
+    "year": "2018",
+    "douban_url": "https://movie.douban.com/subject/26374197/",
+    "country": "美国",
+    "genres": "动作, 科幻, 动画, 冒险",
+    "runtime": "116分钟(中国大陆)",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "轻松开心",
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "攻壳机动队",
+    "year": "1995",
+    "douban_url": "https://movie.douban.com/subject/1291936/",
+    "country": "日本",
+    "genres": "动作, 科幻, 动画",
+    "runtime": "83分钟",
+    "duration_group": "90分钟以内",
+    "moods": [
+      "紧张刺激",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "血钻",
+    "year": "2006",
+    "douban_url": "https://movie.douban.com/subject/1428175/",
+    "country": "美国 / 德国 / 英国",
+    "genres": "剧情, 惊悚, 冒险",
+    "runtime": "143分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "小姐",
+    "year": "2016",
+    "douban_url": "https://movie.douban.com/subject/25977027/",
+    "country": "韩国",
+    "genres": "剧情, 悬疑, 情色, 同性",
+    "runtime": "145分钟（韩国院线版）",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "supplement_source": "https://www.moviewikia.com/movies/the-handmaiden-2016/",
+    "regions": [
+      "日韩"
+    ]
+  },
+  {
+    "name": "隐藏人物",
+    "year": "2016",
+    "douban_url": "https://movie.douban.com/subject/26615208/",
+    "country": "美国",
+    "genres": "剧情, 传记, 历史",
+    "runtime": "127分钟",
+    "duration_group": "120分钟以上",
+    "moods": [
+      "温暖治愈"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣",
+      "陪父母"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "血观音",
+    "year": "2017",
+    "douban_url": "https://movie.douban.com/subject/27113517/",
+    "country": "中国台湾",
+    "genres": "剧情, 悬疑",
+    "runtime": "112分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "紧张刺激",
+      "烧脑反转"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "supplement_source": "https://archive.taipeiff.org.tw/2018/Upload/FunctionFile/2018programbooklet.pdf",
+    "regions": [
+      "华语地区"
+    ]
+  },
+  {
+    "name": "魂断蓝桥",
+    "year": "1940",
+    "douban_url": "https://movie.douban.com/subject/1293964/",
+    "country": "美国",
+    "genres": "剧情, 爱情, 战争",
+    "runtime": "108分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "感动催泪"
+    ],
+    "people": [
+      "一个人",
+      "朋友",
+      "情侣"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  },
+  {
+    "name": "房间",
+    "year": "2015",
+    "douban_url": "https://movie.douban.com/subject/25724855/",
+    "country": "爱尔兰 / 加拿大 / 英国 / 美国",
+    "genres": "剧情, 家庭",
+    "runtime": "118分钟",
+    "duration_group": "91—120分钟",
+    "moods": [
+      "感动催泪",
+      "发人深思"
+    ],
+    "people": [
+      "一个人",
+      "朋友"
+    ],
+    "regions": [
+      "欧美及大洋洲"
+    ]
+  }
+]
