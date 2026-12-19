@@ -6,7 +6,7 @@
 
 ## 范围与边界
 
-关联[鹅懂个啥日常](../../daily/QB81_gknow/README.md)和[产品定位](../../../business-repo/uni-gknow/docs/产品定位.md)。共用用户表记录小程序归属，两个小程序的管理面板展示来源，梳理管理员权限。
+关联[鹅懂个啥日常](../../daily/QB81_gknow/README.md)和[产品定位](../../../business-repo/uni-chill-goose/docs/产品定位.md)。共用用户表记录小程序归属，两个小程序的管理面板展示来源，梳理管理员权限。
 
 ## 当前状态与待办
 
