@@ -6,7 +6,7 @@
 
 ## 范围与边界
 
-- 涉及 `business-repo/uni-gknow`、`business-repo/backend-superone` 与 `business-repo/frontend-contracts`，以及首测内容和微信入口。
+- 涉及 `business-repo/uni-chill-goose`、`business-repo/backend-superone` 与 `business-repo/frontend-contracts`，以及首测内容和微信入口。
 - 用户已扩展本任务：隐藏性格与理财人格也改为后端配置测试，并移除前端本地题库、评分、入口和专用答题页；三套测试采用单线题序。配置评分策略和结果字段扩展沿用 JSON 列，不新增表或数据库列。
 - 内容需通过用户审阅；测试结果解释匹配依据，不替代完整的投资适当性评估。
 
