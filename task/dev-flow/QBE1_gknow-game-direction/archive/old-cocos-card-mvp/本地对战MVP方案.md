@@ -10,13 +10,13 @@
 
 玩家从首页开始，观察三条赛道，选择手牌再选赛道部署。双方单位自动前进与攻击；玩家按局势继续投放，基地血量归零或到时后展示结果，再开始新局或返回首页。
 
-业务流程示意：[可编辑原稿](assets/mvp-business.drawio)（初稿，跨列交接以文字箭头表示）。
+业务流程示意：[可编辑原稿](../../plans/assets/mvp-business.drawio)（初稿，跨列交接以文字箭头表示）。
 
-![业务流程初稿](assets/mvp-business.drawio.png)
+![业务流程初稿](../../plans/assets/mvp-business.drawio.png)
 
-系统交互示意：[可编辑原稿](assets/mvp-sequence.drawio)（初稿，参与方以列表示）。
+系统交互示意：[可编辑原稿](../../plans/assets/mvp-sequence.drawio)（初稿，参与方以列表示）。
 
-![系统交互初稿](assets/mvp-sequence.drawio.png)
+![系统交互初稿](../../plans/assets/mvp-sequence.drawio.png)
 
 ## 具体玩法
 
