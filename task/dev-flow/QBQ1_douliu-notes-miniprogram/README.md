@@ -6,7 +6,7 @@
 
 ## 范围
 
-- 主要业务仓：`business-repo/uni-superone`（通用 uni-app 前端，包含微信小程序目标端）。
+- 主要业务仓：`business-repo/uni-gnotes`（通用 uni-app 前端，包含微信小程序目标端）。
 - 如需求涉及服务端能力或共享协议，按实际影响联动 `business-repo/backend-superone` 与 `business-repo/frontend-contracts`。
 - 当前需求：执行清单时可逐项选择“跳过”，并在执行记录中保留逐项状态；跳过项不计入完成进度。
 - 方案：[检查清单显式跳过选项](plans/检查清单显式跳过选项.md)。
