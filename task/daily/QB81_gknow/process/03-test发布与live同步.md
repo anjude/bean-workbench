@@ -25,7 +25,7 @@
 
 ## live 建表与同步
 
-- 用户确认后，在 live schema `weiyi_superone_db` 执行后端迁移文件 [gknow_story.sql](../../../business-repo/backend-superone/scripts/migration/sql/gknow_story.sql)，成功创建 `gknow_story_tab`。该 DDL 只新增空表。
+- 用户确认后，在 live schema `weiyi_superone_db` 执行后端迁移文件 [gknow_story.sql](../../../../business-repo/backend-superone/scripts/migration/sql/gknow_story.sql)，成功创建 `gknow_story_tab`。该 DDL 只新增空表。
 - `gknow_assessment_tab` 原已存在且为空；副本表新建后也为空。使用后端迁移包配置的 test/live 数据库连接，在同一 live 事务内从 test 两表复制全部记录；拒绝覆盖非空 live 表，插入前核实 test 正好有 3 条测试、8 条副本且全部已发布。
 - 回读 live 并与 test 对照：测试 3 条、副本 8 条；所有状态为已发布；key、类型、标题、简介、封面、排序、版本、创建/更新者及配置内容一致。副本 `content_json` 原文一致，测试配置按模型解析后字段一致。
 - API 检查：当前本地管理员 JWT 可用于 test，但 live API 返回签名无效；本次同步通过已授权的后端数据库迁移连接完成，没有把 test JWT 用作 live 身份凭证。

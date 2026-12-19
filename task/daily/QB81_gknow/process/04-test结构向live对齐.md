@@ -11,7 +11,7 @@
 
 ## 执行与验证
 
-- 按用户确认，以 live 为准在 test 库 `weiyi_superone_db_test` 执行 [20261109_align_test_schema_to_live.sql](../../../business-repo/backend-superone/scripts/migration/sql/20261109_align_test_schema_to_live.sql)。
+- 按用户确认，以 live 为准在 test 库 `weiyi_superone_db_test` 执行 `20261109_align_test_schema_to_live.sql`（当时的迁移文件，当前仓库未保留）。
 - `recent_task_tab`：将 `deadline`、`top` 列顺序调整为与 live 一致。
 - `system_tab`：添加 live 已有的 `idx_type(type)`。
 - `topic_log_tab`：将 `topic_type` 列移到 live 顺序，并删除冗余的 `idx_topic_log_tab_topic_id(topic_id)`。

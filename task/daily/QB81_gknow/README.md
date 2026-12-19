@@ -6,12 +6,18 @@
 
 ## 范围
 
-- 业务仓：[uni-gknow](../../../business-repo/uni-gknow/README.md)；产品定位、角色和品牌资料见[产品文档](../../../business-repo/uni-gknow/docs/README.md)。
+- 业务仓：[uni-chill-goose](../../../business-repo/uni-chill-goose/README.md)；产品定位、角色和品牌资料见[产品文档](../../../business-repo/uni-chill-goose/docs/README.md)。
 - 小型连续改动在本任务推进，按需使用 `dev-flow`。有独立目标和验收标准的事项进入专项任务，方案和过程留在各自目录。
 
 ## 当前状态与待办
 
+- 2026-12-12：功能与 UI 的整体重构另见 [QCC1 产品重构专项](../../dev-flow/QCC1_gknow-redesign/README.md)。
 - 2026-12-13：新增 [QCD2 用户管理专项](../../dev-flow/QCD2_gknow-user-management/README.md)。
+
+- 2026-12-07：本次产品方向及 FIRE 探索记录见[产品方向与入口讨论](../../../business-repo/uni-chill-goose/docs/产品方向与入口讨论.md)；FIRE 是否成为核心主题仍待决定。
+- 2026-12-07：确认保留「鹅懂个啥」名称，定位调整为都市白领的生活社交指南，愿景及内容方向见[产品定位](../../../business-repo/uni-chill-goose/docs/产品定位.md)；具体内容和入口规划待讨论。
+- 2026-12-07：探索页新增双人互动入口，收纳鹅眼看我和默契大作战；类型检查和微信构建通过，待微信端验收。详见[双人互动入口记录](process/09-探索页双人互动入口.md)。
+- 2026-12-07：首页副本入口合并为「人生副本」，目录增加全部、人生、理财、恋爱分类；类型检查和微信构建通过，待微信端验收。详见[副本入口合并](process/08-副本入口合并.md)。
 - 2026-11-22：配置化测试页已将情境、题干、选项及答题操作整理为一张居中卡片；卡片设最小高度与可用区域内的最大高度，上方情境超出高度时独立滚动，下方题干和选项固定显示，数据结构和答题逻辑未改。微信端布局与构建检查待验收，详见[测试情境内容布局记录](process/07-测试情境内容布局.md)。
 - 2026-11-08：已实现并推送功能埋点首版。test 库已建表，本地接口已连接真实 test MySQL 验证；共享契约已发布，小程序子模块已固定到新契约。待将后端 `dev` 推进到 `test` 并部署，再用微信体验版对账。
 - 2026-11-09：5 个理财副本 test 草稿的目录封面已统一为外层「理财副本」Logo，版本 3，仍未发布；微信体验版显示待确认。
@@ -23,7 +29,7 @@
 
 ## 方案
 
-- 测试、副本内容与素材维护见[鹅懂个啥内容维护](../QBF1_gknow-content-maintenance/README.md)，项目内备份入口为 [内容备份](../../../business-repo/uni-gknow/docs/content/README.md)。
+- 测试、副本内容与素材维护见[鹅懂个啥内容维护](../QBF1_gknow-content-maintenance/README.md)，项目内备份入口为 [内容备份](../../../business-repo/uni-chill-goose/docs/content/README.md)。
 - [功能埋点](plans/功能埋点.md)：gknow 的事件口径、共用上报接口和事件表，以及按项目和业务查询与验收的方式。
 
 ## 关联专项

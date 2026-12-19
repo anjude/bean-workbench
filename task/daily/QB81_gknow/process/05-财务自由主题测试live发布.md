@@ -4,7 +4,7 @@
 - 关联 beannote 主题：`task/beannote/topics/QAO2_你需要多少钱才能财富自由/`
 - 测试 key：`financial-freedom-tradeoffs`
 - 标题：为了财务自由，你把什么留到以后？
-- 内容文件：`business-repo/uni-gknow/docs/content/assessments/financial-freedom-tradeoffs/content/assessment.json`
+- 内容文件：`business-repo/uni-chill-goose/docs/content/assessments/financial-freedom-tradeoffs/content/assessment.json`
 
 ## 内容
 
