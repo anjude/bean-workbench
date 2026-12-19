@@ -98,7 +98,7 @@
 
 #### 涉及仓库
 
-- `business-repo/uni-gknow`：新增管理员内容生成页面与本地绘图逻辑；扩展现有设置页入口。
+- `business-repo/uni-chill-goose`：新增管理员内容生成页面与本地绘图逻辑；扩展现有设置页入口。
 - 工作台任务方案记录：本节；阶段过程记录与待确认 handoff。
 
 #### 涉及库表、接口、契约
@@ -111,13 +111,13 @@
 
 #### 前端文件级落点（确认方案后实施）
 
-- `business-repo/uni-gknow/src/pages/settings/index.vue`：在现有 `store.isAdmin` 管理员区增加内容生产入口。
-- `business-repo/uni-gknow/src/pages.json`：注册 `pages/admin/sticker-studio/index` 路由。
-- `business-repo/uni-gknow/src/pages/admin/sticker-studio/index.vue`：表单、预览、无权限回退和生成/导出操作。
-- `business-repo/uni-gknow/src/composables/useStickerStudio.ts`：表单状态、图片选择、字段校验、画布绘制、图片导出与贴图能力调用。
-- `business-repo/uni-gknow/src/data/stickerStudio.ts`：品牌素材选项、字段限制、首版示例内容和输出版式配置；不放真实用户内容。
-- `business-repo/uni-gknow/src/styles/06-pages/_sticker-studio.scss`：编辑与预览页面样式，并在 `src/styles/index.scss` 注册。
-- `business-repo/uni-gknow/src/static/brand/`：如现有品牌图不足，新增经确认的运营角色素材；图片版权与来源需明确。
+- `business-repo/uni-chill-goose/src/pages/settings/index.vue`：在现有 `store.isAdmin` 管理员区增加内容生产入口。
+- `business-repo/uni-chill-goose/src/pages.json`：注册 `pages/admin/sticker-studio/index` 路由。
+- `business-repo/uni-chill-goose/src/pages/admin/sticker-studio/index.vue`：表单、预览、无权限回退和生成/导出操作。
+- `business-repo/uni-chill-goose/src/composables/useStickerStudio.ts`：表单状态、图片选择、字段校验、画布绘制、图片导出与贴图能力调用。
+- `business-repo/uni-chill-goose/src/data/stickerStudio.ts`：品牌素材选项、字段限制、首版示例内容和输出版式配置；不放真实用户内容。
+- `business-repo/uni-chill-goose/src/styles/06-pages/_sticker-studio.scss`：编辑与预览页面样式，并在 `src/styles/index.scss` 注册。
+- `business-repo/uni-chill-goose/src/static/brand/`：如现有品牌图不足，新增经确认的运营角色素材；图片版权与来源需明确。
 
 ### 内容与品牌规范
 
