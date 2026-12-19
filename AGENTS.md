@@ -55,7 +55,7 @@ tools-{能力后缀}                             新增的可独立调用工具�
 ## 实践规则
 
 - `dev-flow` 只由 `dev-flow` 作为入口触发；各阶段具体规则按改动范围从 `references/` 读取。
-- 工具 skill 只承载可独立触发的能力，如仓库上下文、只读数据库查询、SVG 资产制作、产品视频；后端/前端实现与整体验收均属于开发流程 references。
+- 工具 skill 只承载可独立触发的能力，如仓库上下文、只读数据库查询、SVG 资产制作和 SRT 白板动画；一般影片制作使用平台适配 Skill `lemo-opuscar`；后端/前端实现与整体验收均属于开发流程 references。
 - 阶段 references 的拆分以按需加载为准，不要求阶段一一对应一个文件；同一连续能力应放在一起，便于一次读取后执行。
 - `dev-flow` 族群应保持入口、细则、工具边界清楚；不得在 `wb-router` 或其他活跃路由文档中继续派发已删除的阶段 skill。
 
@@ -66,11 +66,31 @@ tools-{能力后缀}                             新增的可独立调用工具�
 | Skill | 职责 |
 | --- | --- |
 | [tools-image-upload](.agents/skills/tools-image-upload/SKILL.md) | 通过后端上传本地图片并获取 HTTPS URL，按用途核验目标端访问 |
-| [tools-content-maintenance](.agents/skills/tools-content-maintenance/SKILL.md) | 鹅懂个啥测试、副本内容与素材维护，项目内备份、预览及按授权更新 |
+| [tools-content-maintenance](.agents/skills/tools-content-maintenance/SKILL.md) | 鹅懂个啥每日一问题库、测试、副本内容与素材维护，项目内备份、预览及按授权更新 |
 | [tools-backend-auth](.agents/skills/tools-backend-auth/SKILL.md) | 按授权读取 backend-superone 环境配置，短时签发 JWT 并安全调用 test/live API |
 | [tools-ima](.agents/skills/tools-ima/SKILL.md) | 管理 IMA 笔记和知识库；凭证从本机环境变量或权限受限的配置文件读取 |
+| [tools-wechat-article-reader](.agents/skills/tools-wechat-article-reader/SKILL.md) | 读取公众号文章及正文图片；直读失败时可按授权使用得到大脑剪藏 |
 | [tools-weixin-docs](.agents/skills/tools-weixin-docs/SKILL.md) | 只读检索微信官方开发文档与 FAQ，回答附官方链接 |
-| [tools-srt-whiteboard-animation](.agents/skills/tools-srt-whiteboard-animation/SKILL.md) | 将 SRT 按叙事顺序转为白板动画 MP4；按需使用本机 TTS、同步字幕和音画合成 |
+| [tools-music-generation](.agents/skills/tools-music-generation/SKILL.md) | 本机生成歌曲、说唱和背景音乐 |
+| [tools-personal-todos](.agents/skills/tools-personal-todos/SKILL.md) | 管理本机个人待办并生成每日计划 |
+| [tools-srt-whiteboard-animation](.agents/skills/tools-srt-whiteboard-animation/SKILL.md) | 将 SRT 字幕制作成白板动画 MP4；按需加入旁白和同步字幕 |
+| [tools-whiteboard-illustration](.agents/skills/tools-whiteboard-illustration/SKILL.md) | 生成暖米黄纸底的白板风格封面与插图，并提供动画共用的视觉规范 |
+| [tools-editable-diagrams](.agents/skills/tools-editable-diagrams/SKILL.md) | 创建、修改、检查和导出可编辑 draw.io 图，技术方案按既有模板绘制 |
+| [tools-article-illustration](.agents/skills/tools-article-illustration/SKILL.md) | 按需选择画风、制作文章图解与生图提示词，beannote 默认白板规范优先 |
+| [tools-html-document](.agents/skills/tools-html-document/SKILL.md) | 编写和离线检查正式评审 HTML，提供通用与技术方案模板 |
+
+### 平台开发适配
+
+| Skill | 职责 |
+| --- | --- |
+| [utools-plugin-dev](.agents/skills/utools-plugin-dev/SKILL.md) | 按 uTools 官方文档开发和维护插件应用；保留官方要求的 Skill 名称 |
+| [utools-plugin-selfcheck](.agents/skills/utools-plugin-selfcheck/SKILL.md) | uTools 插件上架前的只读审核检查；平台适配能力保留平台名称 |
+
+### 视频制作
+
+| Skill | 职责 |
+| --- | --- |
+| [lemo-opuscar](.agents/skills/lemo-opuscar/SKILL.md) | 使用 Lemo-Opuscar 风格库制作代码绘制的短片、讲解片、动画或宣传片；上游文档与渲染依赖按需获取 |
 
 ### dev-flow 开发流程
 
@@ -94,7 +114,7 @@ tools-{能力后缀}                             新增的可独立调用工具�
 | `dev-flow-tools-repo` | 多仓目录约定、技术栈、构建命令、分支推进与部署 |
 | `dev-flow-tools-db-query` | 只读数据库排查与结构验证 |
 | `dev-flow-tools-svg-assets` | SVG 图标与空状态资产制作 |
-| `dev-flow-tools-product-video` | 软件产品介绍、功能样片与版本更新宣传片制作 |
+| [dev-flow-tools-ui-design](.agents/skills/dev-flow-tools-ui-design/SKILL.md) | 产品界面的视觉方向、交互预览、设计衔接与目标端验收 |
 
 ### bn 内容生产
 
@@ -103,7 +123,7 @@ tools-{能力后缀}                             新增的可独立调用工具�
 | skill | 职责 |
 | --- | --- |
 | `bn-tools-edit-flow` | 主题建档、按用户要求辅助编辑、事实与计算核对、长期写作规则维护；不预设内容骨架 |
-| `bn-tools-format-flow` | Markdown/blocks → 微信 HTML、预览、本地检查与封面处理 |
+| `bn-tools-format-flow` | 公众号 HTML、预览与封面处理；小红书逐页图文排版和导出 |
 | `bn-tools-publish-flow` | 素材上传 → 草稿箱 → 按授权发布 → 状态查询与回执 |
 
 两代内容 skill（2026-09-14 一代 8 个、2026-09-24 二代 2 个骨架）都停在同一类问题上：skill 一写细就变成流程，一变成流程 agent 就开始替用户做取舍（归类、排优先级、挑反转、替大纲定结构）。内容线的质量判定权在用户手上，这一点用 skill 框不住。
@@ -156,6 +176,8 @@ tools-{能力后缀}                             新增的可独立调用工具�
 
 ## 工作台入口
 
+以 `#` 开头的工作台命令统一按 [命令清单与路由规则](.agents/commands/README.md) 识别，命中后由对应 Skill 执行。
+
 - [工作台说明](README.md)
 - [工作台介绍](docs/workspace.md)
 - [自进化机制](AGENTS.md#自进化触发条件)
@@ -170,20 +192,27 @@ tools-{能力后缀}                             新增的可独立调用工具�
 3. 工作台用于沉淀个人 `skill`、知识库、任务记录和脚本，并承担业务仓之间的全局路由、上下文聚合和跨仓编排职责。
 4. 完成业务需求后，如果出现可复用经验、反复问题或意图识别失败，应反向优化工作台的 `skill`、知识库或脚本。
 5. 新增或接入业务子仓时，必须先做工作台级整体检查：同步更新 `business-repo/` 索引、路由规则、相关 `skill`、任务登记和知识库入口；必要时补充专属工作流或沉淀记录，不能只加子模块不改工作台引用。
-6. 用户明确说「新建任务 / 创建任务目录」时，必须新建任务目录，不得因主题相似或上下文连续而改为复用；检查最近任务和 `task/registry.md` 用于分配唯一编号、确定路由和避免路径冲突。用户说「进入 / 继续已有任务」时，才查找并复用已有目录。未明确要求新建或进入时，按当前上下文延续；只有目录归属与范围无法合理判断时才询问。明确的新建要求即视为已确认，不重复询问。
+6. 明确要求新建任务时新建，要求进入或继续已有任务时复用；任务定位、会话绑定和其他情况按 [wb-handoff](.agents/skills/wb-handoff/SKILL.md#一定位任务目录) 执行。
+
+## 用户等结果时的任务跟进
+
+- 用户正在等结果的本机任务，由协调方复用指定的原任务会话，目标每 3–5 分钟复查一次；长耗时且用户没有在等时，按实际进展调整。
+- 复查要看实际产物或执行证据。会话停了先查原因，在已授权范围内能恢复就及时推进；遇到审批或其他必须由用户处理的阻塞，只报具体步骤，不重复建会话或催同一事项。
+- 实质性进展、需用户处理的阻塞和验收结论主动发到聊天；无变化不刷屏。完成或明确等待用户后，停止短间隔复查。
 
 ## 设计方案存放
 
-- 专项和日常任务的设计方案统一放在任务目录 `plans/` 下的独立文档中，任务 README 维护目标、状态、待办和方案索引。已有方案按需迁移。
+- 新写的正式需求分析、PRD 审查、技术方案、架构/业务分析、测试设计与复盘等供人阅读评审的文档，默认放在任务 `plans/` 下，使用原生单文件 HTML；README、handoff、process、AGENTS、Skill 和规则文档继续使用 Markdown。只对新文档生效，旧 Markdown 不迁移。工作台 HTML 文档规则及模板见 `dev-flow/references/00-plan/solution-template.md`。
 - 开发方案交付前的完整检查清单必须由子 Agent 独立执行；主 Agent 提供材料、修正问题并核验结论，不把清单检查交给用户。
 
 ## 定时任务
 
-- 以后创建每次执行都新开 Codex 聊天的定时任务时，在任务指令中要求每次执行完成后固定（pin）当次新开的聊天。
+- 定时任务指令只指定要触发的 Skill 和入口。执行步骤、数据来源、输出格式和权限边界统一在 Skill 中维护。
+- 每次执行都新开 Codex 聊天的定时任务，由对应 Skill 规定完成后置顶当次会话并核验结果。
 
 ## 面向读者的写作
 
-- 默认用通俗中文回答，先说结论和要做的事；必要的专业词第一次出现时顺手解释。用户追问或明确要求深入时，再补充背景、原理和细节。保持内容准确，不把复杂问题讲得失真。
+- 默认用 ELI5 的方式和用户交流，用通俗中文先说结论和要做的事；必要的专业词第一次出现时顺手解释。用户要求深入时，再补充背景、原理和细节。保持内容准确，不把复杂问题讲得失真。
 - 回答以现有证据和用户明确给出的分析前提为依据；允许在这些范围内作合理推论，并先直接给出当前可确认的判断。推论要用「根据当前配置」「在模型按规则执行的前提下」等必要定语标明依据，不把推论写成已观测事实。只说明会实质改变结论的证据缺口或不确定性，不罗列无关假设；关键前提不清且无法合理确定时，向用户求证。
 - 分析、评审和复盘遇到会改变结论的关键前提时，先核对能自行查证的信息。涉及用户的意图、接受条件或判断依据，现有上下文无法确认时，直接问用户。需要交互确认时优先用弹窗问题框，每个问题对应一个具体决定或判断条件，例如「SOXX 跌到 120，你还愿意按 140 接股并持有 200 股吗？」。收到回答后继续完成判断；仍缺信息时，明确说明在什么条件下结论成立、条件不成立时结论如何变化。不能只列「待核」就结束。
 - 先回答读者最关心的问题，再按理解顺序展开背景、原因、动作与影响；标题尽量表达结论或读者的问题。
@@ -267,3 +296,7 @@ ln -s /Users/bean/workspace/bean-workbench/.agents ~/.agents
 - `task/registry.md` 能反映热任务和路由提示。
 - 工作台结构能通过 `make check`（macOS 下直接可跑）。
 - 新增业务经验能落到知识库、skill（含 `references/`）或脚本中的合适位置。
+
+## pstack 子 Agent 模型
+
+pstack 调用的所有子 Agent 默认使用 GPT-6.1 Terra（`gpt-6.1-terra`），推理程度为中等（`medium`）。仅适用于 pstack 子 Agent，主会话模型和推理设置保持不变。

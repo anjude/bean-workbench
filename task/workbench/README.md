@@ -28,9 +28,9 @@
 
 ## Codex 会话续接钩子
 
-- 主会话 `PostModelRequest` 检查当次输入 token 与模型窗口，达到 90% 时后台用 `thread/start` 创建空白新会话，不继承旧对话；旧会话继续回答。用量或窗口缺失时跳过，单次请求跨过阈值时可能先压缩。
+- 自动续接已停用：`~/.codex/hooks.json` 中不再注册 `PostModelRequest`。以下规则保留作手动续接说明；若未来重新启用自动续接，需重新登记 hook 并验证应用信任状态。
 - 新会话唯一启动消息只包含来源会话 ID。先读来源会话的实际对话并继续尚未完成的用户目标；只有上下文不足时才查 handoff 补充任务状态，不向用户播报后台读取、置顶或导航过程。经验记录见 `process/07-续接状态核验与如实回报.md`。
-- hook 创建新会话后会先自动置顶并核验，再注入来源 ID 启动首轮；接手侧仍按续接规则复核置顶并打开，保留脚本生成的会话名。只有后台操作失败、无法核实且与用户目标有关时才简短说明。按已授权记录处理特定自动化迁移。
+- 手动创建续接会话时，新会话需置顶并核验，再注入来源 ID 启动首轮；接手侧仍按续接规则复核置顶并打开，保留脚本生成的会话名。只有后台操作失败、无法核实且与用户目标有关时才简短说明。按已授权记录处理特定自动化迁移。
 - 续接标题中的任务目录名保留规范格式，如 `QA92_gknow-daily-续接-02`；脚本会修复旧会话标题中被省略的日期分隔下划线。
 - 用户说「切新会话」时，先更新 handoff，再用 `script/codex-hooks/continue-session.py --manual` 触发同一流程；重复触发复用已创建的子会话。
 - 脚本不代写 handoff；过程与验证见 `process/03-Codex压缩分支钩子.md`，执行规则见 `.agents/skills/wb-handoff/references/session-continuation.md`。
@@ -91,3 +91,17 @@
 ## 默认通俗表达
 
 Codex 默认用通俗中文先说结论和动作，必要时顺手解释专业词；用户追问或要求深入时再展开背景与原理。规则写入工作台 `AGENTS.md`，过程见 `process/25-默认通俗表达.md`。
+
+## 视频制作 Skill 收敛
+
+工作台当前由 `lemo-opuscar` 负责一般影片制作，`tools-srt-whiteboard-animation` 保留 SRT 白板动画专用流程；仅旧产品视频 Skill 从活跃目录与路由中撤下。设计方案见 [Lemo 视频 Skill 统一方案](plans/2026-11-29-lemo-video-skill.md)，执行与验收见 [Lemo 视频制作 Skill 收敛记录](process/27-视频制作Skill收敛至Lemo.md)。归档样片仍依赖的产品视频上游源码保留作历史复现。
+
+## 个人待办与每日计划
+
+使用 `tools-personal-todos` 处理 `#todo`、`#done`、`#capture` 和 `#` 帮助。待办保存在本机私有 SQLite，计划读取 BN 热任务与交接，每天上海时间 09:55 生成供阅读的计划。实现与验收见 [个人待办记录](process/29-个人待办与每日计划.md)。
+
+## 新写正式评审文档使用 HTML
+
+需求分析、PRD 审查、技术方案、架构/业务分析、测试设计和复盘等正式人读文档，新写时默认使用原生单文件 HTML；README、handoff、process、AGENTS、Skill 和规则文档继续用 Markdown，已有 Markdown 不迁移。由 [`tools-html-document`](../../.agents/skills/tools-html-document/SKILL.md) 统一提供模板与离线检查；本次取舍和验收见 [过程记录](process/30-正式评审文档HTML规则.md)。
+
+新技术方案默认使用居中正文加左侧固定目录的 HTML，理解和评审材料按需紧跟相关正文；窄屏目录在正文前，打印时隐藏目录。已交付文档不迁移。其他新评审文档仍使用通用 HTML 模板。技术方案模板见 Skill 文档，检查命令见 Skill 的离线检查章节。

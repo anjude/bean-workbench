@@ -20,31 +20,11 @@ description_en: China Galaxy Securities Xingyao on-exchange ETF dollar-cost aver
 - **真实年化**：IRR（定期）/ XIRR（不定期），资金加权计算
 - **报告输出**：Jinja2模板 + ECharts亮色主题HTML报告
 
-## 前置条件 - 安装库，设置 AmazingData 账号环境变量
+## 环境与凭证
 
-使用本技能前，安装python运行环境(推荐python3.8/3.9/3.10/3.11/3.12/3.13环境)，并安装AmazingData依赖包。
-从https://gitee.com/cgs2026/xysz clone整个项目，再用xysz_tools下的wheel文件安装tgw和AmazingData。
-```bash
-pip install tgw>=1.0.8.7
-pip install AmazingData>=1.1.4
-pip install jinja2
-```
+按 [星耀专项工具环境](../tools-xingyao-api/references/专项工具环境.md) 准备依赖和本次进程凭证；保留本工具下述模式与附加依赖。
 
-使用本技能前，用户必须先设置以下环境变量（AmazingData 登录信息）：
-
-```bash
-# Windows CMD
-set AD_USERNAME=your_username
-set AD_PASSWORD=your_password
-set AD_HOST=server_ip
-set AD_PORT=port
-
-# Windows PowerShell
-$env:AD_USERNAME="your_username"
-$env:AD_PASSWORD="your_password"
-$env:AD_HOST="server_ip"
-$env:AD_PORT="port"
-```
+生成报告需要 `jinja2`。
 
 ## 使用方法
 

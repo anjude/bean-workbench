@@ -1,6 +1,6 @@
 # 第三方视频制作能力来源
 
-`product-video/` 保存 [guizang-product-video-skill](https://github.com/op7418/guizang-product-video-skill) 的完整源码快照，供工作台 `dev-flow-tools-product-video` 调用；未在此目录做功能修改。为遵守工作台中文文档约定，仅将 `assets/starter/src/adapters/README.md` 的五行英文说明译成中文。
+`product-video/` 保存 [guizang-product-video-skill](https://github.com/op7418/guizang-product-video-skill) 的完整源码快照，仅供归档样片 `task/archive/dev-flow/QAF1_gknow-product-video/` 复现；对应的活跃 Skill 已由 `lemo-opuscar` 替代。未在此目录做功能修改。为遵守工作台中文文档约定，仅将 `assets/starter/src/adapters/README.md` 的五行英文说明译成中文。
 
 | 项目 | 记录 |
 | --- | --- |

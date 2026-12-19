@@ -1,12 +1,14 @@
 # 鹅懂个啥产品功能地图与组织建议
 
+> 2026-12-07 更新：用户已确认产品定位调整为「都市白领的生活社交指南」，愿景为「让都市白领的生活和社交更轻松、更有趣」。本文保留原功能盘点和当时的组织建议；后续内容和入口规划以[产品定位](../../business-repo/uni-chill-goose/docs/产品定位.md)为准。
+
 ## 摘要
 
 记录鹅懂个啥截至 2026-11-01 的正式功能版图、用户体验主线、组织结构判断和后续候选方向，为新功能立项提供共同参照。当前建议保留「探索 / 小游戏 / 实用工具」三类主入口，优先梳理目录标签与内容层级，不做推倒重来的信息架构重构。
 
 ## 适用范围
 
-- 业务仓：`business-repo/uni-gknow`。
+- 业务仓：`business-repo/uni-chill-goose`。
 - 适用于产品方向讨论、功能归类、首页目录扩充和后续专项方案。
 - 本文是盘点与建议，不代表候选功能已经立项；涉及产品承诺、平台类目或真实心理/理财结论时，仍需专项论证。
 
@@ -94,8 +96,8 @@
 
 ## 来源
 
-- 产品长期事实：[uni-gknow 产品定位](../../business-repo/uni-gknow/docs/产品定位.md)、[鹅懂个啥产品文档索引](../../business-repo/uni-gknow/docs/README.md)。
-- 当前入口与功能：[项目目录数据](../../business-repo/uni-gknow/src/data/projectCatalog.ts)、[性格盲盒目录](../../business-repo/uni-gknow/src/data/personalityBoxCatalog.ts)、[人生副本剧本目录](../../business-repo/uni-gknow/src/data/lifeCopyCatalog.ts)、[恋爱副本剧本目录](../../business-repo/uni-gknow/src/data/loveCopyCatalog.ts)。
+- 产品长期事实：[uni-chill-goose 产品定位](../../business-repo/uni-chill-goose/docs/产品定位.md)、[鹅懂个啥产品文档索引](../../business-repo/uni-chill-goose/docs/README.md)。
+- 当前入口与功能：[项目目录数据](../../business-repo/uni-chill-goose/src/data/projectCatalog.ts)、[性格盲盒目录](../../business-repo/uni-chill-goose/src/data/personalityBoxCatalog.ts)、[人生副本剧本目录](../../business-repo/uni-chill-goose/src/data/lifeCopyCatalog.ts)、[恋爱副本剧本目录](../../business-repo/uni-chill-goose/src/data/loveCopyCatalog.ts)。
 - 当前用户实测范围与能力盘点：[功能闭环自检](../../task/archive/dev-flow/QA92_gknow-daily/plans/功能闭环自检-20261031.md)。
 - 本轮产品讨论及上下文：[鹅懂个啥日常开发任务](../../task/archive/dev-flow/QA92_gknow-daily/README.md)。
 

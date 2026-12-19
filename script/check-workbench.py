@@ -30,6 +30,8 @@ REQUIRED_FILES = [
     "task/registry.md",
     "task/daily/README.md",
     "task/archive/workbench/Q6E3_workbench-init/README.md",
+    ".agents/skills/tools-editable-diagrams/SKILL.md",
+    ".agents/skills/tools-article-illustration/SKILL.md",
     ".agents/skills/wb-router/SKILL.md",
     ".agents/skills/wb-router/references/business-request-loop.md",
     ".agents/skills/wb-router/references/business-generation-checklist.md",
@@ -43,29 +45,39 @@ REQUIRED_FILES = [
     "script/codex-hooks/continue-session.py",
     ".agents/skills/wb-handoff/references/process-template.md",
     ".agents/skills/dev-flow/SKILL.md",
+    ".agents/skills/tools-html-document/SKILL.md",
+    ".agents/skills/dev-flow-tools-ui-design/SKILL.md",
+    ".agents/skills/dev-flow-tools-ui-design/references/visual-direction.md",
+    ".agents/skills/dev-flow-tools-ui-design/references/review.md",
+    ".agents/skills/dev-flow-tools-ui-design/references/html-preview.md",
+    ".agents/skills/tools-html-document/scripts/check_html_document.py",
+    ".agents/skills/tools-html-document/assets/review-document.html",
+    ".agents/skills/tools-html-document/assets/technical-solution.html",
     ".agents/skills/dev-flow/references/README.md",
     ".agents/skills/dev-flow/references/00-plan/requirements.md",
     ".agents/skills/dev-flow/references/00-plan/design.md",
     ".agents/skills/dev-flow/references/00-plan/solution-template.md",
+    ".agents/skills/dev-flow/references/00-plan/review-document.html",
     ".agents/skills/dev-flow/references/00-plan/solution-example.md",
     ".agents/skills/dev-flow/references/00-plan/code-design.md",
     ".agents/skills/dev-flow/references/01-backend/development.md",
     ".agents/skills/dev-flow/references/01-backend/field-design-norms.md",
     ".agents/skills/dev-flow/references/02-frontend/development.md",
-    ".agents/skills/dev-flow/references/02-frontend/ui-ux-handbook.md",
+    ".agents/skills/dev-flow-tools-ui-design/references/ui-ux-handbook.md",
     ".agents/skills/dev-flow/references/02-frontend/css-variables.css",
     ".agents/skills/dev-flow/references/02-frontend/animations.css",
     ".agents/skills/dev-flow/references/03-delivery/verification-and-delivery.md",
     ".agents/skills/wb-handoff/references/process-template.md",
     ".agents/skills/dev-flow-tools-db-query/SKILL.md",
     ".agents/skills/dev-flow-tools-repo/SKILL.md",
-    ".agents/skills/dev-flow-tools-product-video/SKILL.md",
     ".agents/skills/dev-flow-tools-svg-assets/SKILL.md",
     ".agents/skills/bn-tools-edit-flow/references/article-modules.md",
     ".agents/skills/bn-tools-edit-flow/references/writing-rules.md",
     ".agents/skills/bn-tools-edit-flow/SKILL.md",
     ".agents/skills/bn-tools-format-flow/SKILL.md",
     ".agents/skills/bn-tools-format-flow/scripts/formatter.py",
+    ".agents/skills/bn-tools-format-flow/scripts/xhs_workflow.py",
+    ".agents/skills/bn-tools-format-flow/references/xiaohongshu-cards.md",
     ".agents/skills/bn-tools-format-flow/scripts/seo_check.py",
     ".agents/skills/bn-tools-format-flow/scripts/image_enhance.py",
     ".agents/skills/bn-tools-format-flow/references/sensitive-words.json",
@@ -74,6 +86,7 @@ REQUIRED_FILES = [
     ".agents/skills/xhs-tools-content-research/SKILL.md",
     ".agents/skills/xhs-tools-content-research/references/tools.md",
     ".agents/skills/tools-superone/SKILL.md",
+    ".agents/skills/tools-whiteboard-illustration/SKILL.md",
     ".agents/skills/tools-srt-whiteboard-animation/SKILL.md",
     ".agents/skills/tools-srt-whiteboard-animation/SOURCE.md",
     ".agents/skills/tools-srt-whiteboard-animation/LICENSE",
@@ -85,7 +98,12 @@ REQUIRED_FILES = [
     ".agents/skills/tools-srt-whiteboard-animation/scripts/render_stream_whiteboard.py",
     ".agents/skills/tools-srt-whiteboard-animation/scripts/stream_render.py",
     ".agents/skills/tools-srt-whiteboard-animation/scripts/merge_scenes.py",
+    ".agents/skills/lemo-opuscar/SKILL.md",
+    ".agents/skills/lemo-opuscar/SOURCE.md",
+    ".agents/skills/lemo-opuscar/scripts/setup.sh",
+    ".agents/skills/lemo-opuscar/LICENSES/MIT.txt",
     ".agents/skills/superone-mcp-install/SKILL.md",
+    ".agents/skills/utools-plugin-dev/SKILL.md",
     ".agents/vendor/README.md",
     ".agents/vendor/product-video/SKILL.md",
     ".agents/vendor/product-video/LICENSE",
@@ -93,12 +111,12 @@ REQUIRED_FILES = [
     "business-repo/frontend-investment-platform/AGENTS.md",
     "business-repo/frontend-contracts/AGENTS.md",
     "business-repo/frontend-superone/AGENTS.md",
-    "business-repo/uni-superone/AGENTS.md",
+    "business-repo/uni-gnotes/AGENTS.md",
     "business-repo/uni-carbon-space/AGENTS.md",
-    "business-repo/uni-gknow/AGENTS.md",
+    "business-repo/uni-chill-goose/AGENTS.md",
     "business-repo/crazy-goose/AGENTS.md",
     "business-repo/utools-bean-option/AGENTS.md",
-    "business-repo/utools-superone/AGENTS.md",
+    "business-repo/utools-gnotes/AGENTS.md",
 ]
 
 SKILLS_DIR = ".agents/skills"
@@ -108,14 +126,14 @@ SKILL_NAME_RE = re.compile(
     r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*-(?:\d{4}|tools)-[a-z0-9]+(?:-[a-z0-9]+)*$"
 )
 
-# 例外：wb-* 使用语义名；dev-flow 和 Superone MCP 安装 skill 使用约定名称。
+# 例外：wb-* 使用语义名；dev-flow、Superone MCP 安装和 Lemo 平台适配 Skill 使用约定名称。
 WB_NAME_RE = re.compile(r"^wb-[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
 TOOLS_NAME_RE = re.compile(r"^tools-[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
 
 
 def match_skill_name(name: str) -> bool:
-    """固定例外及 wb-* 使用约定名称，其余族群遵循编号或工具命名。"""
-    if name in {"dev-flow", "superone-mcp-install"}:
+    """固定流程、平台适配例外及 wb-* 使用约定名称，其余族群遵循编号或工具命名。"""
+    if name in {"dev-flow", "superone-mcp-install", "lemo-opuscar", "utools-plugin-dev", "utools-plugin-selfcheck"}:
         return True
     if name.startswith("wb-"):
         return bool(WB_NAME_RE.match(name))
@@ -225,7 +243,9 @@ def check_markdown_links(root: Path):
             target = matched.group(1).strip()
             if target.startswith(("http://", "https://", "mailto:", "<")):
                 continue
-            if not (md_path.parent / target.split("#")[0]).resolve().exists():
+            target_path = (md_path.parent / target.split("#")[0]).resolve()
+            # GitHub 风格的相对 Markdown 链接可省略 `.md` 后缀。
+            if not target_path.exists() and not target_path.with_suffix(".md").exists():
                 problems.append(f"{rel_md} -> {target}")
     return problems
 

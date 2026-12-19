@@ -1,0 +1,32 @@
+[
+  {
+    "source": ".agents/skills/bn-tools-edit-flow/references/xiaohongshu.md",
+    "backup": "task/workbench/process/34-no-prose-backups/01.backup",
+    "sha256": "50bc35d7cec3e63108b1eca47e5ec3d798671f2e7bdb0b2828cfebf115182b18",
+    "bytes": 2293
+  },
+  {
+    "source": ".agents/skills/bn-tools-publish-flow/references/production-flow.md",
+    "backup": "task/workbench/process/34-no-prose-backups/02.backup",
+    "sha256": "5c8e87abb7dcc98553db729a5d530916ca2f19fa043606140fa4c1c5627f966d",
+    "bytes": 7753
+  },
+  {
+    "source": ".agents/skills/dev-flow/references/03-delivery/verification-and-delivery.md",
+    "backup": "task/workbench/process/34-no-prose-backups/03.backup",
+    "sha256": "a4c19fb62ac92f63a68b8ad9ba602b3d95e5a97c7aac2c4b47c52d691dfdfdfb",
+    "bytes": 9737
+  },
+  {
+    "source": ".agents/skills/tools-weixin-docs/references/workflows.md",
+    "backup": "task/workbench/process/34-no-prose-backups/04.backup",
+    "sha256": "751827f534648cd4688e3d7624a7bf09fe4db374e1e69322e3dbbbe6adda25b8",
+    "bytes": 11819
+  },
+  {
+    "source": ".agents/skills/tools-article-illustration/references/delivery.md",
+    "backup": "task/workbench/process/34-no-prose-backups/05.backup",
+    "sha256": "390b4f623ad794868cc526a5b7958f107d24886381e9c57cfc5f8be0ce32817f",
+    "bytes": 3072
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "commands": [
+    {"name": "#", "usage": "#", "description": "查看命令菜单", "example": "#", "handler": "menu"},
+    {"name": "#command", "usage": "#command [范围]", "description": "起草可复用命令", "example": "#command 最近的日报整理", "handler": "draft"},
+    {"name": "#todo", "usage": "#todo [内容]", "description": "记录或查看个人待办", "example": "#todo 明天核对资料", "handler": "skill", "skill": "tools-personal-todos", "action": "todo"},
+    {"name": "#capture", "usage": "#capture [范围]", "description": "收集当前会话明确要跟进的事项", "example": "#capture 刚才讨论的事项", "handler": "skill", "skill": "tools-personal-todos", "action": "capture"},
+    {"name": "#done", "usage": "#done 编号", "description": "归档个人待办", "example": "#done T3", "handler": "skill", "skill": "tools-personal-todos", "action": "done"},
+    {"name": "#enter", "usage": "#enter 任务", "description": "进入已有任务并绑定当前会话", "example": "#enter QBK1", "handler": "skill", "skill": "wb-handoff", "action": "enter"}
+  ]
+}

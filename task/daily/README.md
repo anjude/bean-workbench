@@ -40,3 +40,9 @@ task/daily/{任务编号}_{slug}/
 ```
 
 开发流程入口仍是 `.agents/skills/dev-flow/SKILL.md`。使用 daily 目录不改变开发阶段要求，只是让连续小改动共用长期上下文；独立专项的方案、验收与交付在其 dev-flow 目录收口。
+
+## 路由提示
+
+- 提到「豆流便签」维护、功能反馈、体验优化或缺陷：进入 `task/daily/QCI1_goose-notes-maintenance/README.md`，原维护记录见 `task/daily/QBT1_douliu-notes-maintenance/README.md`；检查清单执行页逐项跳过专项继续使用 `task/dev-flow/QBQ1_douliu-notes-miniprogram/README.md`。
+
+- 提到微信重点联系人名单、增删关注或按需查看：进入 `task/daily/QC31_wechat-contacts/README.md`。

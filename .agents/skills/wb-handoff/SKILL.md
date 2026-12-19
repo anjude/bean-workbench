@@ -1,6 +1,8 @@
 ---
 name: wb-handoff
 description: 当用户明确要求 handoff、交接、收工、记进度、下次继续、切新会话，或任务需要跨会话续接、中断交接时使用；也用于新建/绑定任务目录、会话任务绑定和提交前过程记录核对。开发阶段的常规 process 记录由 dev-flow 推进，按需参考本 skill 的过程记录模板。
+metadata:
+  command-actions: enter
 ---
 
 # 任务交接与过程记录
@@ -18,6 +20,8 @@ description: 当用户明确要求 handoff、交接、收工、记进度、下�
 一句话记法：**handoff 是「我从哪接着干」，process 是「这件事是怎么被想清楚的」。**
 
 ## 一、定位任务目录
+
+工作台命令 `#enter 任务` 由 `wb-router` 路由到本 Skill 的 `enter` 动作。将参数原文交给 `python3 .agents/skills/wb-handoff/scripts/resolve_task.py` 的标准输入，读取定位结果。定位器只查 BN 的 `task/`，并核对解析后的路径。唯一命中时按下方已有任务流程读取 README 和最新交接，调用当前会话标题工具并核对返回标题。多候选时列出路径请用户选择，未找到或越界时说明结果。缺参只提示用法。以上情况保留原绑定。进入后等待用户下一步，不新建或执行任务。
 
 新建独立任务使用 `task/{任务编号}_{主题}/`，新建长期日常任务使用 `task/daily/{任务编号}_{slug}/`；编号算法以工作台根目录 `AGENTS.md` 的「Git 提交规范」为准。先查当天已有任务并分配未使用的 36 进制序号。beannote 选题也使用同一编号算法，按 `task/beannote/README.md` 分配序号，不登记工作台任务。
 

@@ -46,7 +46,7 @@
 前端落点：
 
 - 页面与路由：`src/pages.json`、`src/pages/**/index.vue`
-- API 调用：`src/apis/*.ts`；共享 API 类型与枚举：项目接入的协议子仓目录（当前 uni-superone 为 `src/contracts`）
+- API 调用：`src/apis/*.ts`；共享 API 类型与枚举：项目接入的协议子仓目录（当前 uni-gnotes 为 `src/contracts`）
 - 状态：`src/stores/*.ts`、`src/composables/use*.ts`
 - 组件与样式：`src/components/cu-*.vue`、`src/components/business/*.vue`、`src/styles/index.css`
 

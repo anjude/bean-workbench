@@ -10,16 +10,17 @@
 ├── skills/               skill 实体，按族群规则命名（wb-* 和平台适配能力使用语义名）
 │   ├── dev-flow          开发流程唯一入口，细则在 references/
 │   ├── tools-*           新增的独立工具能力，如图片上传、SRT 白板动画
-│   ├── dev-flow-tools-*  仓库、数据库、SVG 与产品视频独立能力
+│   ├── dev-flow-tools-*  仓库、数据库与 SVG 独立能力
 │   ├── bn-tools-*        文章辅助编辑、排版与发布三个工具
 │   ├── xhs-tools-*       小红书公开内容研究与预发布准备工具
+│   ├── lemo-opuscar      Lemo-Opuscar 视频制作平台适配 Skill
 │   ├── superone-mcp-*    Superone MCP 客户端接入与业务操作能力
 │   ├── finance-tools-*   理财分析、分层日报与仓位目标记账
 │   └── wb-*              工作台基建（5 个，不编号）
 └── vendor/product-video/ 第三方视频制作能力的固定版本
 ```
 
-vendor/product-video/ 保存第三方视频 skill 的固定版本，来源、许可与更新方式见 [vendor/README.md](vendor/README.md)；工作台入口为 `skills/dev-flow-tools-product-video/`。
+`skills/lemo-opuscar/` 负责一般影片制作；`skills/tools-whiteboard-illustration/` 提供白板风格静态插图与共用视觉规范，`skills/tools-srt-whiteboard-animation/` 保留字幕驱动的白板动画专用流程。Lemo 上游风格库与渲染依赖在首次制作时按需拉取。`vendor/product-video/` 仅为归档样片保留的历史依赖，来源与许可见 [vendor/README.md](vendor/README.md)，不再作为活跃 Skill 调用。
 
 ## 其他项目怎么读到
 

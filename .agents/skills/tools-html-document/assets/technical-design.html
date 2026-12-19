@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="workbench-document" content="1">
+    <title>拆单后的运费分摊 · 技术方案示例</title>
+    <style>
+        *{box-sizing:border-box}
+        body{margin:0;background:white;color:#14253b;font:16px/1.75 system-ui,"PingFang SC",sans-serif;overflow-wrap:anywhere}
+        main{width:calc(100% - 40px);margin:36px auto 10vh;display:grid;grid-template-columns:1fr minmax(0,min(860px,calc(100% - 476px))) 1fr;column-gap:28px}
+        article{grid-column:2;min-width:0}
+        nav{grid-column:1;width:100%;max-width:210px;justify-self:start}
+        nav{position:sticky;top:32px;align-self:start;max-height:calc(100vh - 64px);overflow:auto;display:grid;gap:6px;padding-right:20px;border-right:1px solid #dce5ef;font-size:14px}
+        a,summary,small,h2 b,nav b{color:#215ec3}
+        a{text-underline-offset:4px}
+        nav a{padding:9px 12px;text-decoration:none;border-radius:6px;color:#536377}
+        nav a:hover,nav a[aria-current]{background:#edf4ff;color:#215ec3;font-weight:600}
+        header,section{scroll-margin-top:24px}
+        section{padding-top:20px;margin-top:27px;border-top:1px solid #dce5ef}
+        h1,h2,h3{margin:0 0 10px;line-height:1.4}
+        h1{font-size:clamp(28px,4vw,35px);margin-top:10px}
+        h2{font-size:21px}
+        h2 b{font:600 14px monospace;margin-right:14px}
+        p{margin:8px 0}
+        aside{margin-top:18px;background:#edf4ff;padding:16px 22px;border-radius:8px;font-size:15px}
+        aside h3{font-size:15px;margin:20px 0 6px}
+        aside h3:first-child{margin-top:0}
+        aside ul,aside ol{margin:0;padding-left:1.35em}
+        li+li{margin-top:5px}
+        table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+        td,th{padding:5px 3px;border-bottom:1px solid #cedbed;text-align:right}
+        td:first-child,th:first-child{text-align:left}
+        tbody tr:last-child{font-weight:bold}
+        figure{margin:1em 0}
+        img{max-width:100%;height:auto}
+        code{background:#edf4ff;padding:2px 4px}
+        pre{background:#202d35;color:#fff;border-radius:6px;padding:18px;font:14px/1.75 monospace;overflow:auto}
+        pre em{color:#97ddbf;font-style:normal}
+        summary{cursor:pointer}
+
+        @media(max-width:1180px){main{grid-template-columns:1fr minmax(0,calc(100% - 376px)) 1fr;column-gap:20px}nav{padding-right:8px}}
+        @media(max-width:960px){main{display:block;max-width:860px;margin-top:18px}nav{max-width:none;display:flex;flex-wrap:wrap;position:static;max-height:none;border:0;margin-bottom:22px}nav a{padding:4px}nav b{display:none}aside{padding:12px}}
+        @media print{nav{display:none}main{display:block;width:100%;margin:0}pre{white-space:pre-wrap}pre,pre em{color:black;background:white}tr,figure{break-inside:avoid}h2,h3{break-after:avoid}details::details-content{content-visibility:visible}}
+
+        #auto-refresh{position:fixed;bottom:10px;left:12px;z-index:2;background:#fff;color:#647184;border:0;border-radius:4px;padding:7px 8px;font:12px/1.5 system-ui,sans-serif;cursor:pointer}
+        #auto-refresh:hover,#auto-refresh:focus-visible{color:#174f9c;background:#edf4ff}
+        #auto-refresh:focus-visible{outline:2px solid #215ec3;outline-offset:2px}
+        @media screen and (min-width:961px){body:has(#auto-refresh:not([hidden])) nav{max-height:calc(100vh - 100px)}}
+        @media screen and (max-width:960px){body:has(#auto-refresh:not([hidden])){padding-bottom:56px}}
+        @media print{#auto-refresh{display:none}}
+    </style>
+</head>
+<body>
+<button hidden type="button" id="auto-refresh" aria-label="自动刷新" aria-pressed="true">自动刷新 · 开</button>
+<script>
+    ;(() => {
+        if (location.protocol !== 'file:') return
+        const probeKey = 'workbench-check'
+        const url = new URL(location.href)
+        const embedded = window !== window.top
+        if (embedded && (!url.searchParams.has(probeKey) || window.name !== 'workbench-local-check')) return
+        const toggle = document.getElementById('auto-refresh')
+        const key = 'workbenchRefresh'
+        const saved = history.state?.[key]
+        let enabled = saved?.enabled !== false
+        let timer, frame, timeout, baseline, printing = false
+        async function fingerprint() {
+            const copy = document.documentElement.cloneNode(true)
+            copy.querySelector('#auto-refresh').remove()
+            copy.querySelectorAll('nav a[aria-current]').forEach(a => a.removeAttribute('aria-current'))
+            const bytes = new TextEncoder().encode(copy.outerHTML)
+            const hash = await crypto.subtle.digest('SHA-256', bytes)
+            return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('')
+        }
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!document.getElementById('workbench-file-end')) return
+            try {
+                baseline = await fingerprint()
+                if (embedded) {
+                    parent.postMessage({type: probeKey, hash: baseline}, '*')
+                } else schedule()
+            } catch {
+                if (!embedded) unavailable()
+            }
+        }, {once:true})
+        if (embedded) return
+        function clearProbe() {
+            clearTimeout(timeout)
+            frame?.remove()
+            frame = null
+        }
+        function unavailable() {
+            clearProbe()
+            enabled = false
+            toggle.textContent = '自动检查不可用'
+            toggle.disabled = true
+        }
+        function checkFile() {
+            if (!enabled || document.hidden || printing || frame) return
+            const src = new URL(location.href)
+            src.hash = ''
+            src.searchParams.set(probeKey, String(Date.now()))
+            frame = document.createElement('iframe')
+            frame.hidden = true
+            frame.name = 'workbench-local-check'
+            frame.setAttribute('sandbox', 'allow-scripts')
+            frame.src = src.href
+            timeout = setTimeout(() => { clearProbe(); schedule() }, 5000)
+            document.body.append(frame)
+        }
+        window.addEventListener('message', event => {
+            if (!frame || event.source !== frame.contentWindow || event.data?.type !== probeKey ||
+                !/^[a-f0-9]{64}$/.test(event.data.hash)) return
+            clearProbe()
+            if (enabled && !document.hidden && !printing && event.data.hash !== baseline && save()) {
+                location.reload()
+            } else schedule()
+        })
+        function save() {
+            try {
+                history.replaceState({...history.state, [key]: {enabled, y: scrollY}}, '')
+                return true
+            } catch {
+                enabled = false
+                toggle.textContent = '自动刷新不可用'
+                toggle.disabled = true
+                return false
+            }
+        }
+        function renderToggle() {
+            toggle.setAttribute('aria-pressed', String(enabled))
+            toggle.textContent = enabled ? '自动刷新 · 开' : '自动刷新 · 关'
+            toggle.title = enabled ? '每秒检查，内容变化时刷新。点击关闭' : '点击开启每秒检查'
+        }
+        function schedule() {
+            clearTimeout(timer)
+            if (!enabled || document.hidden || printing) clearProbe()
+            else if (baseline && !frame) timer = setTimeout(checkFile, 1000)
+        }
+        renderToggle()
+        toggle.hidden = false
+        toggle.addEventListener('click', () => {
+            enabled = !enabled
+            renderToggle()
+            if (save()) schedule()
+        })
+        window.addEventListener('hashchange', () => { if (!enabled) save() })
+        document.addEventListener('visibilitychange', schedule)
+        window.addEventListener('beforeprint', () => { printing = true; schedule() })
+        window.addEventListener('afterprint', () => { printing = false; schedule() })
+        window.addEventListener('pageshow', () => {
+            if (saved && enabled) scrollTo(0, saved.y)
+            schedule()
+        })
+    })()
+</script>
+<main>
+    <nav aria-label="文档目录"><a href="#intro">方案摘要</a><a href="#path"><b>01　</b>处理流程</a><a href="#rule"><b>02　</b>分摊规则</a><a href="#code"><b>03　</b>实现细节</a><a href="#test"><b>04　</b>异常与验收</a></nav>
+    <article>
+        <header id="intro"><div><small>配送计费　 /　技术方案　 ·　 虚构示例</small>
+            <h1>拆单后的运费分摊</h1>
+            <p>一个订单拆成多个包裹时，按包裹重量分摊已收运费。每个包裹精确到分，合计与订单运费一致。</p></div>
+
+            <aside><h3>方案要点</h3>
+                <p>拆单只改变各包裹分到的金额，<b>订单总运费不变</b>。</p>
+                <h3>本次评审需要确认两件事</h3><ul>
+                    <li>计费方确认<a href="#rule">尾差分配规则</a>是否符合业务约定。</li>
+                    <li>订单方确认<a href="#code">重量变更时如何更新版本</a>。</li>
+                </ul></aside></header>
+        <section id="path"><div><h2><b>01</b>处理流程</h2>
+            <p>仓库确认拆单后，订单服务一次提交全部包裹。计费服务校验重量，计算每个包裹的运费，再把整批明细写入账本。</p>
+            <p>请求包含订单号 <code>orderId</code>、拆单版本 <code>splitVersion</code>、运费 <code>fee</code>（分）和包裹列表。每个包裹必须有唯一的 <code>id</code> 和正整数重量 <code>grams</code>。</p></div>
+
+            <aside><h3>为什么要一次提交全部包裹</h3>
+                <p>分摊比例取决于订单总重量。少传一个包裹，其他包裹的分摊比例就会偏高。</p>
+                <h3>请订单方核对</h3>
+                <p>用一笔拆单样例，对照仓库清单与请求中的包裹 ID，确认<b>没有遗漏或重复</b>。</p></aside></section>
+        <section id="rule"><div><h2><b>02</b>分摊规则</h2>
+            <p>先把运费换成整数分。每个包裹的初始金额等于总运费乘以该包裹重量占比，再向下取整。</p>
+
+            <div><p>令总重量为 <code>W</code>。对每个包裹计算 <code>n = fee × grams</code>，保存 n 除以 W 的整数商和余数。用总运费减去全部整除结果，得到还需分配的金额（单位为分）。</p><p>按余数降序排列，余数相同按 ID 升序排列。从第一项开始，每项补 1 分，直到分完。</p></div></div>
+            <aside>
+                <div><h3>尾差分配规则</h3>
+                    <ul><li>按重量占比分摊，取整后剩下的金额优先补给余数大的包裹。</li>
+                        <li>余数相同，包裹 ID 小的优先。</li></ul>
+                    <h3>算例 · 10 元运费分给 3 个包裹</h3>
+                    <p>取整后还差 1 分。A 舍去约 0.67 分，B 舍去约 0.33 分，C 刚好整除，所以<b>补给 A</b>。</p></div>
+                <table><thead><tr><th>包裹</th><th>重量</th><th>初始分摊</th><th>最终金额</th></tr></thead>
+                    <tbody><tr><td>A</td><td>1 kg</td><td>166 分</td><td>167 分</td></tr><tr><td>B</td><td>2 kg</td><td>333 分</td><td>333 分</td></tr><tr><td>C</td><td>3 kg</td><td>500 分</td><td>500 分</td></tr><tr><td>合计</td><td>6 kg</td><td>999 分</td><td>1,000 分</td></tr></tbody></table></aside></section>
+        <section id="code"><div><h2><b>03</b>实现细节</h2>
+            <p>重量统一用克。整数除法得到初始金额，取模得到余数。所有包裹共用一个分母，可以直接比较余数。</p>
+            <p>以订单号和拆单版本作为唯一键。同一订单和拆单版本只写一次。重复请求返回已保存的结果。</p>
+            <pre aria-label="分摊伪代码"><em>for</em> parcel in parcels:
+    n = fee * parcel.grams
+    parcel.fee = n // totalGrams
+    parcel.rem = n % totalGrams
+
+left = fee - sumFees(parcels)
+sortBy(parcels, -rem, id)
+<em>for</em> parcel in parcels[:left]:
+    parcel.fee += 1</pre></div>
+            <aside><h3>重复提交的处理</h3>
+                <p>同一订单、同一版本只记一次账。再次提交时直接返回上次结果。</p>
+                <h3>请订单方确认版本规则</h3>
+                <p>仓库修正重量后，订单服务是否生成新版本？<b>沿用旧版本会返回旧金额。</b></p>
+                <h3>可提供的核对材料</h3>
+                <ul><li>同一订单改重前后的两份请求样例。</li>
+                    <li>标出包裹重量和拆单版本，区分重量修正与原请求重试。</li></ul></aside></section>
+        <section id="test"><div><h2><b>04</b>异常与验收</h2><p>任一包裹缺少重量或重量不为正数，整批拒绝。仓库补齐数据后可以用原版本重试。</p>
+            <details><summary>展开同余数测试</summary><p>两个等重包裹分 101 分。A 得 51 分，B 得 50 分。交换输入顺序后，结果保持不变。</p></details></div>
+            <aside>
+                <h3>验收时核对这三种情况</h3>
+                <ul><li>两个等重包裹分 101 分，A 得 51 分，B 得 50 分。交换输入顺序，结果不变。</li>
+                    <li>同一版本重试，账本仍只有一批明细。</li>
+                    <li>任一包裹缺少重量或重量小于等于零，<b>整批不写入</b>。</li></ul></aside></section>
+    </article>
+</main>
+<script>
+    const links = Array.from(document.querySelectorAll('nav a[href^="#"]'))
+    const targets = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+    function markSection() {
+        let index = 0
+        targets.forEach((section, i) => {
+            if (section && section.getBoundingClientRect().top <= 40) index = i
+        })
+        if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) index = links.length - 1
+        if (links[index]?.hasAttribute('aria-current')) return
+        links.forEach(link => link.removeAttribute('aria-current'))
+        links[index]?.setAttribute('aria-current', 'location')
+    }
+    addEventListener('scroll', markSection, {passive:true})
+    addEventListener('resize', markSection)
+    markSection()
+</script>
+
+<span hidden id="workbench-file-end"></span>
+</body>
+</html>

@@ -15,15 +15,15 @@ metadata:
 | --- | --- | --- |
 | 工作台根 | `bean-workbench` | 跨仓协调目录，设计方案落在任务目录 `plans/` 的独立文档，由任务 README 索引 |
 | 后端仓 | `business-repo/backend-superone` | Go 后端，以此为项目根目录 |
-| uni-app 客户端 | `business-repo/uni-superone`、`business-repo/uni-carbon-space` | 多端前端项目，各自实现页面与平台适配 |
-| 鹅懂个啥小程序 | `business-repo/uni-gknow` | uni-app 微信小程序，开发与生产统一使用 `release` 分支 |
+| uni-app 客户端 | `business-repo/uni-gnotes`、`business-repo/uni-carbon-space` | 多端前端项目，各自实现页面与平台适配 |
+| 鹅懂个啥小程序 | `business-repo/uni-chill-goose` | uni-app 微信小程序，开发与生产统一使用 `release` 分支 |
 | 疯狂大鹅小游戏 | `business-repo/crazy-goose` | Cocos Creator 微信小游戏客户端，使用 `release` 开发，服务端用 `backend-superone` |
-| 其他客户端 | `business-repo/utools-superone`、`business-repo/frontend-superone`、`business-repo/frontend-investment-platform` | 按各自项目约定实现客户端 |
+| 其他客户端 | `business-repo/utools-gnotes`、`business-repo/frontend-superone`、`business-repo/frontend-investment-platform` | 按各自项目约定实现客户端 |
 | 协议事实仓 | `business-repo/frontend-contracts` | 所有客户端共用的 OpenAPI、类型与枚举来源 |
 
 在仓内执行时用相对路径，跨仓引用时用上表路径。
 
-前端客户端统一通过 Git 子仓消费 `frontend-contracts`。当前 `uni-superone` 已将其接入 `src/contracts`；其他客户端在接入或改造时也引入同一事实仓，不另建平台专属协议副本。平台运行时差异由各客户端的适配层封装，具体目录以该客户端项目规范为准。
+前端客户端统一通过 Git 子仓消费 `frontend-contracts`。当前 `uni-gnotes` 已将其接入 `src/contracts`；其他客户端在接入或改造时也引入同一事实仓，不另建平台专属协议副本。平台运行时差异由各客户端的适配层封装，具体目录以该客户端项目规范为准。
 
 ## 后端仓
 
@@ -111,11 +111,11 @@ Vue 3、uni-app、TypeScript、Pinia、Vite、Tailwind CSS、Sass、vue-i18n、u
 
 ### 微信小程序体验版上传
 
-用户要求上传微信小程序体验版时，先在目标项目运行 `npm run build:mp-weixin`，确认构建成功、产物目录和 AppID 属于目标小程序，再使用本机微信开发者工具 CLI 上传。鹅懂个啥的构建目录为 `business-repo/uni-gknow/dist/build/mp-weixin`：
+用户要求上传微信小程序体验版时，先在目标项目运行 `npm run build:mp-weixin`，确认构建成功、产物目录和 AppID 属于目标小程序，再使用本机微信开发者工具 CLI 上传。鹅懂个啥的构建目录为 `business-repo/uni-chill-goose/dist/build/mp-weixin`：
 
 ```bash
 "/Applications/wechatwebdevtools.app/Contents/MacOS/cli" upload \
-  --project "/Users/bean/workspace/bean-workbench/business-repo/uni-gknow/dist/build/mp-weixin" \
+  --project "/Users/bean/workspace/bean-workbench/business-repo/uni-chill-goose/dist/build/mp-weixin" \
   -v "<版本号>" \
   -d "<本次版本描述>" \
   --port 24589

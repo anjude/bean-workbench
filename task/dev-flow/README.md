@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | 工作台管理界面 | `task/dev-flow/QBL2_workbench-admin-ui/` | 工作台级可扩展图形界面；包括自媒体生产、关注人物公开动态与持仓披露跟踪 | 自媒体模块进行中；关注动态方案待确认 |
 | 鹅游戏方向重选 | `task/dev-flow/QBE1_gknow-game-direction/` | 「疯狂大鹅」方向评估与新玩法需求；旧人生模拟任务保留历史 | 进行中：新方向与首发范围待沟通 |
-| 鹅的默契大作战优化 | `task/dev-flow/QBJ1_gknow-matching-game/` | `business-repo/uni-gknow`「鹅懂个啥」小程序；日常上下文见 `task/daily/QB81_gknow/` | 通过规则与热选项已实现并构建通过，待微信双客户端验收 |
+| 鹅的默契大作战优化 | `task/dev-flow/QBJ1_gknow-matching-game/` | `business-repo/uni-chill-goose`「鹅懂个啥」小程序；日常上下文见 `task/daily/QB81_gknow/` | 通过规则与热选项已实现并构建通过，待微信双客户端验收 |
 
 ## 约定
 

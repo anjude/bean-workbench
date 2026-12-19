@@ -43,7 +43,7 @@
 
 前端原型和状态矩阵。项目上下文见 `dev-flow-tools-repo`。
 
-按任务规模做必要的前置设计：确认页面服务的产品目标和本次真实状态。轻量 MVP 或小改动可以用简短清单，不要求另做完整原型或状态矩阵。执行任务时以工作目录 `.` 为项目根目录，路径用相对目录。
+按任务规模做必要的前置设计：确认页面服务的产品目标和本次真实状态。轻量改动可以仅预览受影响区域，状态矩阵可简写。执行任务时以工作目录 `.` 为项目根目录，路径用相对目录。
 
 MVP 页面和数据层优先使用本项目现有模式，覆盖已确认主流程及真实存在的状态即可。不要为假设场景堆叠校验、状态、通用层或多余配置；按 [MVP 优先与宽约束](../00-plan/code-design.md#mvp-优先与宽约束)控制实现范围。
 
@@ -52,6 +52,10 @@ MVP 页面和数据层优先使用本项目现有模式，覆盖已确认主流�
 - 新页面先明确产品目标和主要操作；复杂或多状态流程先梳理状态，再实现页面。
 - 至少处理本功能实际存在的加载、空数据、提交反馈、失败和权限状态；不为门禁穷举不会发生的状态。简单流程可直接在任务记录中列清。
 - 需要原型或状态清单时，让结论直接服务于页面、样式和数据层实现，不另起一套说法。
+
+## 前端 HTML 预览规则
+
+调用 [dev-flow-tools-ui-design 的预览规则](../../../dev-flow-tools-ui-design/references/html-preview.md)。
 
 ## 一、原型判断
 
@@ -138,7 +142,7 @@ MVP 页面和数据层优先使用本项目现有模式，覆盖已确认主流�
 ## 当前模式
 
 - API 文件：`src/apis/{domain}.ts`，统一导出 `src/apis/index.ts`
-- API 类型：从项目接入的协议子仓导入（uni-superone 当前是 `src/contracts`），不复制到客户端自有 API 类型目录
+- API 类型：从项目接入的协议子仓导入（uni-gnotes 当前是 `src/contracts`），不复制到客户端自有 API 类型目录
 - 业务实体类型：`src/types/{domain}.ts`
 - Repo 文件：`src/repos/{domain}-repo.ts`，**可选**
 - Store：`src/stores/*.ts`
@@ -231,7 +235,7 @@ MVP 页面和数据层优先使用本项目现有模式，覆盖已确认主流�
 - 页面样式 `src/styles/06-pages/p-{page}.css`，组件样式 `src/styles/05-components/cu-{name}.css`
 - 样式入口 `src/styles/index.css`，设计变量 `src/styles/01-settings/variables.css`
 
-涉及常见业务页面或对象操作时，先读 [`ui-ux-handbook.md`](ui-ux-handbook.md)，按任务语义选择模式；具体产品规格和品牌规范优先于通用建议。
+涉及常见业务页面或对象操作时，先读 [UI/UX 手册](../../../dev-flow-tools-ui-design/references/ui-ux-handbook.md)，按任务语义选择模式；具体产品规格和品牌规范优先于通用建议。
 
 ## 一、新增页面
 

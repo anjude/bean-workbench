@@ -24,19 +24,23 @@ metadata:
 
 ## 连接方式
 
-优先用 mysql 客户端直连，只读最安全：
+默认使用项目的 Go 数据库连接，遵循 `business-repo/backend-superone/scripts/migration/db.go` 和 `config.go` 的 DSN、环境选择及驱动；不要先用本机 mysql 客户端碰运气。`test` 选 `TEST_DB_NAME`，`live` 选 `DB_NAME`。在后端模块内运行临时 Go 查询程序，使用项目现有 MySQL 驱动，通过 `db.Raw(查询语句, 参数...).Scan(...)` 获取并输出结果；密码和连接串只在程序内存中使用，不输出、不写命令参数或日志，临时程序不得写入凭证，完成后删除。敏感字段只写入权限受限的本机文件，不打印。
+
+常规查询直接从后端根目录运行随 skill 提供的脚本，输出 JSON 行：
 
 ```bash
-mysql -h"$DB_HOST" -P"$DB_PORT" -u"$DB_USER" -p"$DB_PASSWORD" "$TEST_DB_NAME" -e "SHOW CREATE TABLE <table>;"
+go run /Users/bean/workspace/bean-workbench/.agents/skills/dev-flow-tools-db-query/scripts/query.go -env test -sql 'SELECT COUNT(*) AS total FROM user_tab'
 ```
 
-没有 mysql 客户端时，可以用迁移脚本执行只读语句：
+脚本限制单条只读语句并使用只读事务；按实际目标改 `-env` 和 SQL。敏感结果不要显示在终端；应另写定向程序将值直接保存至权限 600 的本机文件。复杂参数化查询可使用上面的临时 Go 程序。
+
+仅需执行不依赖结果集的只读检查时，也可使用迁移脚本：
 
 ```bash
 go run ./scripts/migration --% -action=exec-sql -sql-file=<只读查询.sql> -env=test
 ```
 
-PowerShell 下加 `--%`，bash/zsh 下不加。走这条路径前必须逐条确认 SQL 文件里只有查询语句，没有分号后跟的写操作。
+PowerShell 下加 `--%`，bash/zsh 下不加。该脚本使用 `Exec`，不会展示 SELECT 结果；需要查询结果时使用上述 `Raw`。执行前确认只有只读语句，没有分号后跟的写操作。2026-12-03 已确认项目 Go DSN 可查 live，本机 MariaDB 客户端可能因 TLS 默认行为不同报错；遇到此情况直接沿用项目 Go 连接，不将 CLI 的错误当作数据库不可用。
 
 ## 常用查询
 

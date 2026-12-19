@@ -26,7 +26,7 @@ const maxBodyBytes = 4 << 20
 type apiClaims struct {
 	jwt.RegisteredClaims
 	Openid     *string
-	Permission *int64 `json:"permission_bits"`
+	Permission *int64
 	AppId      *string
 	LoginType  *int8
 }

@@ -23,7 +23,7 @@ metadata:
 | --- | --- | --- | --- |
 | 00 任务初始化 | 绑定或建立任务上下文，创建基础文件并登记 | `task/dev-flow/{任务编号}_{主题}/README.md`、`handoff/`、`process/`、任务登记 | 任务范围与目录明确 |
 | 01 需求理解与沟通 | 理清目标、约束、边界、受影响对象；与用户对齐真实需求 | 已确认的需求理解与范围 | 关键歧义已解决，用户认可理解 |
-| 02 功能与系统设计 | 形成可执行的产品、数据、接口、系统和验收设计；评估埋点与 HTTP + DB autotest 等可复用基础能力 | 任务目录 `plans/` 下的独立方案文档 | 设计、影响范围、基础能力适用性和验收标准满足门禁；默认等待用户确认 |
+| 02 功能与系统设计 | 形成可执行的产品、数据、接口、系统和验收设计；评估埋点与 HTTP + DB autotest 等可复用基础能力 | 任务目录 `plans/` 下的独立 HTML 方案文档 | 设计、影响范围、基础能力适用性和验收标准满足门禁；默认等待用户确认 |
 | 03 开发与迭代 | 按方案实现；运行针对性检查或预览，收集反馈并继续修改 | 代码、契约、过程记录 | 反馈收敛，目标和验收标准达成 |
 | 04 部署、总结与交接 | 按授权推进分支或部署，核验结果，回填总结并写 handoff | 部署/验收结论、过程记录、最新 handoff | 结果可追溯，后续动作明确或任务关闭 |
 
@@ -32,7 +32,7 @@ metadata:
 ## 入口路由
 
 1. 读取工作台 `AGENTS.md`、`task/registry.md`，再按 `wb-router` 建立业务仓和任务上下文。检查最近任务，优先复用同一需求链条的目录；确属独立目标时才新建。用户明确要求建目录时直接执行。
-2. 设计方案统一放任务目录 `plans/` 下的独立文档，任务 README 保留目标、状态和方案索引。新建任务时参考 `wb-router/references/task-readme.md` 初始化 `README.md`、`handoff/`、`process/` 并更新登记；目录创建和登记完成后，按 `wb-handoff` 的「会话绑定任务」规则将当前会话标题改为任务目录末级名称。进入既有任务时先读 README 和最新 handoff，并按同一规则处理会话绑定与改名。
+2. 新写的正式方案放任务目录 `plans/` 下，使用单文件 HTML；调用 `$tools-html-document` 创建正式 HTML 文档；技术方案默认使用居中正文和固定左侧目录模板，其他评审文档使用通用模板。模板规范与离线检查由该 Skill 统一维护；已交付文档保持原样。任务 README、handoff、process 仍为 Markdown，README 保留目标、状态和方案索引；既有 Markdown 方案不迁移。新建任务时参考 `wb-router/references/task-readme.md` 初始化 `README.md`、`handoff/`、`process/` 并更新登记；目录创建和登记完成后，按 `wb-handoff` 的「会话绑定任务」规则将当前会话标题改为任务目录末级名称。进入既有任务时先读 README 和最新 handoff，并按同一规则处理会话绑定与改名。
 3. 按当前阶段和改动范围选择资料。完整目录、阶段索引和路径变更约定见 [`references/README.md`](references/README.md)。仓库路径、技术栈、命令、分支或部署信息需要时调用 `dev-flow-tools-repo`。
 4. 每阶段结束时按任务目录的 `process/` 记录结论，遵循 `wb-handoff/references/process-template.md` 的格式与边界；只有需要跨会话续接、中断交接、任务收口，或用户明确要求时，才写或更新 handoff 并调用 `wb-handoff`。
 
@@ -42,15 +42,19 @@ metadata:
 | 产品功能、数据模型、系统边界、接口和验收设计 | [`references/00-plan/design.md`](references/00-plan/design.md) 与 [方案模板与表达规范](references/00-plan/solution-template.md)，完整方案参考 [方案案例](references/00-plan/solution-example.md)，需要时叠加后端或前端细则 |
 | 涉及代码改动的方案、实现与评审 | [`references/00-plan/code-design.md`](references/00-plan/code-design.md)，阶段 02 选方案时读取，阶段 03 实现和评审时对照 |
 | 后端领域、数据库迁移、API、依赖注入、契约 | [`references/01-backend/development.md`](references/01-backend/development.md)；字段设计补读 [`references/01-backend/field-design-norms.md`](references/01-backend/field-design-norms.md) |
-| 前端原型、状态矩阵、数据、页面和 Carbon 规范 | [`references/02-frontend/development.md`](references/02-frontend/development.md)；页面 UX 补读 [`references/02-frontend/ui-ux-handbook.md`](references/02-frontend/ui-ux-handbook.md)，Carbon 样式按需读同目录 CSS |
+| 前端原型、状态矩阵、数据、页面和 Carbon 规范 | [`references/02-frontend/development.md`](references/02-frontend/development.md)；页面 UX 调用 [`dev-flow-tools-ui-design`](../dev-flow-tools-ui-design/SKILL.md)，Carbon 样式按需读同目录 CSS |
+| UI 视觉方向探索、改版或设计评审 | 调用 [`dev-flow-tools-ui-design`](../dev-flow-tools-ui-design/SKILL.md)，UI 设计与预览规则由该 Skill 维护 |
 | 整体验收、方案回填、部署与交付 | [`references/03-delivery/verification-and-delivery.md`](references/03-delivery/verification-and-delivery.md)；仓库命令和部署调用 `dev-flow-tools-repo` |
-| 数据库只读排查 / SVG 资产 / 软件产品视频 | 分别调用 `dev-flow-tools-db-query` / `dev-flow-tools-svg-assets` / `dev-flow-tools-product-video` |
+| 数据库只读排查 / SVG 资产 / 视频 | 分别调用 `dev-flow-tools-db-query` / `dev-flow-tools-svg-assets` / `lemo-opuscar`；既定 SRT 转白板动画使用 `tools-srt-whiteboard-animation` |
 
 ## 需求和设计门禁
 
+**前端先预览，确认后开发。** 用户可见的前端改动调用 [dev-flow-tools-ui-design](../dev-flow-tools-ui-design/SKILL.md)，按其 HTML 预览规则推进。
+
+
 先用一句话复述需求和当前理解，再针对会改变行为、数据、权限、兼容性或验收结果的缺口向用户沟通。可由现有实现安全确定的细节，说明依据并继续，不逐项询问无关偏好。需求变化时更新任务 README 和改动范围。
 
-**写方案的入口要求。** 用户要求写、修改或评审开发方案时，先读取 [方案模板与表达规范](references/00-plan/solution-template.md) 和 [设计细则](references/00-plan/design.md)，按模板组织实际方案，而不是仅把章节名称写进草稿。交付或要求用户确认前，必须委派子 Agent 独立执行模板末尾的交付检查；主 Agent 根据检查结果修正并整合，不能让用户代做清单检查。适用的图、接口、数据和验收等缺项要先补齐，不能靠标记「待补」或「后续完善」代替。真实外部阻塞或必须由用户决定的内容除外，具体处理见设计细则。轻量任务可按实际范围裁剪，并说明不适用的原因。
+**写方案的入口要求。** 用户要求写、修改或评审开发方案时，先读取 [方案模板与表达规范](references/00-plan/solution-template.md) 和 [设计细则](references/00-plan/design.md)，调用 `$tools-html-document` 选择通用评审或技术方案模板，并按其规范组织实际方案，而不是仅把章节名称写进草稿。交付或要求用户确认前，必须委派子 Agent 独立执行模板末尾的交付检查；主 Agent 根据检查结果修正并整合，不能让用户代做清单检查。适用的图、接口、数据和验收等缺项要先补齐，不能靠标记「待补」或「后续完善」代替。真实外部阻塞或必须由用户决定的内容除外，具体处理见设计细则。轻量任务可按实际范围裁剪，并说明不适用的原因。
 
 默认采用方案确认模式：方案达到门禁后停下等用户确认，再进入实现。用户明确要求直接做、自动完成或本轮完整交付时，可按全流程执行；live 数据库写入、生产部署或公开发布仍需符合对应工具与工作台授权规则。
 

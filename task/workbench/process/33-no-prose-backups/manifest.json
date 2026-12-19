@@ -1,0 +1,38 @@
+[
+  {
+    "source": ".agents/skills/tools-natural-writing/references/banned-words.md",
+    "backup": "task/workbench/process/33-no-prose-backups/01.backup",
+    "sha256": "4cf48eb24ac859ef7a38a913365c6e36e41b53db71886774cb1b02015370feda",
+    "bytes": 19723
+  },
+  {
+    "source": ".agents/skills/tools-natural-writing/references/structures.md",
+    "backup": "task/workbench/process/33-no-prose-backups/02.backup",
+    "sha256": "45dbf571e76108d9d959e15d202ca9b8780c811cfbb8774a0533fc7bd8eb0262",
+    "bytes": 5464
+  },
+  {
+    "source": ".agents/skills/tools-natural-writing/references/examples.md",
+    "backup": "task/workbench/process/33-no-prose-backups/03.backup",
+    "sha256": "18d05de5025c4adf761ce9b26e632428c27ab7262e17ba6ae215378bd1fda032",
+    "bytes": 14448
+  },
+  {
+    "source": ".agents/skills/bn-tools-edit-flow/references/writing-rules.md",
+    "backup": "task/workbench/process/33-no-prose-backups/04.backup",
+    "sha256": "58ecd2c9aff98b429be6716765c7a9081c5a42bb835d8dcd0b4eb1dc8455495b",
+    "bytes": 14356
+  },
+  {
+    "source": ".agents/skills/bn-tools-edit-flow/references/article-modules.md",
+    "backup": "task/workbench/process/33-no-prose-backups/05.backup",
+    "sha256": "b08d469c3483df34bb23de9aefe156d73732c17526056c8e33061145043011c4",
+    "bytes": 4333
+  },
+  {
+    "source": ".agents/skills/bn-tools-format-flow/references/layout.md",
+    "backup": "task/workbench/process/33-no-prose-backups/06.backup",
+    "sha256": "8ef35d84feb0726263220c10383e2484848678fd44e8483bb6e7027fdc2c6326",
+    "bytes": 4597
+  }
+]

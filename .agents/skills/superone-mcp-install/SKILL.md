@@ -36,4 +36,4 @@ helper 必须是本机命令；只有本地 Codex 客户端支持 `http_headers_
 
 ## 同步 Skill
 
-只有用户明确要求保存或同步时，才调用 Superone MCP 的 `save_skill`。写入前用 `list_skills` 按目标分类确认名称；存在同名 Skill 时按 `skill_id` 调用 `get_skill` 比较内容，只有用户授权更新时才传 `skill_id`、当前 `revision`、目标分类及完整文件包。组织分类还需传 `organization_id`。上传只包含用户选定的 Skill 文件，不包含凭证、机器配置或临时登录文件。保存后核对服务返回的名称、摘要和版本。
+只有用户明确要求保存或同步时，才按 [`tools-superone` 的 Skill 管理规则](../tools-superone/SKILL.md#skill-管理)操作。
