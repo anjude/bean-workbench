@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="workbench-document" content="1">
+<title>躺平大鹅 · 首页 Logo 调整</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#14253b;font:16px/1.75 system-ui,"PingFang SC",sans-serif;overflow-wrap:anywhere}
+main{width:calc(100% - 40px);margin:36px auto 10vh;display:grid;grid-template-columns:1fr minmax(0,min(860px,calc(100% - 476px))) 1fr;column-gap:28px}
+article{grid-column:2;min-width:0}
+nav{grid-column:1;width:100%;max-width:210px;justify-self:start}
+nav{position:sticky;top:32px;align-self:start;max-height:calc(100vh - 64px);overflow:auto;display:grid;gap:6px;padding-right:20px;border-right:1px solid #dce5ef;font-size:14px}
+a,summary,small,h2 b,nav b{color:#215ec3}
+a{text-underline-offset:4px}
+nav a{padding:9px 12px;text-decoration:none;border-radius:6px;color:#536377}
+nav a:hover,nav a[aria-current]{background:#edf4ff;color:#215ec3;font-weight:600}
+header,section{scroll-margin-top:24px}
+section{padding-top:20px;margin-top:27px;border-top:1px solid #dce5ef}
+h1,h2,h3{margin:0 0 10px;line-height:1.4}
+h1{font-size:clamp(28px,4vw,35px);margin-top:10px}
+h2{font-size:21px}
+h2 b{font:600 14px monospace;margin-right:14px}
+p{margin:8px 0}
+aside{margin-top:18px;background:#edf4ff;padding:16px 22px;border-radius:8px;font-size:15px}
+aside h3{font-size:15px;margin:20px 0 6px}
+aside h3:first-child{margin-top:0}
+aside ul,aside ol{margin:0;padding-left:1.35em}
+li+li{margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:5px 3px;border-bottom:1px solid #cedbed;text-align:right}
+td:first-child,th:first-child{text-align:left}
+tbody tr:last-child{font-weight:bold}
+figure{margin:1em 0}
+img{max-width:100%;height:auto}
+code{background:#edf4ff;padding:2px 4px}
+pre{background:#202d35;color:#fff;border-radius:6px;padding:18px;font:14px/1.75 monospace;overflow:auto}
+pre em{color:#97ddbf;font-style:normal}
+summary{cursor:pointer}
+
+@media(max-width:1180px){main{grid-template-columns:1fr minmax(0,calc(100% - 376px)) 1fr;column-gap:20px}nav{padding-right:8px}}
+@media(max-width:960px){main{display:block;max-width:860px;margin-top:18px}nav{max-width:none;display:flex;flex-wrap:wrap;position:static;max-height:none;border:0;margin-bottom:22px}nav a{padding:4px}nav b{display:none}aside{padding:12px}}
+@media print{nav{display:none}main{display:block;width:100%;margin:0}pre{white-space:pre-wrap}pre,pre em{color:black;background:white}tr,figure{break-inside:avoid}h2,h3{break-after:avoid}details::details-content{content-visibility:visible}}
+
+article{min-width:0}nav{gap:2px;scrollbar-width:thin}nav a{padding:6px 8px}nav b{font:600 12px monospace;margin-right:8px}
+a:focus-visible,.wide:focus-visible{outline:2px solid #215ec3;outline-offset:3px}
+h3{font-size:18px;margin-top:22px;scroll-margin-top:24px}
+h2+h3{margin-top:14px}
+td,th{text-align:left;vertical-align:top;padding:9px 6px}tbody tr:last-child{font-weight:400}th,.new,.edit{color:#215ec3}
+.wide{overflow:auto;margin:16px 0}table:has(th:nth-child(5)){min-width:540px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}
+img{display:block;margin:auto}figcaption{font-size:14px;margin-top:6px;color:#536377}
+aside{background:none;border-radius:0;padding:10px 0 0;border-top:1px solid #dce5ef}aside h3{color:#215ec3}
+@media(max-width:680px){nav{gap:3px 10px}nav a{padding:3px 0;font-size:13px}td,th{padding:6px 3px}}
+@media print{.wide,pre{overflow:visible}img{max-height:200mm;object-fit:contain}table{font-size:9pt}body{font-size:11pt}aside{break-inside:avoid}}
+
+#auto-refresh{position:fixed;bottom:10px;left:12px;z-index:2;background:#fff;color:#647184;border:0;border-radius:4px;padding:7px 8px;font:12px/1.5 system-ui,sans-serif;cursor:pointer}
+#auto-refresh:hover,#auto-refresh:focus-visible{color:#174f9c;background:#edf4ff}
+#auto-refresh:focus-visible{outline:2px solid #215ec3;outline-offset:2px}
+@media screen and (min-width:961px){body:has(#auto-refresh:not([hidden])) nav{max-height:calc(100vh - 100px)}}
+@media screen and (max-width:960px){body:has(#auto-refresh:not([hidden])){padding-bottom:56px}}
+@media print{#auto-refresh{display:none}}
+</style>
+</head>
+<body>
+<button hidden type="button" id="auto-refresh" aria-label="自动刷新" aria-pressed="true">自动刷新 · 开</button>
+<script>
+;(() => {
+  if (location.protocol !== 'file:') return
+  const probeKey = 'workbench-check'
+  const url = new URL(location.href)
+  const embedded = window !== window.top
+  if (embedded && (!url.searchParams.has(probeKey) || window.name !== 'workbench-local-check')) return
+  const toggle = document.getElementById('auto-refresh')
+  const key = 'workbenchRefresh'
+  const saved = history.state?.[key]
+  let enabled = saved?.enabled !== false
+  let timer, frame, timeout, baseline, printing = false
+  async function fingerprint() {
+    const copy = document.documentElement.cloneNode(true)
+    copy.querySelector('#auto-refresh').remove()
+    copy.querySelectorAll('nav a[aria-current]').forEach(a => a.removeAttribute('aria-current'))
+    const bytes = new TextEncoder().encode(copy.outerHTML)
+    const hash = await crypto.subtle.digest('SHA-256', bytes)
+    return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('')
+  }
+  document.addEventListener('DOMContentLoaded', async () => {
+    if (!document.getElementById('workbench-file-end')) return
+    try {
+      baseline = await fingerprint()
+      if (embedded) {
+        parent.postMessage({type: probeKey, hash: baseline}, '*')
+      } else schedule()
+    } catch {
+      if (!embedded) unavailable()
+    }
+  }, {once:true})
+  if (embedded) return
+  function clearProbe() {
+    clearTimeout(timeout)
+    frame?.remove()
+    frame = null
+  }
+  function unavailable() {
+    clearProbe()
+    enabled = false
+    toggle.textContent = '自动检查不可用'
+    toggle.disabled = true
+  }
+  function checkFile() {
+    if (!enabled || document.hidden || printing || frame) return
+    const src = new URL(location.href)
+    src.hash = ''
+    src.searchParams.set(probeKey, String(Date.now()))
+    frame = document.createElement('iframe')
+    frame.hidden = true
+    frame.name = 'workbench-local-check'
+    frame.setAttribute('sandbox', 'allow-scripts')
+    frame.src = src.href
+    timeout = setTimeout(() => { clearProbe(); schedule() }, 5000)
+    document.body.append(frame)
+  }
+  window.addEventListener('message', event => {
+    if (!frame || event.source !== frame.contentWindow || event.data?.type !== probeKey ||
+        !/^[a-f0-9]{64}$/.test(event.data.hash)) return
+    clearProbe()
+    if (enabled && !document.hidden && !printing && event.data.hash !== baseline && save()) {
+      location.reload()
+    } else schedule()
+  })
+  function save() {
+    try {
+      history.replaceState({...history.state, [key]: {enabled, y: scrollY}}, '')
+      return true
+    } catch {
+      enabled = false
+      toggle.textContent = '自动刷新不可用'
+      toggle.disabled = true
+      return false
+    }
+  }
+  function renderToggle() {
+    toggle.setAttribute('aria-pressed', String(enabled))
+    toggle.textContent = enabled ? '自动刷新 · 开' : '自动刷新 · 关'
+    toggle.title = enabled ? '每秒检查，内容变化时刷新。点击关闭' : '点击开启每秒检查'
+  }
+  function schedule() {
+    clearTimeout(timer)
+    if (!enabled || document.hidden || printing) clearProbe()
+    else if (baseline && !frame) timer = setTimeout(checkFile, 1000)
+  }
+  renderToggle()
+  toggle.hidden = false
+  toggle.addEventListener('click', () => {
+    enabled = !enabled
+    renderToggle()
+    if (save()) schedule()
+  })
+  window.addEventListener('hashchange', () => { if (!enabled) save() })
+  document.addEventListener('visibilitychange', schedule)
+  window.addEventListener('beforeprint', () => { printing = true; schedule() })
+  window.addEventListener('afterprint', () => { printing = false; schedule() })
+  window.addEventListener('pageshow', () => {
+    if (saved && enabled) scrollTo(0, saved.y)
+    schedule()
+  })
+})()
+</script>
+<main><nav aria-label="文档目录"><a href="#intro">概览</a><a href="#changes">改动对照</a><a href="#flow">使用过程</a><a href="#implementation">实现方式</a><a href="#test">验收结果</a><a href="#scope">影响范围</a></nav><article><header id="intro"><small>QCH2　 /　躺平大鹅　 /　技术方案</small><h1>首页 Logo 放大与透明背景</h1><p>首页品牌区采用透明背景矢量图，显示尺寸从 40rpx 调整为 76rpx，方便看清躺椅鹅。底部操作图标保持原尺寸。</p><p>已在本地实现，类型检查和微信小程序构建通过，真机效果待验。</p></header><section id="changes"><h2>用户能看到什么变化</h2><p>原来的品牌图标带有浅色方底，缩小时躺椅鹅的细节不易看清。调整后去除方底，放大图形，并与品牌文字保持对齐。</p><table><thead><tr><th>位置</th><th>调整前</th><th>调整后</th></tr></thead><tbody><tr><td>首页品牌区</td><td>40rpx，PNG</td><td>76rpx，透明 SVG</td></tr><tr><td>深色主题</td><td>图标有浅色底</td><td>透明底随页面显示</td></tr><tr><td>底部操作区</td><td>40rpx</td><td>保持 40rpx</td></tr></tbody></table><p><a href="首页品牌尺寸.html">查看首页尺寸对照预览</a></p></section>
+<section id="flow"><h2>打开首页后如何显示</h2><p>用户打开首页，小程序加载首页模板和本地 SVG。品牌图和标题在导航栏内排列。切换主题后，图标背景保持透明。</p><figure><svg viewBox="0 0 760 120" role="img" aria-label="用户打开首页，首页加载本地图标，用户看到放大后的品牌图"><g fill="#edf1f9" stroke="#274ba8"><rect x="10" y="25" width="190" height="60" rx="8"/><rect x="285" y="25" width="190" height="60" rx="8"/><rect x="560" y="25" width="190" height="60" rx="8"/></g><g fill="#202321" font-size="17" text-anchor="middle"><text x="105" y="62">用户打开首页</text><text x="380" y="62">小程序加载 SVG</text><text x="655" y="62">显示放大图标</text></g><g stroke="#274ba8" stroke-width="2"><path d="M200 55h78m-8-6 8 6-8 6M475 55h78m-8-6 8 6-8 6"/></g></svg><figcaption>业务流程 · 图标读取本地资源，无网络请求</figcaption></figure></section>
+<section id="implementation"><h2>改动落在哪里</h2><p>首页模板引用 <code>src/static/brand/chill-goose-logo.svg</code>，使用等比例显示。首页样式单独设置品牌图尺寸，底部按钮继续使用既有尺寸。</p><figure><svg viewBox="0 0 760 135" role="img" aria-label="首页引用样式和本地 SVG 资源"><g fill="#202321" font-size="16" text-anchor="middle"><text x="120" y="24">首页模板</text><text x="380" y="24">首页样式</text><text x="640" y="24">SVG 资源</text></g><g stroke="#9ba6a0" stroke-dasharray="4 4"><path d="M120 38v85M380 38v85M640 38v85"/></g><g stroke="#274ba8" stroke-width="2"><path d="M125 64h245m-8-6 8 6-8 6M125 105h505m-8-6 8 6-8 6"/></g><g font-size="14" fill="#202321"><text x="180" y="58">应用尺寸和主题样式</text><text x="300" y="99">加载本地矢量图</text></g></svg><figcaption>系统时序 · 模板分别关联样式与静态资源</figcaption></figure></section>
+<section id="test"><h2>验收与回退</h2><ul><li>已通过类型检查及微信小程序构建。</li><li>构建产物中品牌图为 76rpx，底部操作图为 40rpx。</li><li>还需在微信开发者工具或真机查看导航栏、胶囊间距及深色主题。</li><li>如显示异常，可恢复原 PNG 和 40rpx 样式。</li></ul></section>
+<section id="scope"><h2>影响范围</h2><p>修改涉及首页展示与静态资源。没有新增接口、数据库、权限或埋点。此改动以类型检查和构建验证，不新增自动化测试。</p><p>本文用于展示新技术方案模板，记录当前已实施的小范围调整。图示为轻量演示，尚未提供独立可编辑图源。</p></section>
+</article></main><script>
+const links = Array.from(document.querySelectorAll('nav a[href^="#"]'))
+const targets = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+function markSection() {
+  let index = 0
+  targets.forEach((section, i) => {
+    if (section && section.getBoundingClientRect().top <= 40) index = i
+  })
+  if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) index = links.length - 1
+  if (links[index]?.hasAttribute('aria-current')) return
+  links.forEach(link => link.removeAttribute('aria-current'))
+  const active = links[index]
+  active?.setAttribute('aria-current', 'location')
+  const nav = active?.parentElement
+  if (!nav || getComputedStyle(nav).position !== 'sticky') return
+  const item = active.getBoundingClientRect(), box = nav.getBoundingClientRect()
+  if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom
+  if (item.top < box.top) nav.scrollTop += item.top - box.top
+}
+addEventListener('scroll', markSection, {passive:true})
+addEventListener('resize', markSection)
+markSection()
+</script>
+
+<span hidden id="workbench-file-end"></span>
+</body>
+</html>
