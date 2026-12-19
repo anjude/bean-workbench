@@ -7,8 +7,8 @@
 ## 范围
 
 - `business-repo/backend-superone`：副本配置记录、查询与管理接口。
-- `business-repo/frontend-contracts` 及 `business-repo/uni-gknow/src/contracts`：接口契约。
-- `business-repo/uni-gknow`：副本 JSON 类型/解析、目录和播放器配置加载、现有副本内容迁移。
+- `business-repo/frontend-contracts` 及 `business-repo/uni-chill-goose/src/contracts`：接口契约。
+- `business-repo/uni-chill-goose`：副本 JSON 类型/解析、目录和播放器配置加载、现有副本内容迁移。
 - 方案与阶段记录：本任务 `plans/`、`process/`。
 
 ## 边界
