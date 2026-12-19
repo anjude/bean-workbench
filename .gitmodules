@@ -2,9 +2,9 @@
 	path = business-repo/backend-superone
 	url = git@github.com:anjude/backend-superone.git
 	branch = dev
-[submodule "business-repo/uni-superone"]
-	path = business-repo/uni-superone
-	url = git@github.com:anjude/uni-superone.git
+[submodule "business-repo/uni-gnotes"]
+	path = business-repo/uni-gnotes
+	url = git@github.com:anjude/uni-gnotes.git
 	branch = master
 [submodule "business-repo/uni-carbon-space"]
 	path = business-repo/uni-carbon-space
@@ -26,17 +26,17 @@
 	path = business-repo/utools-bean-option
 	url = git@github.com:anjude/option-tools.git
 	branch = release
-[submodule "business-repo/utools-superone"]
-	path = business-repo/utools-superone
-	url = git@github.com:anjude/utools-superone.git
+[submodule "business-repo/utools-gnotes"]
+	path = business-repo/utools-gnotes
+	url = git@github.com:anjude/utools-gnotes.git
 	branch = release
 [submodule "task/beannote"]
 	path = task/beannote
 	url = git@github.com:anjude/beannote.git
 	branch = master
-[submodule "business-repo/uni-gknow"]
-	path = business-repo/uni-gknow
-	url = git@github.com:anjude/uni-gknow.git
+[submodule "business-repo/uni-chill-goose"]
+	path = business-repo/uni-chill-goose
+	url = git@github.com:anjude/uni-chill-goose.git
 	branch = release
 [submodule "tools/xhs-research/MediaCrawler"]
 	path = tools/xhs-research/MediaCrawler
