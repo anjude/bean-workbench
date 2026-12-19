@@ -2,7 +2,7 @@
 
 - 目标：用「今天吃什么」转盘的真实功能制作 12 秒竖版样片。
 - 状态：Python 样片已完成；HyperFrames 对照预览已完成，待用户审看视觉、节奏和声音；尚未渲染新成片或发布。
-- 产品背景：工作台 `business-repo/uni-gknow/docs/README.md`；日常开发在 `task/archive/dev-flow/QA92_gknow-daily/`。
+- 产品背景：工作台 `business-repo/uni-chill-goose/docs/README.md`；日常开发在 `task/archive/dev-flow/QA92_gknow-daily/`。
 
 ## 产物与过程
 

@@ -2,7 +2,7 @@
 
 - 范围：仅展示已实现的「今天吃什么」转盘；12 秒竖版中文样片。
 - 方向：先抛出「吃什么」的日常小纠结，再用转盘给出一个具体结果，最后露出产品名称。
-- 产品依据：`business-repo/uni-gknow/src/pages/tools/wheel/index.vue`、`src/data/decisionWheel.ts`、`src/styles/01-settings/`。
+- 产品依据：`business-repo/uni-chill-goose/src/pages/tools/wheel/index.vue`、`src/data/decisionWheel.ts`、`src/styles/01-settings/`。
 - 画面：沿用奶油底 `#fff9ef`、橙色 `#e88430`、深棕正文 `#302c2a`；使用现有鹅表情资产。轮盘色值来自 `useDecisionWheel.ts`。
 - 演示状态：从真实候选中选 8 项，固定演示结果为「煲仔饭」。转盘界面是按产品源码还原的视频展示层，未运行微信小程序原组件。
 - 声音：代码合成轻快节拍、转动点击声和结果提示音。
