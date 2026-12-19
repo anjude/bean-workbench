@@ -2,7 +2,7 @@
 
 - 日期：2026-10-09
 - 状态：第一阶段范围已由用户收窄；本文件不代表已实施
-- 业务仓：`business-repo/uni-gknow`
+- 业务仓：`business-repo/uni-chill-goose`
 
 ## 产品主张
 
@@ -80,7 +80,7 @@
 
 ## 落地范围草案
 
-本轮只出方案，不修改业务仓。进入首发开发前应把题库、结果、鹅造型、页面状态和文件范围定稿。预计首发改 `business-repo/uni-gknow`：正式首页 `src/pages/index/index.vue` 增加鹅BTI入口；在 `src/pages/quiz/` 新增独立页面；`src/data/` 存原创题库与结果；`src/composables/` 放答题与计分；`src/styles/06-pages/` 放页面样式；`src/pages.json` 注册路由。结果海报评估复用 `src/components/gk-result-poster.vue`，增加小程序码绘制与加载失败重试；每种鹅的专属造型另存于项目资产。现有 demo 测试和游戏保持可玩，不替换其路由。
+本轮只出方案，不修改业务仓。进入首发开发前应把题库、结果、鹅造型、页面状态和文件范围定稿。预计首发改 `business-repo/uni-chill-goose`：正式首页 `src/pages/index/index.vue` 增加鹅BTI入口；在 `src/pages/quiz/` 新增独立页面；`src/data/` 存原创题库与结果；`src/composables/` 放答题与计分；`src/styles/06-pages/` 放页面样式；`src/pages.json` 注册路由。结果海报评估复用 `src/components/gk-result-poster.vue`，增加小程序码绘制与加载失败重试；每种鹅的专属造型另存于项目资产。现有 demo 测试和游戏保持可玩，不替换其路由。
 
 首发题库与结果可本地运行，海报通过现有小程序码接口获取码图；预计不新增后端接口或表，但需核对既有契约中的响应类型是否足以直接消费。朋友猜测阶段再明确后端接口、最小数据结构和协议仓变更；不提前让首发依赖它。页面需覆盖进入、答题、离开后重进、结果、码图加载失败与海报生成失败等状态，分享邀请阶段另补链接失效与猜测中断状态。按项目既有分工，Agent 后续只做类型检查和微信小程序编译，页面手感由用户在开发者工具里验证。
 

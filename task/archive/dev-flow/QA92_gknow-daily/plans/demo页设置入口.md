@@ -25,7 +25,7 @@
 
 ### 涉及仓库
 
-- `business-repo/uni-gknow`
+- `business-repo/uni-chill-goose`
 - 工作台任务方案与过程记录。
 
 ### 涉及库表
@@ -52,8 +52,8 @@
 
 ## 实施方案
 
-1. 在 `business-repo/uni-gknow/src/pages/index/index.vue` 去掉设置入口的 `store.isReal` 显示条件，保留现有跳转函数。
-2. 在 `business-repo/uni-gknow/src/pages/settings/index.vue` 为 `gk-page` 开启 `demo-access`，沿用页面内现有管理员条件。
+1. 在 `business-repo/uni-chill-goose/src/pages/index/index.vue` 去掉设置入口的 `store.isReal` 显示条件，保留现有跳转函数。
+2. 在 `business-repo/uni-chill-goose/src/pages/settings/index.vue` 为 `gk-page` 开启 `demo-access`，沿用页面内现有管理员条件。
 3. 为首页设置跳转补充失败 toast。
 
 ## 验收标准

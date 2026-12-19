@@ -31,7 +31,7 @@
 ### 涉及仓库
 
 - 方案与过程：工作台 `task/archive/dev-flow/QA92_gknow-daily/`。
-- 若最终选现有小程序路线：`business-repo/uni-gknow`，开发和生产统一 `release` 分支。
+- 若最终选现有小程序路线：`business-repo/uni-chill-goose`，开发和生产统一 `release` 分支。
 - 若最终选独立 Cocos 小游戏：需要先确认单独工程/应用身份及可用的 Cocos Creator 工具链；本仓当前未检测到 Cocos Creator 安装。
 
 ### 涉及库表

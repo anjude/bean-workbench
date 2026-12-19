@@ -13,8 +13,8 @@
 
 ## 文件范围
 
-- `business-repo/uni-gknow/src/pages/index/index.vue`：只调整 Demo hero 信息结构。
-- `business-repo/uni-gknow/src/styles/06-pages/_home.scss`：收紧 hero 高度、字号、头像与间距。
+- `business-repo/uni-chill-goose/src/pages/index/index.vue`：只调整 Demo hero 信息结构。
+- `business-repo/uni-chill-goose/src/styles/06-pages/_home.scss`：收紧 hero 高度、字号、头像与间距。
 
 ## 验收
 
