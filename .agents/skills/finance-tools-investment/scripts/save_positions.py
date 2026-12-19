@@ -44,9 +44,12 @@ def main():
                     if older is None or entry_as_of >= instant(older["as_of"], "iv_cache.as_of"):
                         cache[contract] = entry
                 holding["iv_cache"] = cache
+            incoming.pop("a_share", None)
             content = json.dumps(incoming, ensure_ascii=False, indent=2) + "\n"
+            if "a_share" in current:
+                incoming["a_share"] = current["a_share"]
             write_private(archive, content)
-            write_private(manifest, content)
+            write_private(manifest, json.dumps(incoming, ensure_ascii=False, indent=2) + "\n")
         print(archive)
     except (OSError, ValueError, TypeError, KeyError) as error:
         parser.exit(2, f"输入错误：{error}\n")

@@ -29,6 +29,8 @@ python3 .agents/skills/finance-tools-investment/scripts/price_option.py /path/to
 
 VIX 脚本接收 CSV 路径，例如 `data/vix-history.csv`，输出最近三个收盘、点数变化和两个历史百分位。
 
-核对完完整持仓后，用 `python3 .agents/skills/finance-tools-investment/scripts/save_positions.py /path/to/verified-manifest.json --task-dir task/daily/QBK1_investment` 同步 manifest 和当日持仓快照。输入与当前 manifest 使用同一字段结构和账户参数。
+核对完完整美股持仓后，用 `python3 .agents/skills/finance-tools-investment/scripts/save_positions.py /path/to/verified-manifest.json --task-dir task/daily/QBK1_investment` 同步 manifest 的美元字段和当日美股快照。输入沿用 manifest 根层的美元字段和账户参数。
+
+核对完完整 A 股账户快照后，用 `python3 .agents/skills/finance-tools-investment/scripts/save_a_share_positions.py /path/to/verified-a-share.json --task-dir task/daily/QBK1_investment` 更新同一份 manifest 的 `a_share`。输入为 `a_share` 节点本身，带账本同步时间。两条命令共用写入锁。
 
 每日成交补登调用 `python3 .agents/skills/finance-tools-investment/scripts/log_executions.py <成交结果.json> --task-dir task/daily/QBK1_investment`。输入为 IBKR 成交查询返回的 `{"trades":[...]}`，输出收到的条数、新增条数和更新的日志文件数。
