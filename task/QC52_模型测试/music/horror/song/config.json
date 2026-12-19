@@ -1,0 +1,81 @@
+{
+  "generation": {
+    "abc": {
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "top_k": 30,
+      "repetition_penalty": 1.005,
+      "penalty_window": 100,
+      "min_tokens": 32,
+      "max_tokens": 4096
+    },
+    "semantic": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 100,
+      "repetition_penalty": 1.2,
+      "penalty_window": 50,
+      "min_tokens": 200,
+      "max_tokens": 400
+    },
+    "ode_steps": 8,
+    "ode_method": "midpoint",
+    "context": 24576,
+    "version": "yue2-native-v1"
+  },
+  "overrides": {
+    "semantic": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 100,
+      "repetition_penalty": 1.2,
+      "penalty_window": 50,
+      "min_tokens": 200,
+      "max_tokens": 400
+    },
+    "ode_steps": 8
+  },
+  "cot": "off",
+  "cfg_scale": 1.01,
+  "cfg_negative": "instruction_only",
+  "backend": "mlx",
+  "quantization": "8bit",
+  "model_dtype": "bfloat16",
+  "vae_dtype": "float32",
+  "vae_decode": "halo_crop",
+  "vae_core_frames": 256,
+  "vae_halo_frames": 16,
+  "device": "DeviceType.gpu",
+  "memory_budget_gib": 12.0,
+  "offload_ar": false,
+  "runtime_sha256": "4f559092227855815597e78a3887c4a09bf091fb3ee5be613daa6748fe73df9d",
+  "decoder_release": "standard",
+  "validation_status": "unvalidated",
+  "vae_backend": "mlx",
+  "ar_precision": "8bit",
+  "kv_dtype": "bfloat16",
+  "nar_dtype": "bfloat16",
+  "conditioning_precision": "bf16",
+  "attention_opmath": "float32",
+  "mlx_tf32_enabled": false,
+  "attention_inputs": "native_steel_bfloat16",
+  "query_chunk_size": null,
+  "runtime": {
+    "mlx-yue": "0.1.0",
+    "mlx": "0.32.2",
+    "mlx-lm": "0.31.3",
+    "transformers": "5.10.4",
+    "numpy": "2.2.6",
+    "python": "3.12.14",
+    "macos": "26.6.2"
+  },
+  "upstream_commit": "92a73cc7652fcc1f937855e4b765e0a0edd7ff2e",
+  "execution_guard": "GPUExecution",
+  "rng": {
+    "ar": "request_local_mlx",
+    "acoustic": "numpy_pcg64_fp32_full_song_v1"
+  },
+  "fast_numerics": true,
+  "cfg_execution": "batched_branches",
+  "nar_attention_inputs": "native_steel_bfloat16"
+}

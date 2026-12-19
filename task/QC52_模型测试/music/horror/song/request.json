@@ -1,0 +1,9 @@
+{
+  "style": "Instrumental horror film score, ominous cinematic dark ambient, low droning strings, sparse dissonant piano notes, eerie distant metallic textures, deep rumbling bass, suspenseful slow build, no vocals, no drums, atmospheric, 60 BPM",
+  "lyrics": "[Intro]\n[Instrumental]\n[Outro]",
+  "cot": "off",
+  "seed": 19537,
+  "abc": null,
+  "cfg_scale": null,
+  "id": "horror-ambience"
+}

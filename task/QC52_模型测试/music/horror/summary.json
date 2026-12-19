@@ -1,0 +1,68 @@
+{
+  "status": "complete",
+  "audio_path": "/Users/bean/workspace/bean-workbench/task/QC52_模型测试/music/horror/song/audio.flac",
+  "score_path": null,
+  "song_dir": "/Users/bean/workspace/bean-workbench/task/QC52_模型测试/music/horror/song",
+  "plan_dir": "/Users/bean/workspace/bean-workbench/task/QC52_模型测试/music/horror/plan",
+  "sample_rate": 48000,
+  "seconds": 15.998666666666667,
+  "timing": {
+    "abc": {},
+    "semantic": {
+      "seconds": 9.44009866612032,
+      "prefill_seconds": 2.1899422081187367,
+      "ttft_seconds": 2.740516415797174,
+      "output_tokens": 400,
+      "content_tokens": 400,
+      "output_tps": 42.37243848261509,
+      "prefix_tokens": 83,
+      "cfg_branches": 2,
+      "execution": "pipelined-paired",
+      "attention": "sdpa",
+      "backend": "mlx"
+    },
+    "nar_seconds": 10.98988562496379,
+    "vae_seconds": 1.7878368329256773,
+    "load": {
+      "ar_load_events_seconds": [
+        1.1327139171771705
+      ],
+      "ar_load_seconds": 1.1327139171771705,
+      "conditioning_load_events_seconds": [
+        0.7263642502948642
+      ],
+      "conditioning_load_seconds": 0.7263642502948642,
+      "nar_load_events_seconds": [
+        0.732770792208612
+      ],
+      "nar_load_seconds": 0.732770792208612,
+      "vae_load_events_seconds": [
+        0.4579360829666257
+      ],
+      "vae_load_seconds": 0.4579360829666257
+    },
+    "e2e_seconds": 28.17852987535298,
+    "stages": {
+      "Loading 8bit AR model": 1.133,
+      "Generating song": 9.447,
+      "Loading BF16 acoustic conditioning": 0.726,
+      "Conditioning acoustic model": 1.804,
+      "Loading acoustic model": 0.733,
+      "Synthesizing audio": 7.63,
+      "Loading MLX audio decoder": 0.458,
+      "Decoding audio": 1.294
+    }
+  },
+  "truncated": {
+    "abc": false,
+    "semantic": true
+  },
+  "identity": "b03197f443794bb4acbd82ccc738699434d8e21d28dfcebf626a7b7ed57ac40e",
+  "preset": "fast",
+  "precision": "8bit",
+  "ode_steps": 8,
+  "fast_numerics": true,
+  "low_memory": true,
+  "seed": 19537,
+  "loras": []
+}

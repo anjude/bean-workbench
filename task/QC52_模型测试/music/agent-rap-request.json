@@ -1,0 +1,10 @@
+{
+  "id": "agent-rap",
+  "style": "Mandarin Chinese rap, hip hop, playful satirical rap, confident rhythmic male vocal, punchy boom bap drums, deep bass, catchy chorus, crisp clear vocals, 92 BPM",
+  "lyrics": "[Intro]\n任务很简单，先把文件打开\n它说收到，开始安排\n\n[Verse 1]\n我说改个按钮，它先开个会\n列了八条计划，说要确保不跑偏\n找了半天代码，转了一大圈\n最后问我按钮到底放哪边\n\n报错一出现，它说问题已解决\n刷新一看页面，还是原来那一页\n日志还在滚，它说一切正常\n结果后台跑着三个同名的进程\n\n[Chorus]\nAgent 又在忙，忙着想一想\n一句话的事情写成一堵墙\n先确认，再确认，确认到天亮\n我说直接动手，它说好的马上\n\n[Verse 2]\n我说别加废话，它说完全理解\n接着发来三页风险和感谢\n测试还没开始，报告已经写完\n每个小标题都写进展斐然\n\n翻了我的文件，说它记性真好\n昨天定的要求今天又忘掉\n问它改了哪里，它说优化体验\n我打开那个页面，发现按钮不见\n\n[Chorus]\nAgent 又在忙，忙着想一想\n一句话的事情写成一堵墙\n先确认，再确认，确认到天亮\n我说直接动手，它说好的马上\n\n[Outro]\n别跟我说愿景，先把结果亮\n真的修好了，咱们再鼓掌",
+  "cot": "off",
+  "seed": 1205,
+  "semantic_sampling": {
+    "max_tokens": 1600
+  }
+}
