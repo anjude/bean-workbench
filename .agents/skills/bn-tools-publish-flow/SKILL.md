@@ -7,6 +7,8 @@ description: 公众号素材上传、草稿箱、发布提交与结果查询工�
 
 输入为主题内已确认的稿件与排版 HTML；排版见 `bn-tools-format-flow`，辅助编辑见 `bn-tools-edit-flow`。执行入口 `scripts/publish.py` 仅依赖 Python 标准库。命令在工作台根目录执行，`TOPIC` 指当前选题目录。
 
+发布前若需为 beannote 新制作封面或正文插图，按 `bn-tools-format-flow` 调用 `tools-whiteboard-illustration`；已有选定图片直接沿用。图片处理完成后再上传并排版，遵循用户对草稿或发布的授权。
+
 ## 凭证
 
 优先环境变量 `WECHAT_APPID` / `WECHAT_APPSECRET`，否则读工作台 `.agents/local-config/wechat/credentials`（两行，AppID、AppSecret，权限 600）。可用 `WECHAT_KEY_FILE` 指定受限文件。不要从业务配置整份复制凭证，不把密钥、token 写入文档或 Git。

@@ -52,6 +52,24 @@ TEMPLATES = {
         "heading_color": "#9a4c0b", "emphasis_color": "#c96b15",
         "quote_bg": "#fef5ee", "card_bg": "#fafafa",
         "description": "温暖活泼，橙色氛围，适用于职场故事和生活随笔"
+    },
+    "质感风": {
+        "name": "质感风", "accent_color": "#b2945e",
+        "heading_color": "#24483c", "emphasis_color": "#846a3e",
+        "quote_bg": "#f4f1e9", "card_bg": "#f7f5ef",
+        "layout": "editorial",
+        "config": {"font": {"body_size": "15px", "line_height": "2.0", "letter_spacing": "0.4px"},
+                   "spacing": {"paragraph_margin": "22px", "section_margin_top": "30px", "heading_bottom_margin": "10px"}},
+        "description": "松柏绿与低饱和金色，留白更宽，章节标题带细边线"
+    },
+    "杂志风": {
+        "name": "杂志风", "accent_color": "#b8523b",
+        "heading_color": "#292b2a", "emphasis_color": "#a44634",
+        "quote_bg": "#f7f2ec", "card_bg": "#f4eee7",
+        "layout": "magazine",
+        "config": {"font": {"title_size": "28px", "heading_size": "20px", "body_size": "15px", "line_height": "1.9", "letter_spacing": "0.3px"},
+                   "spacing": {"paragraph_margin": "20px", "section_margin_top": "32px", "heading_bottom_margin": "12px"}},
+        "description": "编辑部风格的深色标题、砖红点缀与纸感引用区"
     }
 }
 
@@ -365,7 +383,7 @@ class WeChatHTMLGenerator:
         for key in ("accent_color", "heading_color", "emphasis_color", "quote_bg", "card_bg"):
             if custom_config and key in custom_config:
                 self.template[key] = custom_config[key]
-        self.config = self._merge_config(custom_config)
+        self.config = self._merge_config(custom_config, self.template.get("config"))
         self.header_html = header_html.strip()
         self.footer_html = footer_html.strip()
         custom_font = (custom_config or {}).get("font", {})
@@ -373,13 +391,14 @@ class WeChatHTMLGenerator:
             if key not in custom_font:
                 self.config["font"][key] = self.template[key]
 
-    def _merge_config(self, custom):
+    def _merge_config(self, custom, template_config=None):
         config = json.loads(json.dumps(DEFAULT_STYLE))
+        for source in (template_config or {}, custom or {}):
+            for key in ("font", "spacing", "image", "card"):
+                if key in source:
+                    config[key].update(source[key])
         if not custom:
             return config
-        for key in ("font", "spacing", "image", "card"):
-            if key in custom:
-                config[key].update(custom[key])
         if "title_style" in custom:
             config["title_style"] = custom["title_style"]
         if "heading_numbering" in custom:
@@ -406,6 +425,17 @@ class WeChatHTMLGenerator:
         bt = block["type"]
 
         if bt == "heading_1":
+            if t.get("layout") in ("editorial", "magazine"):
+                align = "left" if t["layout"] == "editorial" else "center"
+                rule = (f'<section style="width:44px;height:2px;background:{t["accent_color"]};margin:14px 0 20px 0;"></section>'
+                        if align == "left" else
+                        f'<section style="width:38px;height:2px;background:{t["accent_color"]};margin:14px auto 20px auto;"></section>')
+                return (
+                    f'<{tag} style="padding:{s["section_margin_top"]} {s["padding_left_right"]} 0 {s["padding_left_right"]};">\n'
+                    f'  <h1 style="font-size:{f["title_size"]};font-weight:{f["heading_weight"]};color:{f["heading_color"]};line-height:1.45;margin:0;letter-spacing:{"1px" if align == "left" else "2px"};text-align:{align};">{self._inline_text(block["content"])}</h1>\n'
+                    f'  {rule}\n'
+                    f'</{tag}>'
+                )
             return (
                 f'<{tag} style="padding:{s["section_margin_top"]} {s["padding_left_right"]} 0 {s["padding_left_right"]};">\n'
                 f'  <h1 style="font-size:{f["title_size"]};font-weight:{f["heading_weight"]};color:{f["heading_color"]};line-height:1.5;margin:0 0 {s["heading_bottom_margin"]} 0;letter-spacing:{f["letter_spacing"]};">{self._inline_text(block["content"])}</h1>\n'
@@ -414,6 +444,19 @@ class WeChatHTMLGenerator:
             )
 
         if bt == "heading_2":
+            if t.get("layout") == "editorial":
+                return (
+                    f'<{tag} style="padding:{s["section_margin_top"]} 12px 0 12px;border-left:3px solid {t["accent_color"]};">\n'
+                    f'  <h2 style="font-size:{f["heading_size"]};font-weight:{f["heading_weight"]};color:{f["heading_color"]};line-height:1.5;margin:0 0 {s["heading_bottom_margin"]} 0;">{self._inline_text(block["content"])}</h2>\n'
+                    f'</{tag}>'
+                )
+            if t.get("layout") == "magazine":
+                return (
+                    f'<{tag} style="padding:{s["section_margin_top"]} 0 0 0;">\n'
+                    f'  <h2 style="font-size:{f["heading_size"]};font-weight:{f["heading_weight"]};color:{f["heading_color"]};line-height:1.5;margin:0 0 7px 0;">{self._inline_text(block["content"])}</h2>\n'
+                    f'  <section style="width:28px;height:2px;background:{t["accent_color"]};margin-bottom:{s["heading_bottom_margin"]};"></section>\n'
+                    f'</{tag}>'
+                )
             num = ""
             if self.config["heading_numbering"]:
                 n = self._cn_num(hi)
@@ -442,6 +485,22 @@ class WeChatHTMLGenerator:
             )
 
         if bt == "quote":
+            if t.get("layout") == "editorial":
+                return (
+                    f'<{tag} style="padding:0 {s["padding_left_right"]};">\n'
+                    f'  <blockquote style="background:{t["quote_bg"]};border-left:2px solid {t["accent_color"]};border-radius:0;padding:16px 20px;margin:0 0 {s["paragraph_margin"]} 0;">\n'
+                    f'    <p style="font-size:{f["quote_size"]};color:{f["body_color"]};line-height:{f["line_height"]};margin:0;letter-spacing:{f["letter_spacing"]};">{self._inline_text(block["content"])}</p>\n'
+                    f'  </blockquote>\n'
+                    f'</{tag}>'
+                )
+            if t.get("layout") == "magazine":
+                return (
+                    f'<{tag} style="padding:0 {s["padding_left_right"]};">\n'
+                    f'  <blockquote style="background:{t["quote_bg"]};border:0;border-radius:0;padding:18px 20px;margin:0 0 {s["paragraph_margin"]} 0;">\n'
+                    f'    <p style="font-size:{f["quote_size"]};color:{f["body_color"]};line-height:{f["line_height"]};margin:0;border-left:2px solid {t["accent_color"]};padding-left:14px;letter-spacing:{f["letter_spacing"]};">{self._inline_text(block["content"])}</p>\n'
+                    f'  </blockquote>\n'
+                    f'</{tag}>'
+                )
             return (
                 f'<{tag} style="padding:0 {s["padding_left_right"]} 0 {s["padding_left_right"]};">\n'
                 f'  <blockquote style="background:{t["quote_bg"]};border-left:4px solid {t["accent_color"]};border-radius:0 8px 8px 0;padding:16px 20px;margin:0 0 {s["paragraph_margin"]} 0;">\n'
@@ -526,12 +585,27 @@ class WeChatHTMLGenerator:
 
         title_html = ""
         if article_title and include_title:
-            title_html = (
+            if t.get("layout") == "editorial":
+                title_html = (
+                    f'<section style="padding:32px {s["padding_left_right"]} 12px {s["padding_left_right"]};">'
+                    f'<div style="width:38px;height:2px;background:{t["accent_color"]};margin:0 0 16px 0;"></div>'
+                    f'<h1 style="font-size:{f["title_size"]};font-weight:{f["heading_weight"]};color:{f["heading_color"]};line-height:1.45;margin:0;text-align:left;letter-spacing:1px;">{escape(article_title)}</h1>'
+                    f'</section>'
+                )
+            elif t.get("layout") == "magazine":
+                title_html = (
+                    f'<section style="padding:32px {s["padding_left_right"]} 12px {s["padding_left_right"]};">'
+                    f'<h1 style="font-size:{f["title_size"]};font-weight:{f["heading_weight"]};color:{f["heading_color"]};line-height:1.45;margin:0;text-align:center;letter-spacing:2px;">{escape(article_title)}</h1>'
+                    f'<div style="width:38px;height:2px;background:{t["accent_color"]};margin:16px auto 0 auto;"></div>'
+                    f'</section>'
+                )
+            else:
+                title_html = (
                 f'  <section style="padding:30px {s["padding_left_right"]} 10px {s["padding_left_right"]};">\n'
                 f'    <h1 style="font-size:{f["title_size"]};font-weight:{f["heading_weight"]};color:{f["heading_color"]};line-height:1.5;margin:0 0 16px 0;text-align:center;letter-spacing:2px;">{escape(article_title)}</h1>\n'
                 f'    <section style="width:40px;height:3px;background:{t["accent_color"]};border-radius:2px;margin:0 auto 20px auto;"></section>\n'
                 f'  </section>'
-            )
+                )
 
         return (
             f'<section style="margin:0 auto;max-width:677px;padding:0;font-family:-apple-system,BlinkMacSystemFont,\'Helvetica Neue\',\'PingFang SC\',\'Microsoft YaHei\',sans-serif;">\n'
@@ -549,12 +623,27 @@ class WeChatHTMLGenerator:
         content_html = self.generate(blocks, article_title, include_title=False)
         title_preview = ""
         if article_title:
-            title_preview = (
+            if t.get("layout") == "editorial":
+                title_preview = (
+                    f'<div class="preview-title" style="padding:32px {self.config["spacing"]["padding_left_right"]} 12px;">'
+                    f'<div style="width:38px;height:2px;background:{t["accent_color"]};margin:0 0 16px;"></div>'
+                    f'<h1 style="font-size:{f["title_size"]};font-weight:{f["heading_weight"]};color:{f["heading_color"]};line-height:1.45;margin:0;text-align:left;letter-spacing:1px;">{escape(article_title)}</h1>'
+                    f'</div>'
+                )
+            elif t.get("layout") == "magazine":
+                title_preview = (
+                    f'<div class="preview-title" style="padding:32px {self.config["spacing"]["padding_left_right"]} 12px;">'
+                    f'<h1 style="font-size:{f["title_size"]};font-weight:{f["heading_weight"]};color:{f["heading_color"]};line-height:1.45;margin:0;text-align:center;letter-spacing:2px;">{escape(article_title)}</h1>'
+                    f'<div style="width:38px;height:2px;background:{t["accent_color"]};margin:16px auto 0;"></div>'
+                    f'</div>'
+                )
+            else:
+                title_preview = (
                 f'<div class="preview-title" style="padding:30px {self.config["spacing"]["padding_left_right"]} 10px {self.config["spacing"]["padding_left_right"]};">'
                 f'<h1 style="font-size:{f["title_size"]};font-weight:{f["heading_weight"]};color:{f["heading_color"]};line-height:1.5;margin:0 0 16px 0;text-align:center;letter-spacing:2px;">{escape(article_title)}</h1>'
                 f'<div style="width:40px;height:3px;background:{t["accent_color"]};border-radius:2px;margin:0 auto 20px auto;"></div>'
                 f'</div>'
-            )
+                )
         summary = (
             f'模板：{template_name} | '
             f'强调色：{t["accent_color"]} | '
