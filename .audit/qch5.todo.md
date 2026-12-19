@@ -1,0 +1,6 @@
+- [x] Frame
+- [x] Fan out
+- [ ] Cross-judge skip: 评委和候选均为 Terra
+- [x] Pick
+- [x] Graft
+- [x] Verify
