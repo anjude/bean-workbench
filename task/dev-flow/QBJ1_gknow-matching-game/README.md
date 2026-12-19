@@ -6,7 +6,7 @@
 
 ## 范围
 
-- 业务仓：[`business-repo/uni-gknow`](../../../business-repo/uni-gknow/README.md)，属于「鹅懂个啥」小程序；产品长期上下文见[产品文档](../../../business-repo/uni-gknow/docs/README.md)，日常开发上下文见 [`task/daily/QB81_gknow/`](../../daily/QB81_gknow/README.md)。
+- 业务仓：[`business-repo/uni-chill-goose`](../../../business-repo/uni-chill-goose/README.md)，属于「鹅懂个啥」小程序；产品长期上下文见[产品文档](../../../business-repo/uni-chill-goose/docs/README.md)，日常开发上下文见 [`task/daily/QB81_gknow/`](../../daily/QB81_gknow/README.md)。
 - 本任务的需求记录、方案、开发过程和交接文档。
 
 ## 边界
