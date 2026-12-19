@@ -29,7 +29,7 @@
 
 ### 涉及仓库
 
-- `business-repo/uni-gknow`
+- `business-repo/uni-chill-goose`
 - 工作台任务文档：本目录；日常索引：`task/archive/dev-flow/QA92_gknow-daily/README.md`
 
 ### 涉及库表 / 接口 / 契约
@@ -38,8 +38,8 @@
 
 ### 前端落点
 
-- 探索 tab 所在首页：`business-repo/uni-gknow/src/pages/index/index.vue`
-- 探索功能列表和入口：`business-repo/uni-gknow/src/data/projectCatalog.ts`、`src/composables/useProjectNavigation.ts`
+- 探索 tab 所在首页：`business-repo/uni-chill-goose/src/pages/index/index.vue`
+- 探索功能列表和入口：`business-repo/uni-chill-goose/src/data/projectCatalog.ts`、`src/composables/useProjectNavigation.ts`
 - 新建恋爱副本目录与首个剧本页：`src/pages/game/love-copy/index.vue`、`src/pages/game/love-copy/story/index.vue`
 - 新建单一剧本目录数据和故事数据：`src/data/loveCopyCatalog.ts`、`src/data/loveCopySpeedrunStory.ts`
 - 页面注册：`src/pages.json`
@@ -132,7 +132,7 @@
 
 - 用户确认按修订后的剧本先做第一版；具体内容与风格见[《恋爱速通版·分幕稿（三稿）》](plans/恋爱速通版剧本初稿.md)。
 - 探索页有独立恋爱副本卡片；目录和故事页独立注册，首个故事通过 `storyId` 加载，复用 `ImmersiveStoryPlayer`。
-- 小程序构建产物：`business-repo/uni-gknow/dist/build/mp-weixin/`，可在微信开发者工具导入体验。
+- 小程序构建产物：`business-repo/uni-chill-goose/dist/build/mp-weixin/`，可在微信开发者工具导入体验。
 - `npm run type-check`、`npm run build:mp-weixin`、工作台与业务仓 `git diff --check` 均通过。
 - 当前构建针对业务仓工作区执行，其中包含已存在的“中奖后”人生副本未提交改动。
 - 此前七幕版已在微信开发者工具模拟器走通；本轮 28 幕与场景图已重新编译，图片路径和两处互动承接已核对，新版目标端阅读效果待用户体验。
