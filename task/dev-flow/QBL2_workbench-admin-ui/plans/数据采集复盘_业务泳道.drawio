@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-11-29T12:00:00.000Z" agent="Codex" version="32.6.10" type="device">
+  <diagram id="metrics-swimlane" name="数据采集业务泳道">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lane_user" value="用户" style="swimlane;horizontal=1;startSize=38;rounded=0;html=1;whiteSpace=wrap;fillColor=#E0EBFA;swimlaneFillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="200" height="770" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ui" value="工作台网页" style="swimlane;horizontal=1;startSize=38;rounded=0;html=1;whiteSpace=wrap;fillColor=#E8EEF4;swimlaneFillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="0" width="200" height="770" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_srv" value="工作台本机服务" style="swimlane;horizontal=1;startSize=38;rounded=0;html=1;whiteSpace=wrap;fillColor=#DEF0E7;swimlaneFillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="0" width="200" height="770" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_wx" value="微信统计 API" style="swimlane;horizontal=1;startSize=38;rounded=0;html=1;whiteSpace=wrap;fillColor=#E8EEF4;swimlaneFillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="0" width="200" height="770" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_chrome" value="专用 Chrome / CDP" style="swimlane;horizontal=1;startSize=38;rounded=0;html=1;whiteSpace=wrap;fillColor=#E0EBFA;swimlaneFillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="0" width="200" height="770" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_xhs" value="小红书创作者中心" style="swimlane;horizontal=1;startSize=38;rounded=0;html=1;whiteSpace=wrap;fillColor=#E8EEF4;swimlaneFillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="0" width="200" height="770" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_db" value="本机 SQLite" style="swimlane;horizontal=1;startSize=38;rounded=0;html=1;whiteSpace=wrap;fillColor=#DEF0E7;swimlaneFillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="0" width="200" height="770" as="geometry" />
+        </mxCell>
+        <mxCell id="u_sync" value="打开数据页并点击同步" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="160" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_sync" value="POST /api/metrics/sync" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="220" y="80" width="160" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_start" value="启动两个只读适配器" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="80" width="160" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="u_login" value="首次使用：在专用浏览器手动登录" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="200" width="160" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="wx_req" value="查询最近 30 个发表日的文章明细" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="200" width="160" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="wx_resp" value="返回指标 / 延迟 / 权限错误" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DFF0E5;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="290" width="160" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="chrome_open" value="连接专用浏览器&#10;读取已登录页面" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="200" width="160" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="xhs_page" value="返回笔记卡片与可见指标" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DFF0E5;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="200" width="160" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_norm" value="规范化数据并区分未知值" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="390" width="160" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_fail" value="来源失败：记录错误，保留旧快照" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAE3E1;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="500" width="160" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="db_snap" value="按内容 ID 保存作品和日期快照" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="390" width="170" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_done" value="显示逐平台结果、错误和时间" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="220" y="500" width="160" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="u_link" value="选择主题关联未匹配作品" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="640" width="160" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_link" value="提交主题关联" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="220" y="640" width="160" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_link" value="校验主题并计算复盘窗口" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="412" y="640" width="175" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="db_link" value="保存 topic_slug 并查询快照" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8AACC9;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="640" width="170" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#536E8A;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="u_sync" target="ui_sync">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#536E8A;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="ui_sync" target="srv_start">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#536E8A;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="srv_start" target="wx_req">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#536E8A;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="wx_req" target="wx_resp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#536E8A;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="wx_resp" target="srv_norm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#536E8A;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="srv_start" target="chrome_open">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#536E8A;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="chrome_open" target="xhs_page">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#536E8A;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="xhs_page" target="srv_norm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="本人完成登录" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D6A13A;endArrow=block;endFill=1;fontSize=11;dashed=1;" edge="1" parent="1" source="u_login" target="chrome_open">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="成功时写入" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#536E8A;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="srv_norm" target="db_snap">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="异常 / 未登录" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97972;endArrow=block;endFill=1;fontSize=11;dashed=1;" edge="1" parent="1" source="srv_norm" target="srv_fail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#536E8A;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="db_snap" target="ui_done">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#536E8A;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="srv_fail" target="ui_done">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#536E8A;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="u_link" target="ui_link">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#536E8A;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="ui_link" target="srv_link">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#536E8A;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="srv_link" target="db_link">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="关联与 1/3/7 日数据" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#536E8A;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="db_link" target="ui_done">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
