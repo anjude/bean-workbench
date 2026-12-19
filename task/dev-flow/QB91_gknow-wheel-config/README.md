@@ -6,7 +6,7 @@
 
 ## 范围
 
-- `business-repo/uni-gknow`：大转盘配置加载与展示。
+- `business-repo/uni-chill-goose`：大转盘配置加载与展示。
 - `business-repo/backend-superone`：大转盘配置托管接口及数据持久化。
 - `business-repo/frontend-contracts`：如需新增或调整跨端 API 契约。
 - 本地操作日志、自定义转盘和选项仅保存在当前设备，本期不做账号云同步。

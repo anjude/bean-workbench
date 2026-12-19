@@ -14,7 +14,7 @@
 
 - wheel 增加 `option_mode`，增加筛选条件分页查询并同步契约 —— `business-repo/backend-superone/internal/domain/wheel/`、`business-repo/frontend-contracts/openapi/gknow_wheel_api.yaml`
 - `where-to-go` 使用 `filter_first`，默认筛选深圳，城市单选、其他维度多选 —— `task/dev-flow/QB91_gknow-wheel-config/seed/first-batch.json`
-- 小程序进入筛选优先 wheel 时直接展示筛选行，并按条件重建候选 —— `business-repo/uni-gknow/src/pages/tools/wheel/index.vue`
+- 小程序进入筛选优先 wheel 时直接展示筛选行，并按条件重建候选 —— `business-repo/uni-chill-goose/src/pages/tools/wheel/index.vue`
 - test DDL 与 HTTP + DB 回归 —— `business-repo/backend-superone/scripts/migration/sql/20261110_add_gknow_wheel_option_mode.sql`、`autotest/wheel_test.go`
 
 ## 过程记录
