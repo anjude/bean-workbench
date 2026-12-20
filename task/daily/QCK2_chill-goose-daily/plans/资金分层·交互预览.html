@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>资金分层 · 最小方案交互预览</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#efede6;color:#303732;font:15px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif}
+header{max-width:1180px;margin:30px auto 18px;padding:0 24px}
+h1{font-size:25px;margin:0 0 10px}
+header .lead{font-size:16px;line-height:1.7;color:#465044;margin:0 0 8px}
+header .hint,.foot{color:#798276;line-height:1.7;font-size:13px}
+.board{display:flex;gap:34px;justify-content:center;align-items:flex-start;overflow-x:auto;padding:10px 24px 26px}
+.option{flex:0 0 378px}
+.label{font-weight:700;margin:0 0 12px;font-size:15px}
+.label span{font-weight:400;color:#7c867b;font-size:13px;margin-left:8px}
+.link{border:0;background:none;color:#5c7c56;cursor:pointer;font-size:13px;margin-left:10px}
+.phone{height:790px;background:#f7f5ed;border:1px solid #d4d8ca;border-radius:28px;box-shadow:0 12px 32px #48534015;overflow:auto;scrollbar-width:thin}
+.top{padding:24px 22px 12px;position:sticky;top:0;background:#f7f5edf2;z-index:2;border-bottom:1px solid #e6e9df}
+.nav{display:flex;justify-content:space-between;font-size:13px;color:#738073}
+.nav b{color:#3f4a41;font-weight:600}
+.content{padding:14px 22px 40px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:#789077;margin:16px 0 6px}
+.content h2{font-size:21px;margin:6px 0 8px;line-height:1.45}
+.content h3{font-size:16px;margin:0 0 8px}
+.desc{line-height:1.7;color:#667265;font-size:13px;margin:6px 0}
+.card{background:#fffefa;border:1px solid #e5e9dd;border-radius:15px;padding:16px;margin:12px 0}
+.card.tint{background:#f3f6ee}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.muted{color:#8a9588;font-size:12px}
+.tag{background:#eef2e8;color:#61795d;border-radius:20px;padding:4px 9px;font-size:11px;white-space:nowrap}
+.tag.warn{background:#f6eee1;color:#9a7440}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #e7ebdf;font-size:13px}
+.kv:last-child{border-bottom:0}
+.kv b{font-weight:600;color:#3d473e}
+.q{background:#f6f3e9;border-left:3px solid #c2a878;padding:11px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px;line-height:1.6}
+.field{display:block;margin:12px 0;font-size:13px;color:#556151}
+.field small{display:block;color:#98a398;margin-top:5px;line-height:1.5}
+.field input,.field textarea{display:block;width:100%;margin-top:7px;border:1px solid #dce4d8;border-radius:9px;padding:10px 11px;background:#fff;font:inherit;color:#303732}
+.field textarea{resize:vertical;min-height:44px}
+.layer{border:1px solid #e3e8dc;border-radius:11px;padding:12px;margin:10px 0;background:#fff}
+.layer .nm{font-weight:600;font-size:14px;margin-bottom:4px}
+.layer .ask{font-size:12px;color:#8a7452;line-height:1.6;margin-top:8px;padding-top:8px;border-top:1px dashed #ebe6d8}
+.nums{display:flex;gap:10px}
+.nums .field{flex:1;margin:8px 0}
+.check{background:#f0f5ec;border-radius:10px;padding:11px 13px;font-size:12px;line-height:1.7;color:#4c5c4a;margin:10px 0}
+.btn{border:0;background:#708d6d;color:#fff;border-radius:10px;padding:11px 16px;font:inherit;font-size:14px;cursor:pointer}
+.btn.full{width:100%;margin-top:8px}
+.btn.ghost{background:#ecefe5;color:#5c6a5b}
+.seg{display:flex;gap:7px;margin:10px 0;flex-wrap:wrap}
+.seg button{border:1px solid #d8e0d2;background:#fff;border-radius:18px;padding:7px 11px;font-size:12px;color:#5c6a5b;cursor:pointer}
+.seg button.on{background:#708d6d;color:#fff;border-color:#708d6d}
+.note{font-size:12px;color:#96a095;line-height:1.6;margin:8px 0}
+.info{max-width:1180px;margin:6px auto 50px;padding:0 24px;display:flex;gap:20px;flex-wrap:wrap}
+.info section{flex:1 1 420px;background:#fbfaf4;border:1px solid #e1e5d8;border-radius:14px;padding:18px 20px}
+.info h3{margin:0 0 10px;font-size:16px}
+.info p,.info li{font-size:13px;line-height:1.75;color:#5e6a5e}
+.info ul{margin:8px 0;padding-left:20px}
+.info .yes{color:#5f7d5b}.info .no{color:#9b7443}
+.zoom .option{display:none}
+.zoom .option.selected{display:block;flex:0 0 420px;margin:0 auto}
+.zoom .phone{height:82vh}
+</style>
+</head>
+<body>
+<header>
+  <h1>资金分层 · 最小方案交互预览</h1>
+  <p class="lead">不替你算该投多少钱。只做一件事：把「这笔钱最早什么时候要用」写下来，自己分三层，过几天再打开看一遍。</p>
+  <p class="hint">纯演示。填写只存在本浏览器，不接业务代码、不接行情、不输出金额建议或投资建议。带「示例」的是预填数据，正式版默认空、不预填比例。</p>
+</header>
+
+<div class="board" id="board">
+  <section class="option" data-id="a">
+    <div class="label">01 · 首次使用<span>带入 Easy 已有数据，只问一个问题</span><button class="link zoomer">放大</button></div>
+    <div class="phone">
+      <div class="top"><div class="nav"><span>‹　资金安排</span><b>首次使用</b></div></div>
+      <div class="content" id="a"></div>
+    </div>
+  </section>
+  <section class="option" data-id="b">
+    <div class="label">02 · 再次打开<span>改一个条件，看自己填的边界</span><button class="link zoomer">放大</button></div>
+    <div class="phone">
+      <div class="top"><div class="nav"><span>‹　资金安排</span><b>再次打开</b></div></div>
+      <div class="content" id="b"></div>
+    </div>
+  </section>
+</div>
+
+<div class="info">
+  <section>
+    <h3>为什么不是换皮计算器</h3>
+    <ul>
+      <li>Easy 回答「按当前收支，多久达到某个资产目标」——时间轴上的单点预测，输出达标月数和关卡。</li>
+      <li>这里回答「同一时点，这笔钱哪部分能承受波动」——结构划分，输出你自己的填写和检查问题。</li>
+      <li>判据：去掉数字推演后仍然成立。这里没有任何收益率、目标金额、投入建议，只记录用途和自填分层。</li>
+    </ul>
+  </section>
+  <section>
+    <h3>依据与假设（要分清）</h3>
+    <p><span class="yes">有依据：</span>交接明确不做 AI、否决股票研究表单、别都做成计算器；Easy 的收入/开支/资产字段已核实存在；理财三张道卡已存在。</p>
+    <p><span class="no">纯假设：</span>用户反复遇到的是「钱什么时候要用」；用户愿意在小程序填金额和用途。这个预览就是用来验证假设的，不是结论。</p>
+    <p><span class="no">最弱处：</span>若只填一次不回来，它退化成一次性卡片，而公众号文章就能做——那时没有存在理由。</p>
+  </section>
+</div>
+
+<p class="foot">示例人物：小林，28 岁，税后月收入 15000，当前月开支 5000，期望月开支 8000，可投资资产 300000。数据取自 QCC1 的 Easy 模式示例。本页为讨论用预览，不写入任何业务系统。</p>
+
+<script>
+const KEY='goose-fund-layers-demo';
+const SAMPLE={
+  purpose:'两年后换城市',
+  layers:[
+    {amount:'80000',note:'换城市时搬家和过渡用'},
+    {amount:'30000',note:'我自己想留的应急钱'},
+    {amount:'',note:''}
+  ]
+};
+const EASY={pay:'15,000',now:'5,000',ideal:'8,000',asset:'300,000',age:'28'};
+const NAMES=['近期要用的钱','应急保留','可长期波动'];
+const ASKS=[
+  '这笔钱最早什么时候要用？如果提前要用，有别的来源吗？',
+  '如果收入中断，这笔钱能覆盖多久的生活？多久算够，由你自己判断。',
+  '如果这笔钱一段时间里少了三成，你的生活安排和心情会怎样？'
+];
+function load(){try{return {...SAMPLE,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return {...SAMPLE}}}
+let state=load();
+let previewPurpose=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(n){return n.replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+
+function renderA(){
+  const fromEasy=`<div class="card tint">
+    <div class="row"><h3>你已经在 Easy 填过的</h3><span class="tag">来自 Easy · 不用重填</span></div>
+    <div class="kv"><span>税后月收入</span><b>${EASY.pay}</b></div>
+    <div class="kv"><span>当前每月开支</span><b>${EASY.now}</b></div>
+    <div class="kv"><span>期望每月开支</span><b>${EASY.ideal}</b></div>
+    <div class="kv"><span>可投资资产</span><b>${EASY.asset}</b></div>
+    <div class="kv"><span>年龄</span><b>${EASY.age}</b></div>
+    <p class="note">这些字段 easy.ts 里都有，直接读。年龄等个别字段在 Easy 不持久保存，实际实现需补。</p>
+  </div>`;
+  const question=`<div class="eyebrow">现在只问一个问题</div>
+    <div class="q">这笔钱最早什么时候要用？</div>
+    <label class="field">你填的目的 <span class="tag">示例 · 你填的</span>
+      <input data-purpose value="${esc(state.purpose)}" placeholder="比如：两年后换城市">
+      <small>这是你写的目的，不是系统给你的建议。</small>
+    </label>`;
+  const layers=`<div class="eyebrow">你自己分三层 <span class="tag">示例 · 你填的</span></div>`+
+    state.layers.map((l,i)=>`<div class="layer">
+      <div class="nm">${NAMES[i]}</div>
+      <div class="nums">
+        <label class="field">金额（元）<input type="number" min="0" step="1000" data-layer="${i}" data-k="amount" value="${esc(l.amount)}" placeholder="自己填"></label>
+      </div>
+      <label class="field">这笔是做什么用的<input data-layer="${i}" data-k="note" value="${esc(l.note)}" placeholder="自己写"></label>
+      <div class="ask">检查问题：${ASKS[i]}</div>
+    </div>`).join('');
+  const check=`<div class="check" id="a-check"></div>
+    <button class="btn full" data-next>保存，看看几天后再打开</button>
+    <p class="note">保存只写在本浏览器。工具不替你算剩余多少、不推荐比例、不告诉你该投多少。</p>`;
+  document.getElementById('a').innerHTML=fromEasy+question+layers+check;
+  updateCheck();
+}
+function updateCheck(){
+  const sum=state.layers.reduce((a,l)=>a+(Number(l.amount)||0),0);
+  const el=document.getElementById('a-check');
+  if(!el)return;
+  el.innerHTML=`你填的三层合计 <b>${fmt(String(sum))}</b> 元 ／ Easy 里的可投资资产 <b>300,000</b> 元。<br>`+
+    (sum>300000?'合计已经超过你填的可投资资产，请自己核对。<br>':'')+
+    `这些数字都来自你的填写，没有系统推荐值。`;
+}
+function renderB(){
+  const purpose=previewPurpose ?? (state.purpose||'（还没填）');
+  const seg=`<div class="eyebrow">改一个条件试试</div>
+    <div class="seg">
+      <button data-p="两年后换城市" class="${purpose==='两年后换城市'?'on':''}">没变</button>
+      <button data-p="一年后换城市" class="${purpose==='一年后换城市'?'on':''}">改成一年后</button>
+      <button data-p="说不准，可能随时用" class="${purpose==='说不准，可能随时用'?'on':''}">改成不确定</button>
+    </div>`;
+  const layers=state.layers.map((l,i)=>`<div class="layer">
+      <div class="row"><div class="nm">${NAMES[i]}</div><span class="tag ${l.amount?'':'warn'}">${l.amount?'你填的':'未填'}</span></div>
+      <div class="kv"><span>金额</span><b>${l.amount?fmt(l.amount)+' 元':'—'}</b></div>
+      <div class="kv"><span>用途</span><b>${esc(l.note||'—')}</b></div>
+      <div class="ask">检查问题：${ASKS[i]}${i===0?'<br><span style="color:#9a7443">你填的时间：'+esc(purpose)+'</span>':''}</div>
+    </div>`).join('');
+  document.getElementById('b').innerHTML=`
+    <div class="eyebrow">你上次填的</div>
+    <div class="q">这笔钱最早什么时候要用：<b>${esc(purpose)}</b></div>
+    ${seg}
+    <div class="eyebrow">当时的分层</div>
+    ${layers}
+    <div class="check">改动后，工具只更新「你填的时间」这行，让你自己重新看一遍检查问题。<br>它不会告诉你该挪多少钱、也不会改你的金额。</div>
+    <button class="btn ghost full" data-reset>重置为示例</button>`;
+}
+function render(){renderA();renderB()}
+
+document.getElementById('a').addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.purpose!==undefined){state.purpose=t.value;save();renderB()}
+  else if(t.dataset.layer!==undefined){state.layers[+t.dataset.layer][t.dataset.k]=t.value;save();updateCheck();renderB()}
+});
+document.getElementById('b').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.dataset.p!==undefined){previewPurpose=t.dataset.p;renderB()}
+  if(t.hasAttribute('data-reset')){state=JSON.parse(JSON.stringify(SAMPLE));previewPurpose=null;save();render()}
+});
+document.getElementById('a').addEventListener('click',e=>{
+  if(e.target.hasAttribute('data-next')){
+    document.querySelector('.option[data-id="b"] .phone').scrollTo({top:0,behavior:'smooth'});
+    document.getElementById('b').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+});
+document.querySelectorAll('.zoomer').forEach(btn=>btn.onclick=()=>{
+  const opt=btn.closest('.option'),board=document.getElementById('board');
+  const on=opt.classList.contains('selected');
+  document.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+  board.classList.toggle('zoom',!on);
+  if(!on)opt.classList.add('selected');
+  btn.textContent=on?'放大':'返回并排';
+});
+render();
+</script>
+</body>
+</html>

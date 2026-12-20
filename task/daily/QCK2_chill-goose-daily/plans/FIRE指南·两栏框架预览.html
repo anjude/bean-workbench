@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIRE 指南 · 两栏框架预览</title>
+<style>
+:root{color-scheme:light;--ink:#2b3430;--muted:#79847b;--green:#66866c;--pale:#e9eee4;--paper:#faf8f1;--border:#e5e7dc}
+*{box-sizing:border-box}body{margin:0;background:#eeeee7;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+header{max-width:1040px;margin:35px auto 20px;padding:0 25px}
+header h1{font-size:23px;letter-spacing:.02em;margin:0 0 9px}
+header p{color:#758077;font-size:14px;line-height:1.7;margin:0}
+.board{display:flex;gap:30px;justify-content:center;align-items:flex-start;overflow-x:auto;padding:10px 26px 50px}
+.variant{flex:0 0 375px;min-width:0}
+.variant-head{display:flex;align-items:center;justify-content:space-between;margin:0 3px 12px}
+.variant-head strong{font-size:15px}
+.variant-head span{font-size:12px;color:#8b958c;margin-left:8px}
+.zoom{color:#68856c;border:0;background:none;font-size:13px}
+.phone{height:780px;overflow:auto;border:1px solid #d8ddd2;border-radius:30px;background:var(--paper);box-shadow:0 15px 34px #344a3112;scrollbar-width:thin;position:relative}
+.top{position:sticky;top:0;z-index:2;background:#faf8f1ef;padding:24px 20px 12px;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.back{border:0;background:transparent;color:#4e6452;padding:3px 8px 3px 0}
+.dots{color:#829084;letter-spacing:2px}
+.page{padding:4px 20px 32px}
+.toast{display:none;position:absolute;left:50%;bottom:34px;transform:translateX(-50%);background:#3f5141;color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;z-index:5}
+.kicker{font-size:11px;color:#8c998d;letter-spacing:.13em}
+.title{font-size:24px;line-height:1.35;margin:8px 0}
+.subtitle{font-size:13px;color:#78857b;line-height:1.65;margin:0 0 20px}
+.rule{height:1px;background:var(--border);margin:18px 0}
+.section{display:flex;align-items:center;justify-content:space-between;margin:23px 0 12px}
+.section strong{font-size:15px}.section small{color:#9ca79c}
+.search{width:100%;background:#f0f2e9;border:0;border-radius:11px;padding:12px 14px;outline-color:#a6bca8}
+.blocks{display:grid;gap:10px}
+.block{border:1px solid #dfe7d8;border-radius:14px;background:#fffefa;text-align:left;padding:15px 16px;display:flex;gap:13px;align-items:center}
+.block .ico{width:40px;height:40px;border-radius:11px;background:#e8efe3;color:#5a795d;display:grid;place-items:center;font-size:19px;flex:none}
+.block.prompt .ico{background:#f5ecdd;color:#9a7443}
+.block b{display:block;font-size:15px;margin-bottom:3px}
+.block small{color:#8a9588;font-size:12px;line-height:1.5}
+.block .arrow{margin-left:auto;color:#9aa79b;font-size:19px}
+.topic{border:0;border-bottom:1px solid var(--border);background:transparent;width:100%;text-align:left;padding:12px 2px;display:flex;gap:12px;align-items:center}
+.topic-num{font-size:12px;color:#9aa79b;width:20px}
+.topic b{display:block;font-size:14px}.topic small{display:block;color:#8a9588;font-size:12px;margin-top:3px}
+.topic .arrow{margin-left:auto;color:#9aa79b;font-size:18px}
+.card{border:1px solid #e2e8dc;background:#fffefa;border-radius:12px;text-align:left;padding:13px 14px;margin:9px 0;width:100%}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:11px;border-radius:20px;padding:3px 9px;background:#eaf1e7;color:#5f7f60}
+.tag.alt{background:#f6eee1;color:#9a7443}
+.meta{font-size:11px;color:#9aa79b}
+.card h3{font-size:14px;margin:8px 0 5px}.card p{font-size:12px;color:#79847b;line-height:1.6;margin:0}
+.detail .lead{font-size:14px;color:#5c6a5e;line-height:1.7;margin:0 0 16px}
+.detail h3{font-size:14px;margin:18px 0 7px}
+.detail p{font-size:13px;color:#69766c;line-height:1.75;margin:0}
+.detail ul{margin:8px 0;padding-left:20px}.detail li{font-size:13px;color:#69766c;line-height:1.8}
+.box{background:#f2f4ec;border:1px solid #e2e8dc;border-radius:11px;padding:13px;font-size:12.5px;line-height:1.8;color:#4d5a50;white-space:pre-wrap}
+.primary{border:0;background:#66866c;color:#fff;border-radius:10px;padding:11px 15px;font-size:14px;margin-top:12px;width:100%}
+.secondary{border:1px solid #dae3d6;background:#fff;color:#5f7f60;border-radius:10px;padding:9px 13px;font-size:13px;margin-top:10px}
+.notice{font-size:11.5px;color:#9aa79b;line-height:1.6;margin-top:8px}
+.skill-hint{background:#f6f3e9;border-left:3px solid #c2a878;padding:10px 12px;border-radius:0 9px 9px 0;font-size:12px;color:#8a7452;line-height:1.7;margin:14px 0}
+.explain{max-width:1040px;margin:0 auto 50px;padding:0 25px;color:#798276;font-size:13px;line-height:1.75}
+.zoom .variant{display:none}.zoom .variant.selected{display:block;flex:0 0 420px;margin:0 auto}.zoom .phone{height:82vh}
+</style>
+</head>
+<body>
+<header>
+  <h1>FIRE 指南 · 两栏框架预览</h1>
+  <p>按最新范围改为两块内容：知识分享、AI 提问。两版并排对照入口方式；点开条目看知识阅读、Prompt 复制与同问题的关联。</p>
+</header>
+<main class="board" id="board">
+  <section class="variant" data-v="a">
+    <div class="variant-head"><div><strong>01　分类入口</strong><span>先选内容形式</span></div><button class="zoom">放大</button></div>
+    <div class="phone" id="phone-a"><div class="top"><button class="back">‹ 返回</button><b>FIRE 指南</b><span class="dots">···</span></div><div class="page" id="page-a"></div><div class="toast"></div></div>
+  </section>
+  <section class="variant" data-v="b">
+    <div class="variant-head"><div><strong>02　问题入口</strong><span>先选关心的问题</span></div><button class="zoom">放大</button></div>
+    <div class="phone" id="phone-b"><div class="top"><button class="back">‹ 返回</button><b>FIRE 指南</b><span class="dots">···</span></div><div class="page" id="page-b"></div><div class="toast"></div></div>
+  </section>
+</main>
+<div class="explain">全部条目为演示样例，不代表已收录或发布。内容由服务端保存、经内容维护 Skill 管理，本预览不连接服务端；不使用个人财务数据，不生成 AI 内容。Skill 不单列入库，仅在合适场景用 Prompt 引导了解或安装。</div>
+<script>
+const records=[
+  {id:'k1',type:'知识',topic:'认识 FIRE',title:'财务独立有几种样子',summary:'从生活开支出发，理解不同的目标。',time:'约 3 分钟',
+   body:'财务独立可以有不同的样子。有人希望资产产生的收入覆盖生活开支，也有人希望先获得调整工作方式的余地。',
+   points:['先了解自己现在的生活开支。','想想未来希望保留哪些支出和选择。','目标可以随着生活变化调整。']},
+  {id:'p1',type:'AI 提问',topic:'认识 FIRE',title:'梳理我想要的生活',summary:'先说清向往的生活，再谈数字。',time:'复制后使用',
+   body:'适合刚开始想这件事，还没确定目标的人。',
+   prompt:'我想梳理自己向往的生活。请先向我提问，了解我现在的生活、工作和对未来的期待，再帮我区分哪些是必须的开支、哪些是我愿意保留的选择。请逐步提问，最后整理我的想法，标出还需要我自己决定的事项。'},
+  {id:'k2',type:'知识',topic:'钱与生活',title:'生活费按用途分一分',summary:'区分当下要用的、备用的和长期的钱。',time:'约 4 分钟',
+   body:'钱有用途，才知道什么时候可能要用。下个月要付的房租，和十多年后才打算使用的钱，面对波动时需要考虑的事情不同。',
+   points:['近期确定要花的钱。','收入中断时维持生活的钱。','较长时间不打算动用的钱。']},
+  {id:'p2',type:'AI 提问',topic:'钱与生活',title:'比较现在和理想开支',summary:'把生活变化放进同一张表里。',time:'复制后使用',
+   body:'适合想看清现在与理想生活差距的人。',
+   prompt:'我想比较现在的生活开支和理想中的生活开支。请先问我现在每月大致花在哪里、哪些开支我愿意保留、哪些希望增加。然后把两者按类别列在一起，指出差异最大的部分，并说明这些数字会怎样影响我为自己的目标做的安排。不要替我决定生活方式。'},
+  {id:'k3',type:'知识',topic:'工作选择',title:'换工作会改变什么',summary:'收入之外，还有时间和精力的代价。',time:'约 4 分钟',
+   body:'一份工作除了收入，还占用通勤时间、精力和恢复时间。比较机会时，把这些代价和收入放在一起看，才知道多出来的钱换走了什么。',
+   points:['到手收入和稳定性。','每天通勤与工作时长。','下班后还有多少时间属于自己。']},
+  {id:'p3',type:'AI 提问',topic:'工作选择',title:'讨论一次工作选择',summary:'把时间代价和收入放在一起比较。',time:'复制后使用',
+   body:'适合在两个机会之间犹豫，想理清取舍的人。',
+   prompt:'我在考虑一个工作变化。请帮助我梳理不同选择对收入、通勤时间、精力、健康、成长和生活的影响。先向我提问了解具体情况，再列出各选项的得失，把无法用钱衡量的代价单独标出来。请帮我比较，不要替我做决定。'},
+  {id:'k4',type:'知识',topic:'面对波动',title:'什么钱适合长期投入',summary:'先想清楚坏时候能不能拿住。',time:'约 3 分钟',
+   body:'投资价格可能下跌，也可能在较长时间里没有回到原来的水平。能否持有，既取决于感受，也取决于下跌时生活有没有资金缺口。',
+   points:['这笔钱最早什么时候要用。','收入中断时是否有其他来源。','价格一段时间里缩水，生活会怎样。']},
+  {id:'p4',type:'AI 提问',topic:'面对波动',title:'检查我能不能拿住',summary:'用不利情景检查自己的安排。',time:'复制后使用',
+   body:'适合想提前想清楚、不预测市场的人。',
+   prompt:'我想检查自己的资金安排能不能承受一段不利时期。请帮助我设定几种不利情景，逐一问我这些情景下生活资金会怎样、我需要动用哪部分钱，以及我可能会有的感受。请按顺序列出该检查的项目，不要预测市场，也不要给出投资建议。'}
+];
+const topics=['认识 FIRE','钱与生活','工作选择','面对波动'];
+const state={a:{screen:'home',stack:[]},b:{screen:'home',stack:[]}};
+const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function blocks(){return `<div class="blocks">
+  <button class="block" data-type="知识"><span class="ico">▤</span><span><b>知识分享</b><small>常见问题与思考方法</small></span><span class="arrow">›</span></button>
+  <button class="block prompt" data-type="AI 提问"><span class="ico">↗</span><span><b>AI 提问</b><small>复制 Prompt，带自身情况深入讨论</small></span><span class="arrow">›</span></button>
+</div>`}
+function topicList(){return topics.map((t,i)=>`<button class="topic" data-topic="${t}"><span class="topic-num">0${i+1}</span><span><b>${t}</b><small>知识 + AI 提问</small></span><span class="arrow">›</span></button>`).join('')}
+function card(r){return `<button class="card" data-open="${r.id}"><div class="row"><span class="tag ${r.type==='AI 提问'?'alt':''}">${r.type}</span><span class="meta">${r.time}</span></div><h3>${r.title}</h3><p>${r.summary}</p></button>`}
+function home(k){
+  let isA=k==='a';
+  return `<span class="kicker">LEARN · THINK · ACT</span><h1 class="title">FIRE 指南</h1>
+  <p class="subtitle">关于财务独立、工作和生活的知识与提问方法。</p>
+  ${isA
+    ?`<div class="section"><strong>你想用什么方式？</strong></div>${blocks()}<div class="section"><strong>按问题探索</strong><small>同一问题下两者关联</small></div>${topicList()}`
+    :`<div class="section"><strong>你在想什么？</strong><small>同一问题下两者关联</small></div>${topicList()}<div class="section"><strong>按内容形式查找</strong></div>${blocks()}`}
+  <div class="section"><strong>可以先看看</strong><small>示例内容</small></div>${card(records[0])}${card(records[1])}`
+}
+function list(k){
+  let s=state[k],arr=records.filter(r=>s.group==='topic'?r.topic===s.value:r.type===s.value);
+  return `<div class="section"><strong>${s.value}</strong><small>${arr.length} 条示例</small></div>${arr.map(card).join('')}<p class="notice">正式版本中，内容由服务端提供并按配置更新。</p>`
+}
+function detail(k){
+  let r=records.find(x=>x.id===state[k].value);
+  let related=records.filter(x=>x.topic===r.topic&&x.type!==r.type);
+  let skillHint=r.type==='AI 提问'?'<div class="skill-hint">如果你的 AI 工具支持 Skill，可以让它了解相关方法。本指南不单独收录 Skill，也不提供安装链接。</div>':'';
+  return `<div class="detail"><span class="tag ${r.type==='AI 提问'?'alt':''}">${r.type}</span><h1 class="title">${r.title}</h1>
+  <p class="subtitle">${r.time} · ${r.topic} · 演示</p><div class="lead">${r.summary}</div>
+  <h3>${r.type==='知识'?'关于这个问题':'什么时候用'}</h3><p>${r.body}</p>
+  ${r.points?`<ul>${r.points.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}
+  ${r.prompt?`<h3>Prompt 内容</h3><div class="box">${r.prompt}</div><button class="primary" data-copy="${r.id}">复制 Prompt</button><p class="notice">复制后粘贴到你使用的 AI 工具中，可按需修改。小程序不会生成回答。</p>${skillHint}`:''}
+  <div class="rule"></div><div class="section"><strong>同一个问题</strong><small>${r.type==='知识'?'可以接着提问':'先读一读'}</small></div>
+  ${related.length?related.map(card).join(''):'<p class="notice">暂时没有相关内容。</p>'}</div>`
+}
+function render(k){
+  let s=state[k],el=document.getElementById('page-'+k);
+  el.innerHTML=s.screen==='home'?home(k):s.screen==='detail'?detail(k):list(k);
+  document.querySelector('#phone-'+k+' .back').textContent=s.screen==='home'?'‹ 首页':'‹ 返回';
+  document.getElementById('phone-'+k).scrollTop=0;
+}
+function go(k,next){let s=state[k];s.stack.push({screen:s.screen,value:s.value,group:s.group});Object.assign(s,next);render(k)}
+function show(k,msg){let t=document.querySelector('#phone-'+k+' .toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+for(const k of ['a','b']){
+  let phone=document.getElementById('phone-'+k);
+  phone.addEventListener('click',async e=>{
+    let x=e.target.closest('button');if(!x)return;let s=state[k];
+    if(x.classList.contains('back')){if(s.stack.length){Object.assign(s,s.stack.pop());render(k)}else show(k,'这是指南首页预览');return}
+    if(x.dataset.type)go(k,{screen:'list',value:x.dataset.type,group:'type'});
+    else if(x.dataset.topic)go(k,{screen:'list',value:x.dataset.topic,group:'topic'});
+    else if(x.dataset.open)go(k,{screen:'detail',value:x.dataset.open});
+    else if(x.dataset.copy){
+      let r=records.find(y=>y.id===x.dataset.copy);
+      try{await navigator.clipboard.writeText(r.prompt)}catch(err){let ta=document.createElement('textarea');ta.value=r.prompt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
+      show(k,'Prompt 已复制');
+    }
+  });
+}
+document.querySelectorAll('.zoom').forEach(btn=>btn.onclick=()=>{
+  let v=btn.closest('.variant'),board=document.getElementById('board'),on=v.classList.contains('selected');
+  document.querySelectorAll('.variant').forEach(o=>o.classList.remove('selected'));
+  board.classList.toggle('zoom',!on);
+  if(!on)v.classList.add('selected');
+  btn.textContent=on?'放大':'返回并排';
+});
+render('a');render('b');
+</script>
+</body>
+</html>

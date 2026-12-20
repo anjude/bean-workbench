@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIRE 理财 · Prompt 模板预览</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#efede6;color:#303732;font:15px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif}
+header{max-width:1120px;margin:30px auto 18px;padding:0 24px}
+h1{font-size:25px;margin:0 0 10px}
+.lead{font-size:16px;line-height:1.7;color:#465044;margin:0 0 8px}
+.hint,.foot{color:#798276;line-height:1.7;font-size:13px}
+.bar{max-width:1120px;margin:0 auto 20px;padding:0 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;background:#708d6d;color:#fff;border-radius:9px;padding:9px 14px;font:inherit;font-size:13px;cursor:pointer}
+.btn.ghost{background:#ecefe5;color:#5c6a5b}
+.btn.on{background:#9a7443}
+.wrap{max-width:1120px;margin:0 auto 60px;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:18px}
+.scene{background:#fbfaf4;border:1px solid #e0e5d8;border-radius:16px;padding:18px 20px}
+.scene h2{font-size:17px;margin:0 0 6px}
+.scene h2 em{font-style:normal;color:#8a9588;font-size:13px;margin-right:8px}
+.purpose{font-size:13px;color:#667265;line-height:1.6;margin:0 0 12px}
+.grp{margin:12px 0}
+.grp .t{font-size:12px;color:#7c867b;letter-spacing:.04em;margin-bottom:7px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:#eef2e8;color:#5c7558;border-radius:6px;padding:4px 8px;font-size:11px}
+.tag.dim{background:#f6eee1;color:#9a7443}
+.fld{margin:7px 0}
+.fld label{display:block;font-size:12px;color:#667265;margin-bottom:4px}
+.fld input{width:100%;border:1px solid #dce4d8;border-radius:8px;padding:8px 10px;background:#fff;font:inherit;font-size:13px;color:#303732}
+pre{white-space:pre-wrap;word-break:break-word;background:#fffefa;border:1px solid #e5e9dd;border-radius:11px;padding:14px;margin:12px 0 10px;font:12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:#4a5549;max-height:330px;overflow:auto}
+.actions{display:flex;gap:8px;align-items:center}
+.msg{font-size:12px;color:#6f8a69}
+</style>
+</head>
+<body>
+<header>
+  <h1>FIRE 理财 · Prompt 模板预览</h1>
+  <p class="lead">六个场景的 prompt 模板。<b>{{字段名}}</b> 是 Easy 自动带入的位子，<b>{{请补充：…}}</b> 留给你填。默认展示占位符，可切到「带入示例」看填充效果。</p>
+  <p class="hint">演示数值全部虚构，不代表任何真实用户。补充项只存在本页内存，刷新即清空，不上传、不写后端。复制按钮复制当前视图文本；正式版应由 Easy 数据填充后再复制。</p>
+</header>
+
+<div class="bar">
+  <button class="btn" id="viewBtn">切换到：带入示例</button>
+  <button class="btn ghost" id="copyAll">复制全部模板</button>
+  <span class="hint" id="status"></span>
+</div>
+
+<div class="wrap" id="wrap"></div>
+
+<p class="foot">来源：Easy 字段已核实 easy.ts（收入/开支/资产/收益率/通胀/涨薪/其他净收入/一次性支出 + calculate 派生）。目标年龄不进持久存储，未列为可带入字段。年龄选填，空时涉及"多少岁达标"的模板不可用。</p>
+
+<script>
+const DEMO={
+  '税后月收入':'15000','当前每月开支':'5000','未来每月期望开支':'8000',
+  '可投资资产':'30万','年龄':'28','年化收益率':'5','通胀率':'2',
+  '年收入涨幅':'0','每月其他净收入':'0','一次性支出':'0',
+  '月结余':'10000','实际收益率':'2.94','目标关卡名称':'工作自由',
+  '目标关卡目标金额':'约326万','目标关卡达标月数':'约120个月',
+  '当前关卡名称':'工作有底气','倒推所需月收入':'18000',
+  '倒推所需资产':'40万','倒推所需收益率':'7'
+};
+const SCENES=[
+  {
+    id:1,title:'这笔支出该不该花',purpose:'判断一笔具体支出与目标之间的取舍，不替用户决定。',
+    easy:['税后月收入','当前每月开支','月结余','未来每月期望开支','可投资资产','当前关卡名称','目标关卡名称','目标关卡目标金额','目标关卡达标月数'],
+    user:['支出金额','用途','是否一次性','能否延后'],
+    text:`我在评估一笔支出是否值得。请只做取舍分析，不要给出投资建议、标的代码或交易指令。
+
+我的现状（来自 Easy 模式，数字为虚构示例）：
+- 税后月收入：{{税后月收入}}
+- 当前每月开支：{{当前每月开支}}
+- 每月结余：{{月结余}}
+- 期望每月开支：{{未来每月期望开支}}
+- 可投资资产：{{可投资资产}}
+- 当前所处关卡：{{当前关卡名称}}
+- 目标：{{目标关卡名称}}，目标资产 {{目标关卡目标金额}}，预计 {{目标关卡达标月数}} 达成
+
+这笔支出（我来补充）：
+- 金额：{{请补充：支出金额}}
+- 用途：{{请补充：用途}}
+- 是否一次性：{{请补充：是否一次性}}
+- 能否延后：{{请补充：能否延后及延后多久}}
+
+请回答：
+1. 这笔支出占用我几个月的结余
+2. 它和我的目标之间是什么取舍
+3. 哪些信息缺失会改变判断
+只分析我给的条件，不要替我设定新数字。`
+  },
+  {
+    id:2,title:'现在做什么最能加速达标',purpose:'比较用户自己列出的动作，找出对达标时间影响最大的变量。',
+    easy:['税后月收入','月结余','当前每月开支','未来每月期望开支','可投资资产','年化收益率','通胀率','年收入涨幅','目标关卡名称','目标关卡目标金额','目标关卡达标月数','倒推所需月收入','倒推所需资产','倒推所需收益率'],
+    user:['动作1','动作2','动作3'],
+    text:`我在找加速达成目标的关键变量。请只比较我列出的条件，不要新增数字，不要给投资建议。
+
+我的现状（来自 Easy 模式，数字为虚构示例）：
+- 税后月收入：{{税后月收入}}
+- 每月结余：{{月结余}}
+- 当前开支：{{当前每月开支}}
+- 期望开支：{{未来每月期望开支}}
+- 可投资资产：{{可投资资产}}
+- 年化收益率 {{年化收益率}}%，通胀率 {{通胀率}}%，年收入涨幅 {{年收入涨幅}}%
+- 目标：{{目标关卡名称}}，目标资产 {{目标关卡目标金额}}，达标月数 {{目标关卡达标月数}}
+- 按当前年龄倒推：需月收入 {{倒推所需月收入}} / 需资产 {{倒推所需资产}} / 需收益率 {{倒推所需收益率}}
+
+我想比较的动作（我来补充）：
+- {{请补充：动作1}}
+- {{请补充：动作2}}
+- {{请补充：动作3}}
+
+请回答：哪个动作对达标时间影响最大，理由是什么；有哪些约束是我不该忽略的。`
+  },
+  {
+    id:3,title:'条件变了，计划怎么改',purpose:'Easy 是静态快照，用它检查变化后哪些假设失效。',
+    easy:['税后月收入','当前每月开支','未来每月期望开支','可投资资产','年化收益率','通胀率','年收入涨幅','目标关卡名称','目标关卡目标金额','目标关卡达标月数','实际收益率'],
+    user:['发生的变化'],
+    text:`我的计划基于一组假设，现在条件变了。请指出哪些假设失效，不要直接给新结论。
+
+原假设（来自 Easy 模式，数字为虚构示例）：
+- 税后月收入：{{税后月收入}}
+- 当前每月开支：{{当前每月开支}}
+- 期望每月开支：{{未来每月期望开支}}
+- 可投资资产：{{可投资资产}}
+- 年化收益率 {{年化收益率}}%，通胀率 {{通胀率}}%，年收入涨幅 {{年收入涨幅}}%
+- 目标：{{目标关卡名称}}，目标资产 {{目标关卡目标金额}}，达标月数 {{目标关卡达标月数}}
+- 实际收益率：{{实际收益率}}%
+
+发生的变化（我来补充）：{{请补充：发生的变化}}
+
+请回答：
+1. 哪些原假设因此失效
+2. 需要重算哪几项
+3. 哪些判断必须我自己定，不能由你替我定`
+  },
+  {
+    id:4,title:'这份工作机会值不值得',purpose:'比较收入与时间代价，对应 QCK2 已记录的工作机会比较方向。',
+    easy:['税后月收入','月结余','当前每月开支','目标关卡名称','目标关卡目标金额'],
+    user:['新工作月薪','单程通勤','每周工时','稳定性与成长性','现有通勤与工时'],
+    text:`我在比较两个工作机会，想看清时间换收入的代价。请只分析取舍，不要替我决定。
+
+现状（来自 Easy 模式，数字为虚构示例）：
+- 税后月收入：{{税后月收入}}
+- 每月结余：{{月结余}}
+- 当前每月开支：{{当前每月开支}}
+- 目标：{{目标关卡名称}}，目标资产 {{目标关卡目标金额}}
+
+新机会（我来补充）：
+- 新税后月收入：{{请补充：新工作月薪}}
+- 单程通勤：{{请补充：单程通勤}}
+- 每周工时：{{请补充：每周工时}}
+- 稳定性与成长性：{{请补充：稳定性与成长性}}
+- 现有通勤与工时：{{请补充：现有通勤与工时}}
+
+请回答：收入变化与多花的时间各如何影响我的结余和目标；哪些代价无法用钱衡量，需要我自己判断。`
+  },
+  {
+    id:5,title:'应急储备留多少',purpose:'列出判断条件，不给固定月数，对应理财道卡 2。',
+    easy:['当前每月开支','税后月收入','每月其他净收入','一次性支出','可投资资产'],
+    user:['收入稳定性','家庭责任','债务及月供','保险覆盖'],
+    text:`我在判断应急储备，不要给我固定月数或标准答案。
+
+我的现状（来自 Easy 模式，数字为虚构示例）：
+- 当前每月开支：{{当前每月开支}}
+- 税后月收入：{{税后月收入}}
+- 每月其他净收入：{{每月其他净收入}}
+- 一次性支出：{{一次性支出}}
+- 可投资资产：{{可投资资产}}
+
+我的条件（我来补充）：
+- 收入稳定性：{{请补充：收入稳定性}}
+- 家庭责任：{{请补充：家庭责任}}
+- 债务：{{请补充：债务及月供}}
+- 保险：{{请补充：保险覆盖}}
+
+请回答：判断应急储备要考虑哪些条件，各自怎么影响需要的空间；哪些属于我必须自己回答的问题。`
+  },
+  {
+    id:6,title:'下跌时我该怎么做',purpose:'下跌情景下的行为准备，不预测市场，对应理财道卡 3。',
+    easy:['可投资资产','未来每月期望开支','当前关卡名称','目标关卡名称','实际收益率'],
+    user:['回撤幅度','打算持有多久','是否需要定期取钱'],
+    text:`我在做下跌情景下的行为准备。请不预测市场、不给标的代码或交易指令。
+
+我的现状（来自 Easy 模式，数字为虚构示例）：
+- 可投资资产：{{可投资资产}}
+- 期望每月开支：{{未来每月期望开支}}
+- 当前关卡：{{当前关卡名称}}
+- 目标：{{目标关卡名称}}
+- 实际收益率：{{实际收益率}}%
+
+情景（我来补充）：
+- 回撤幅度：{{请补充：回撤幅度}}
+- 持有期限：{{请补充：打算持有多久}}
+- 是否需定期取钱：{{请补充：是否需要定期取钱}}
+
+请回答：我该先检查哪些生活资金项目，按什么顺序判断；哪些感受层面的问题需要我自己回答。`
+  }
+];
+const values={};
+let view='placeholder';
+function fill(s){
+  let t=s.text;
+  if(view==='demo')for(const k of s.easy)t=t.split('{{'+k+'}}').join(DEMO[k]);
+  for(const f of s.user){const v=values[s.id+'_'+f];if(v)t=t.split('{{请补充：'+f+'}}').join(v)}
+  return t;
+}
+function render(){
+  document.getElementById('wrap').innerHTML=SCENES.map(s=>`
+    <section class="scene" data-id="${s.id}">
+      <h2><em>0${s.id}</em>${s.title}</h2>
+      <p class="purpose">${s.purpose}</p>
+      <div class="grp"><div class="t">Easy 自动带入（${s.easy.length} 项）</div><div class="tags">${s.easy.map(k=>'<span class="tag">{{'+k+'}}</span>').join('')}</div></div>
+      <div class="grp"><div class="t">需你补充（${s.user.length} 项）</div>${s.user.map(f=>`<div class="fld"><label>${f}</label><input data-scene="${s.id}" data-field="${f}" value="${values[s.id+'_'+f]||''}" placeholder="可不填，留空则保留占位符"></div>`).join('')}</div>
+      <pre data-pre="${s.id}"></pre>
+      <div class="actions"><button class="btn" data-copy="${s.id}">复制这个模板</button><span class="msg" data-msg="${s.id}"></span></div>
+    </section>`).join('');
+  document.querySelectorAll('.scene').forEach(el=>{
+    const s=SCENES.find(x=>x.id===+el.dataset.id);
+    el.querySelector('[data-pre]').textContent=fill(s);
+  });
+}
+document.getElementById('wrap').addEventListener('input',e=>{
+  const f=e.target.dataset.field;if(!f)return;
+  values[e.target.dataset.scene+'_'+f]=e.target.value;
+  const s=SCENES.find(x=>x.id===+e.target.dataset.scene);
+  e.target.closest('.scene').querySelector('[data-pre]').textContent=fill(s);
+});
+document.getElementById('wrap').addEventListener('click',async e=>{
+  const id=e.target.dataset.copy;if(!id)return;
+  const s=SCENES.find(x=>x.id===+id);
+  try{await navigator.clipboard.writeText(fill(s))}catch(err){
+    const ta=document.createElement('textarea');ta.value=fill(s);document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+  }
+  e.target.closest('.scene').querySelector('[data-msg]').textContent='已复制';
+  setTimeout(()=>{const m=document.querySelector('[data-msg="'+id+'"]');if(m)m.textContent=''},1500);
+});
+document.getElementById('viewBtn').onclick=e=>{
+  view=view==='placeholder'?'demo':'placeholder';
+  e.target.textContent=view==='placeholder'?'切换到：带入示例':'切换到：占位符视图';
+  e.target.classList.toggle('on',view==='demo');
+  render();
+};
+document.getElementById('copyAll').onclick=async()=>{
+  const all=SCENES.map(s=>'【'+s.title+'】\n'+fill(s)).join('\n\n---\n\n');
+  try{await navigator.clipboard.writeText(all)}catch(err){
+    const ta=document.createElement('textarea');ta.value=all;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+  }
+  document.getElementById('status').textContent='已复制全部 6 个模板';
+  setTimeout(()=>{document.getElementById('status').textContent=''},2000);
+};
+render();
+</script>
+</body>
+</html>
