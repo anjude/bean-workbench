@@ -42,13 +42,13 @@ python3 .agents/skills/bn-tools-publish-flow/scripts/publish.py draft \
 
 草稿字段：`title`、`content`、`thumb_media_id` 必填；`author` 默认「豆小匠」；`digest` 必须提供有吸引力的导读文案，不要求复述全文；`need_open_comment` 默认 `1`（开启评论），`only_fans_can_comment` 默认 `0`（不限粉丝），均可用 CLI 显式覆盖。接口开关字段按数字 `0/1` 传入。`--receipt` 与 `--dry-run` 是本地执行控制，不属于文章字段。
 
-公众号 `draft/add` 不接受微信编辑器内部的 `<mp-common-miniprogram>` 富卡片标记，实测返回 45166。尾部小程序链接先由排版器以 `--mini-program-mode text` 输出可提交的文字链；若本篇要求富卡片，入草稿后需在公众号编辑器插入，再从后台预览并打开核验。
+历史上 `draft/add` 提交 `<mp-common-miniprogram>` 标记曾返回 45166；遇到该错误时先核对目标接口和响应。需要文字链接时可用 `--mini-program-mode text`；富卡片的实际显示以公众号草稿预览及打开结果为准。
 
 封面返回 `media_id`，正文图返回 URL；正文 URL 回填后重排版。核对 dry-run payload 后，用户已要求入草稿即可去掉 `--dry-run` 执行。没有入草稿授权时先交付本地预览。`draft/add` 的官方字段表没有原创声明字段，不向请求中添加未公开字段；需要声明原创时在公众号后台处理并核验。
 
 脚本在写请求前独占创建回执；同一路径已有回执就拒绝重复提交。请求超时、失败或进程中断留下 pending 时，先核对后台，不自动重试；新回执文件名也不能代替后台核对。素材上传也不会自动重试，手工再次执行前先查是否已成功。
 
-`draft/add` 与 `draft/update` 会把当时提交的标题、正文 HTML 和封面保存为平台端稿件快照。之后修改 `发布稿.md` 或重新生成本地 HTML 不会自动更新已有草稿，也不会更新其定时发布安排。先用 `draft-get` 核对指定 media_id；存在差异时用 `draft-update` 更新并再次读取复核，再排期。只有确认目标草稿不存在或无法继续使用时，才新增草稿；遇到无效 media_id 时先检查后台状态，避免重复草稿。
+`draft/add` 与 `draft/update` 会把当时提交的标题、正文 HTML 和封面保存为平台端稿件快照。之后修改公众号正文稿或重新生成本地 HTML 不会自动更新已有草稿，也不会更新其定时发布安排。先用 `draft-get` 核对指定 media_id；存在差异时用 `draft-update` 更新并再次读取复核，再排期。只有确认目标草稿不存在或无法继续使用时，才新增草稿；遇到无效 media_id 时先检查后台状态，避免重复草稿。
 
 ## 公开发布与状态
 

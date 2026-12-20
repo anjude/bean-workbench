@@ -8,9 +8,11 @@
 | -- | -- | -- | -- |
 | QBK1 投资日常 | `task/daily/QBK1_investment/` | 使用 `finance-tools-investment`，维护仓位、估值档位和权利金流水 | 美股日报每天上海时间 22:50 |
 | QAQ1 健身与睡眠日常 | `task/daily/QAQ1_health-sleep-sell-put/` | 训练、睡眠与恢复 | 保留训练提醒和训练打卡 |
+| QCK2 躺平大鹅日常 | `task/daily/QCK2_chill-goose-daily/` | `business-repo/uni-chill-goose` 的功能反馈、体验优化与缺陷修复；内容维护归 QBF1 | 新建，待具体维护事项 |
 | QB81 躺平大鹅（原鹅懂个啥）日常 | `task/daily/QB81_gknow/` | `business-repo/uni-chill-goose` 的日常反馈、体验优化、缺陷修复与维护 | 功能埋点首版已实现，test 库已建表，待部署与微信端对账 |
 | QBF1 鹅懂个啥内容维护 | `task/daily/QBF1_gknow-content-maintenance/` | `business-repo/uni-chill-goose` 的每日一问、测试、副本、转盘与素材维护 | 每日一问首批六题已在 test 和 live 启用 |
-| QCI1 大鹅便签日常维护 | `task/daily/QCI1_goose-notes-maintenance/` | 大鹅便签小程序及桌面端日常维护；专项另行建档 | 新建，待具体维护事项 |
+| QCK3 大鹅便签日常 | `task/daily/QCK3_goose-notes-daily/` | 大鹅便签小程序及桌面端日常维护；专项另行建档 | 新建，待具体维护事项 |
+| QCI1 大鹅便签日常维护 | `task/daily/QCI1_goose-notes-maintenance/` | 大鹅便签小程序及桌面端日常维护；专项另行建档 | 年度目标功能已推送，样式待微信端验收 |
 | QBT1 大鹅便签维护 | `task/daily/QBT1_douliu-notes-maintenance/` | `business-repo/uni-gnotes` 大鹅便签的日常反馈、体验优化、缺陷修复与维护；专项另行建档 | 任务已建立，待记录具体维护事项 |
 | QC31 微信重点联系人日常 | `task/daily/QC31_wechat-contacts/` | 用户指定的微信重点联系人名单与按需查询；名单保存在本机私有配置 | 已建立，按用户指令维护名单 |
 | QCD1 RackNerd VPN 节点维护 | `task/daily/QCD1_racknerd-vpn/` | 个人 VPS、三种协议、订阅分流、连接排障与日志隐私 | 长期按需维护 |
@@ -20,7 +22,8 @@
 
 | 任务                   | 目录                                                   | 资源范围                                                                                                | 状态  |
 | -------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --- |
-| QCJ1 AI 金融 GitHub 项目研究 | `task/QCJ1_ai-finance-github-research/` | GitHub 上 AI 与金融相关项目的研究和记录 | 已建档，待确定研究方向 |
+| QCJ2 微信小游戏新方向 | `task/QCJ2_crazy-goose-redesign/` | 三消推动探索、发现与修复的微信小游戏；关联此前 QCG2 | 2D 错层整理试玩已制作，待用户体验下层规划和反馈 |
+| QCJ1 AI 金融 GitHub 项目研究 | `task/QCJ1_ai-finance-github-research/` | GitHub 上 AI 与金融相关项目的研究和记录 | daily_stock_analysis 已生成 SOXX 试跑报告，待评估新闻及持仓接入 |
 | QCI2 AI 金融调研 | `task/QCI2_ai-finance-research/` | AI 与金融相关资料、调研记录和研究成果 | 已建档，待明确调研方向 |
 | QCH2 鹅懂个啥改为躺平大鹅、豆流便签改为大鹅便签及两款 Logo | `task/dev-flow/QCH2_douliu-to-goose-notes/` | `uni-chill-goose`、`uni-gnotes`、`utools-gnotes` 和后端来源显示 | 两款名称及 Logo 已确认，本地客户端与后端来源显示已更新并检查；平台头像、部署及真机验证待完成 |
 | QCH1 Superone MCP 扩展大鹅便签 | `task/dev-flow/QCH1_superone-mcp-douliu/` | `backend-superone`、`uni-gnotes`、`utools-gnotes`；扩展 Agent 可用的大鹅便签能力 | 本地开发及 test 库真实服务回归通过；未部署，真实客户端与小程序待联调 |
@@ -77,6 +80,7 @@
 
 | 任务 | 归档目录 | 归档时状态 |
 | -- | -- | -- |
+| QCK1 小红书 AI 创作工具研究 | `task/archive/workbench/QCK1_xhs-ai-creator-research/` | 用户取消，保留初步研究记录 |
 
 ## 路由提示
 
@@ -92,10 +96,10 @@
 | 明确要求管理个人待办、生成每日计划 | 使用 `tools-personal-todos`，按 `task/registry.md` 读取 BN 本地任务 |
 | 微信生态 API、接入、错误码、审核规范或资质 | 使用 `tools-weixin-docs` 检索微信官方文档，回答附官方链接 |
 | 鹅懂个啥每日一问题库、测试、副本内容或素材维护 | 进入 `task/daily/QBF1_gknow-content-maintenance/` 并使用 `tools-content-maintenance`；内容与素材备份在 `business-repo/uni-chill-goose/docs/content/`，功能改造仍走 `dev-flow` |
-| `躺平大鹅`、`鹅懂个啥`、`uni-chill-goose`、`uni-gknow`、`gknow` | `business-repo/uni-chill-goose`；凡讨论鹅懂个啥先读 `business-repo/uni-chill-goose/docs/产品定位.md`，遵循长期原则；整体重构进入 `task/dev-flow/QCC1_gknow-redesign/README.md`；功能日常入口见 `task/daily/QB81_gknow/README.md`，内容维护见 `task/daily/QBF1_gknow-content-maintenance/README.md`；管理员内容工具见 `task/archive/dev-flow/QAA1_gknow-content-studio/`，产品视频见 `task/archive/dev-flow/QAF1_gknow-product-video/` |
+| `躺平大鹅`、`鹅懂个啥`、`uni-chill-goose`、`uni-gknow`、`gknow` | `business-repo/uni-chill-goose`；凡讨论鹅懂个啥先读 `business-repo/uni-chill-goose/docs/产品定位.md`，遵循长期原则；整体重构进入 `task/dev-flow/QCC1_gknow-redesign/README.md`；新建功能日常入口见 `task/daily/QCK2_chill-goose-daily/README.md`，既有功能日常记录见 `task/daily/QB81_gknow/README.md`，内容维护见 `task/daily/QBF1_gknow-content-maintenance/README.md`；管理员内容工具见 `task/archive/dev-flow/QAA1_gknow-content-studio/`，产品视频见 `task/archive/dev-flow/QAF1_gknow-product-video/` |
 | `小红书内容研究`、`小红书帖子预发布`、`MediaCrawler`、`XHS-Downloader` | 使用 `xhs-tools-content-research`；鹅懂个啥图文生成与样本学习上下文见 `task/archive/dev-flow/QAA1_gknow-content-studio/` |
 | `疯狂大鹅`、`crazy-goose` | 任务入口 `task/dev-flow/QB12_gknow-minigame/README.md`；Cocos Creator 客户端在 `business-repo/crazy-goose`，后端用 `business-repo/backend-superone` |
-| 大鹅便签、豆流便签、gnotes | 日常维护进入 `task/daily/QCI1_goose-notes-maintenance/README.md`；微信小程序到 `business-repo/uni-gnotes`，桌面端到 `business-repo/utools-gnotes` |
+| 大鹅便签、豆流便签、gnotes | 新建日常入口见 `task/daily/QCK3_goose-notes-daily/README.md`；既有维护记录见 `task/daily/QCI1_goose-notes-maintenance/README.md`；微信小程序到 `business-repo/uni-gnotes`，桌面端到 `business-repo/utools-gnotes` |
 | `superone` | 先到 `business-repo/`，再按需求判断 `backend-superone`、`uni-gnotes`、`uni-carbon-space`、`frontend-superone`、`miniprogram-superone`、`frontend-contracts` 或 uTools 端 |
 | Superone MCP 安装、扫码登录或私有 Skill 同步 | 使用 `superone-mcp-install`；服务端功能开发仍进入 `task/dev-flow/QB71_backend-superone-mcp/` |
 | `so`、Superone MCP 近期任务、清单或个人 Skill 管理 | 使用 `tools-superone`；上传前先查同名 Skill，更新必须明确授权 |
@@ -124,7 +128,7 @@
 - 提到工作台日常维护、零散修补或例行检查：进入固定上下文 `task/workbench/`；已归档专项可按登记路径恢复，有独立目标的新专项仍使用独立任务目录。
 - 提到微信重点联系人、关注名单及其增删或按需查看：进入 `task/daily/QC31_wechat-contacts/README.md`，查询使用 `wb-wechat-local`。
 - 提到健身、训练或睡眠：进入 `task/daily/QAQ1_health-sleep-sell-put/README.md`。
-- 提到「鹅懂个啥」「gknow」或新娱乐小程序初始化：业务仓为 `business-repo/uni-chill-goose`，产品讨论先读并遵循 `business-repo/uni-chill-goose/docs/产品定位.md`，用户管理见 `task/dev-flow/QCD2_gknow-user-management/README.md`，整体重构见 `task/dev-flow/QCC1_gknow-redesign/README.md`；功能反馈、体验优化和缺陷进入 `task/daily/QB81_gknow/README.md`，内容维护进入 `task/daily/QBF1_gknow-content-maintenance/README.md`；开发与生产统一使用 `release` 分支。
+- 提到「鹅懂个啥」「gknow」或新娱乐小程序初始化：业务仓为 `business-repo/uni-chill-goose`，产品讨论先读并遵循 `business-repo/uni-chill-goose/docs/产品定位.md`，用户管理见 `task/dev-flow/QCD2_gknow-user-management/README.md`，整体重构见 `task/dev-flow/QCC1_gknow-redesign/README.md`；新建功能反馈、体验优化和缺陷进入 `task/daily/QCK2_chill-goose-daily/README.md`，既有记录见 `task/daily/QB81_gknow/README.md`，内容维护进入 `task/daily/QBF1_gknow-content-maintenance/README.md`；开发与生产统一使用 `release` 分支。
 - 维护鹅懂个啥测试或副本的题目、故事、配置和图片：进入 `task/daily/QBF1_gknow-content-maintenance/README.md` 并使用 `tools-content-maintenance`；本地内容与素材备份入口为 `business-repo/uni-chill-goose/docs/content/README.md`。
 - 提到「鹅懂个啥副本配置化」「副本 JSON 由后端托管」：进入 `task/dev-flow/QB82_gknow-story-config/README.md`，后端只管理副本记录、权限、版本及发布，内容结构由前端定义。
 - 提到「鹅懂个啥大转盘配置化」「大转盘放后端配置」：进入 `task/dev-flow/QB91_gknow-wheel-config/README.md`，业务仓为 `uni-chill-goose` 与 `backend-superone`。
@@ -140,7 +144,7 @@
 - 提到 `uni-carbon-space`、`carbon`：优先路由到 `business-repo/uni-carbon-space`，并在开发流程中读取 Carbon 品牌 references；SVG 资产按需调用 `dev-flow-tools-svg-assets`。
 - 提到 `beannote`、`豆小匠 Note`、`理财自媒体`、`内容创作`、`选题池`、`文章复盘`：内容主题路由到 `task/beannote/topics/`，新建或在新会话中继续选题时按目录名自动绑定并改名，选题不登记开发任务；发布工具等日常开发维护路由到 `task/archive/dev-flow/QAH2_beannote-daily/`，可复用代码在 `.agents/skills/bn-tools-*/scripts/`，主题产物在 `task/beannote`。辅助编辑与长期写作规则维护统一走 `bn-tools-edit-flow`，排版走 `bn-tools-format-flow`，素材上传、草稿箱和按授权发布走 `bn-tools-publish-flow`。
 - 提到工作台管理界面、自媒体工作台、关注人物动态/持仓披露跟踪或扩展管理模块：进入 `task/dev-flow/QBL2_workbench-admin-ui/README.md`；图形界面项目位于 `tools/media-workbench/`，方案见任务 `plans/`。
-- 提到「大鹅便签」（原豆流便签）维护、功能反馈、体验优化或缺陷：进入 `task/daily/QCI1_goose-notes-maintenance/README.md`，原维护记录见 `task/daily/QBT1_douliu-notes-maintenance/README.md`；检查清单执行页逐项跳过专项进入 `task/dev-flow/QBQ1_douliu-notes-miniprogram/README.md`。其他「便签」先查热任务和知识库；如果没有明确业务仓，不要直接改业务仓，先定位需求归属。
+- 提到「大鹅便签」（原豆流便签）维护、功能反馈、体验优化或缺陷：新建日常入口见 `task/daily/QCK3_goose-notes-daily/README.md`，既有维护记录见 `task/daily/QCI1_goose-notes-maintenance/README.md`、`task/daily/QBT1_douliu-notes-maintenance/README.md`；检查清单执行页逐项跳过专项进入 `task/dev-flow/QBQ1_douliu-notes-miniprogram/README.md`。其他「便签」先查热任务和知识库；如果没有明确业务仓，不要直接改业务仓，先定位需求归属。
 - 提到 `handoff`、`交接`、`收工`、`下次继续`、`切新会话`：走 `wb-handoff`，在任务目录的 `handoff/` 下写 `YYMMDD-HHMM_{slug}.md`；每个 `task/{任务编号}_{主题}/` 目录都应带一个 `handoff/`。handoff 文件名前缀仍用时间戳，不使用任务编号。
 - skill 实体在 `bean-workbench/.agents/skills/`，由工作台 git 跟踪，工作台的 `make commit` 能带走；`~/.agents` 是指向它的外链，其他项目经它读到同一套 skill。详见 `AGENTS.md` 的「跨项目共享」。
 - 工作台文档位置：说明类在 `docs/`（平铺），模板与工作流在各 skill 的 `references/`，知识内容与知识库规范在 `kb/`，任务、痛点和上下文记录在 `task/`。

@@ -15,9 +15,11 @@
 
 ## 当前状态
 
-已收集一篇小红书笔记中的项目线索，待核验项目并确定深入研究方向。
+已试跑 daily_stock_analysis，生成 SOXX 样例；新闻搜索和用户持仓尚未接入。
 
 线索记录：[小红书项目线索](process/01-小红书项目线索.md)。
+
+试跑记录：[daily_stock_analysis 试跑](process/02-daily-stock-analysis试跑.md)。
 
 ## 沉淀候选
 

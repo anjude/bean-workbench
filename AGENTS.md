@@ -69,6 +69,7 @@ tools-{能力后缀}                             新增的可独立调用工具�
 | [tools-content-maintenance](.agents/skills/tools-content-maintenance/SKILL.md) | 鹅懂个啥每日一问题库、测试、副本内容与素材维护，项目内备份、预览及按授权更新 |
 | [tools-backend-auth](.agents/skills/tools-backend-auth/SKILL.md) | 按授权读取 backend-superone 环境配置，短时签发 JWT 并安全调用 test/live API |
 | [tools-ima](.agents/skills/tools-ima/SKILL.md) | 管理 IMA 笔记和知识库；凭证从本机环境变量或权限受限的配置文件读取 |
+| [tools-munger-perspective](.agents/skills/tools-munger-perspective/SKILL.md) | 按用户要求，结合公开案例和来源提供芒格视角的思考参考 |
 | [tools-wechat-article-reader](.agents/skills/tools-wechat-article-reader/SKILL.md) | 读取公众号文章及正文图片；直读失败时可按授权使用得到大脑剪藏 |
 | [tools-weixin-docs](.agents/skills/tools-weixin-docs/SKILL.md) | 只读检索微信官方开发文档与 FAQ，回答附官方链接 |
 | [tools-music-generation](.agents/skills/tools-music-generation/SKILL.md) | 本机生成歌曲、说唱和背景音乐 |

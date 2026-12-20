@@ -35,4 +35,4 @@
 
 ## 排版固定头尾
 
-公众号排版默认在文章外层注入账号固定头尾：头部含关注引导和公众号名片；尾部含「鹅懂个啥」小程序卡片、结束标记与点赞提示。它们由 `bn-tools-format-flow` 模板维护，不写入选题的 `发布稿.md`；头尾规则和显示限制见排版 skill 的 [布局说明](../../bn-tools-format-flow/references/layout.md)。
+公众号排版默认在文章外层注入账号固定头尾：头部含关注引导和公众号名片；尾部含「鹅懂个啥」小程序卡片、结束标记与点赞提示。它们由 `bn-tools-format-flow` 模板维护，不写入选题的公众号正文稿；头尾规则和显示限制见排版 skill 的 [布局说明](../../bn-tools-format-flow/references/layout.md)。

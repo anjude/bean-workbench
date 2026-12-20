@@ -43,6 +43,8 @@ task/daily/{任务编号}_{slug}/
 
 ## 路由提示
 
-- 提到「豆流便签」维护、功能反馈、体验优化或缺陷：进入 `task/daily/QCI1_goose-notes-maintenance/README.md`，原维护记录见 `task/daily/QBT1_douliu-notes-maintenance/README.md`；检查清单执行页逐项跳过专项继续使用 `task/dev-flow/QBQ1_douliu-notes-miniprogram/README.md`。
+- 提到「躺平大鹅」功能反馈、体验优化或缺陷：进入 `task/daily/QCK2_chill-goose-daily/README.md`，既有功能日常记录见 `task/daily/QB81_gknow/README.md`，内容维护见 `task/daily/QBF1_gknow-content-maintenance/README.md`。
+
+- 提到「大鹅便签」（原豆流便签）维护、功能反馈、体验优化或缺陷：新建日常入口见 `task/daily/QCK3_goose-notes-daily/README.md`，既有维护记录见 `task/daily/QCI1_goose-notes-maintenance/README.md`、`task/daily/QBT1_douliu-notes-maintenance/README.md`；检查清单执行页逐项跳过专项继续使用 `task/dev-flow/QBQ1_douliu-notes-miniprogram/README.md`。
 
 - 提到微信重点联系人名单、增删关注或按需查看：进入 `task/daily/QC31_wechat-contacts/README.md`。

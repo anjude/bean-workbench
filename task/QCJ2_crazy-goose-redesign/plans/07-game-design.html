@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="workbench-document" content="1">
+<title>QCJ2 游戏玩法设计</title>
+<style>
+:root{color-scheme:light;--paper:#f8f7f2;--ink:#202321;--muted:#666b68;--line:#d5d8d2;--blue:#274ba8;--wash:#edf1f9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.8}
+main{width:min(920px,calc(100% - 64px));margin:auto;padding:48px 0 100px}
+header{padding:0 0 27px;border-bottom:2px solid var(--ink)}
+.meta{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.1em}
+.meta span{color:var(--blue)}
+.meta time{margin-left:auto}
+h1,h2,h3,p,figure{margin:0}
+h1{margin:16px 0 12px;font-family:"Songti SC","STSong",serif;font-size:clamp(36px,5vw,58px);line-height:1.2;letter-spacing:.01em;font-weight:700}
+h1 em{color:var(--blue);font-style:normal}
+.lead{max-width:760px;font-size:18px;line-height:1.65;color:#424945}
+.done{margin-top:14px;color:var(--muted);font-size:13px}
+.done::before{content:'●';color:var(--blue);font-size:9px;margin-right:8px}
+section{padding:42px 0;border-bottom:1px solid var(--line)}
+section h2{font-family:"Songti SC","STSong",serif;font-size:27px;line-height:1.35;letter-spacing:.02em;margin-bottom:20px}
+section h3{font-size:17px;line-height:1.45;margin:25px 0 8px}
+section p{margin:10px 0;overflow-wrap:anywhere}
+#focus{padding:28px 0 24px}
+#focus h2{font-family:inherit;font-size:13px;letter-spacing:.12em;color:var(--blue);margin-bottom:12px}
+.choices{list-style:none;counter-reset:choice;margin:0;padding:0}
+.choices li{counter-increment:choice;display:flex;align-items:flex-start;gap:20px;padding:15px 0;border-top:1px solid var(--line)}
+.choices li::before{content:counter(choice,decimal-leading-zero);color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.04em;line-height:1.7}
+.choices li>div{flex:1;min-width:0}
+.choices h3{margin:0 0 3px;font-size:17px}
+.choices p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.thumb{width:110px;max-height:70px;object-fit:cover;border:1px solid var(--line)}
+nav{display:flex;gap:10px 22px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line)}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+nav a{font-size:13px;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;line-height:1.65;table-layout:auto}
+th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere;word-break:break-word}
+th{border-top:1px solid var(--ink);color:var(--muted);font-size:12px;font-weight:650}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650;color:var(--ink)}
+details>div{padding:8px 0 4px;color:#444b47}
+figure{margin:24px 0}
+figure img{display:block;max-width:100%;height:auto}
+figcaption{margin-top:8px;color:var(--muted);font-size:12px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+@media(max-width:600px){main{width:calc(100% - 36px);padding:28px 0 60px}
+h1{font-size:36px}
+.lead{font-size:16px}
+section{padding:30px 0}
+section h2{font-size:23px}
+.choices li{gap:12px}
+.thumb{width:72px;max-height:58px}
+table{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+th,td{min-width:110px}
+nav{gap:8px 16px}
+}
+@media print{body{background:white;color:#111;font-size:11pt}
+main{width:100%;padding:0}
+nav{display:none}
+a{color:inherit}
+section{break-inside:auto}
+h2,h3,summary{break-after:avoid}
+tr,figure,.choices li{break-inside:avoid}
+details::details-content{content-visibility:visible}
+figure img{max-height:78vh;object-fit:contain}
+}
+
+.choices p{font-size:16px;margin:6px 0;color:#484d50}
+.choices strong,td strong{color:var(--blue)}
+.choices h3{font-size:20px}
+.thumb{height:auto;max-height:none;object-fit:contain;width:112px}
+.choices li{padding:19px 0}
+summary:hover{color:var(--blue)}
+details h3{color:var(--ink)}
+figure{overflow:auto}
+figure img{background:white}
+nav a:last-child{margin-left:auto}
+section:target>h2{color:var(--blue)}
+.meta{flex-wrap:wrap;gap:8px}
+h1{font-family:inherit;letter-spacing:-.035em}
+h2{font-family:inherit!important}
+section>p{max-width:46em}
+td:first-child{font-weight:600}
+summary{padding:3px 0}
+pre{overflow:auto}
+
+@media(max-width:600px){.choices li{flex-wrap:wrap}
+.choices li>div{flex-basis:80%}
+.thumb{margin-left:30px;width:90px}
+.choices h3{font-size:18px}
+.choices p{font-size:15px}
+h1{font-size:clamp(24px,7.4vw,36px)}
+nav a:last-child{margin-left:0}
+figure img{width:100%}
+.meta{letter-spacing:0}
+#changes td,#changes th{min-width:0;padding:9px 5px}
+#changes td:first-child{width:23%}
+}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+}
+</style></head>
+<body><main id="top">
+<header><div class="meta"><span>QCJ2 · 玩法设计讨论</span><time>2026-12-20</time></div><h1>清开温室，<em>每一步都有取舍</em></h1><p class="lead">玩家整理温室入口，选择揭开被挡住的杂物或使用旁边的救急物品。腾出空间后继续探索，清空入口并收集材料，修复温室。</p><p class="done">这是玩法设计提案。小岛与温室是示例，关卡手感和表现形式仍需试玩。</p></header>
+<nav aria-label="方案目录"><a href="#loop">一局做什么</a><a href="#choice">关键选择</a><a href="#example">具体局面</a><a href="#challenge">关卡与难度</a><a href="#story">探索和修复</a><a href="#testing">怎样验证</a></nav>
+<section id="loop"><h2>每次整理都要改变局面</h2><p>玩家看到被杂物挡住的温室入口。场景里有主杂物堆、旁边的备用物品、一个看不到内部的工具箱，以及七格暂存槽。物品可以表现为石块、藤蔓、木头等，具体排列和画法由试玩决定。</p><ol><li>玩家点选没有被其他物品压住的东西，放进暂存槽。</li><li>槽里出现三个相同的东西时，自动整理掉这三件，腾出三个空位。</li><li>主堆物品移走后，下面可能露出新物品或线索。备用物品明面可见，但使用后本局消耗。</li><li>主堆、备用区、已打开的工具箱和暂存槽全部清空后完成清理。工具箱未打开时不计入目标；打开后须逐件取出并清空。</li><li>清理成功后获得本关固定的修复材料，修复温室，并发现指向下一处的笔记。槽满且本次整理没有形成三件消除时失败，可重开同一牌局。</li></ol><p>关卡成功与场景修复分成两次明确动作。首轮验证只考虑单人本地挑战。关卡制作时，主堆与备用区合计的每类物品数，以及工具箱单独的每类物品数，均为三的倍数；分别验证开箱和不开箱的通关路径。</p></section>
+<section id="choice"><h2>三种选择各有代价</h2><table><tr><th>区域</th><th>玩家知道什么</th><th>为什么要犹豫</th></tr><tr><td>主杂物堆</td><td>能看见表面物品；被遮住的只知道位置，不知道类型。</td><td>必须清理它才能通关。拿走一件可以揭开下面，但可能占用空位。</td></tr><tr><td>备用物品</td><td>种类完全可见，每件可以直接拿取。</td><td>现在可以消掉槽里的物品，后面可能就少一件救急资源。它本身也是通关目标。</td></tr><tr><td>工具箱</td><td>打开前显示物品总数和首件，后续类型未知，顺序固定；打开后显示剩余件数。</td><td>有机会凑齐一组；打开后工具箱未整理的内容也必须整理完才能通关。玩家可以暂时停止取用，但不能撤销打开。</td></tr></table><p>工具箱首次使用前明确提示：打开后须清空才能通关。遮挡和辅助区都服务于选择，最终呈现可以是杂物、场景或其他形式。不要用规则外的突然增牌制造惊讶。</p></section>
+<section id="example"><h2>一局中真正要想的一步</h2><p>以下是假设局面，不是已验证的关卡：暂存槽有两根木头、两块石头和两片叶子，还剩一格。主堆表面只有一个木箱，拿走后会揭开未知物；备用区有一根木头；工具箱共有六件，最上面是一片叶子。</p><table><tr><th>动作</th><th>立即发生</th><th>接下来要面对什么</th></tr><tr><td>取备用木头</td><td>三根木头整理掉，腾出三格。</td><td>保住当前局面，但用掉了明牌救急资源。</td></tr><tr><td>打开工具箱取叶子</td><td>三片叶子整理掉，腾出三格，同时工具箱下一件露出。</td><td>保留备用木头，但工具箱剩余内容加入本局目标。</td></tr><tr><td>先拿主堆木箱</td><td>第七格被占用，未形成三件消除，本局失败。</td><td>重开后可以改变之前的选取顺序。</td></tr></table><p>关卡需要先让玩家理解各区域的区别和工具箱的后果。完整关卡需单独构造并验证可解路径。</p></section>
+<section id="challenge"><h2>难度来自局面</h2><ol><li><strong>先学习。</strong> 教学局只出现主堆和暂存槽，展示遮挡和三个整理。</li><li><strong>再引入取舍。</strong> 练习局加入可见的备用物品，让玩家决定现在使用还是留着救急。</li><li><strong>最后加入未知。</strong> 挑战局加入工具箱和不同遮挡关系。打开工具箱后，箱内剩余物品成为清理目标。</li><li><strong>失败可以复盘。</strong> 失败时显示最后一次取的物品和占满的槽，并允许立即重开同一局。隐藏内容重开后保持不变，供玩家验证另一条路径。</li></ol><p>试玩后记录通关、重开、失败位置和玩家能否解释失败原因，再调整牌面。目标时长、通关率与难度曲线均待验证。</p></section>
+<section id="story"><h2>整理是探索的一部分</h2><p>玩家拿着一张旧地图来到岛上，看到温室入口被杂物遮住。清理藤蔓，温室窗户逐渐露出；清理石块和木箱，道路变得可见。整理结束后，使用本关固定奖励修复温室，画面发生变化。</p><p>窗台笔记写着“等码头修好，就能把新的种子带回来”。玩家知道了下一处目标。笔记和温室只做轻量引导，不在失败后重复打断玩家。</p><p>即时反馈建议包括物品移动、三个一组归拢、声音或触感，以及实际障碍消退。修复反馈需要清楚的前后变化。效果要在目标设备验证。</p></section>
+<section id="testing"><h2>下一版先验证一局是否值得重玩</h2><table><tr><th>问题</th><th>观察方式</th><th>希望看到的行为</th></tr><tr><td>规则是否容易理解</td><td>教学局在第一次选择时提示遮挡、三件整理与七格上限；失败时指出原因，不由测试者口头讲解。</td><td>能解释遮挡、三件整理和槽满失败。</td></tr><tr><td>选择是否成立</td><td>让试玩者在槽位紧张时选择主堆、备用区或工具箱。</td><td>能说出为什么使用或保留资源。</td></tr><tr><td>失败是否愿意重试</td><td>观察失败后是否重开，询问下一次要改哪一步和是否愿意再玩。</td><td>能指出具体策略变化，且表达继续尝试的意愿。</td></tr><tr><td>过程是否产生发现</td><td>观察遮挡揭开和场景清理的反应。</td><td>玩家注意到新物品或线索并改变选择。</td></tr></table><p>下一步制作一张带确定牌序的可玩挑战，提供可检查的通关路径与有意义的失败路径。记录每位试玩者的选择和原话，再决定如何调整；目前尚未招募试玩者，人数及通过标准不预设。</p><p>每次取物先检查三个相同物品并消除，再判断失败，最后判断通关。通关要求主堆、备用区、已打开工具箱和暂存槽全部清空。验证前不将设计假设当成已验证的可玩性。</p><p>公开分享、排行榜和广告暂不纳入首轮验证；先验证单局体验。</p><p>本提案是玩法讨论稿，尚未确定完整牌面、技术实现和目标设备验收，不能直接进入开发。此前吞噬成长代码和微信构建问题不属于本次玩法验证成果。</p></section><nav><a href="#top">回到开头 ↑</a></nav></main>
+<script>
+(() => {
+  const marker = 'BN_HTML_PROBE_V1';
+  const probeToken = new URLSearchParams(location.search).get('__bn_probe');
+  function digest() {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('[data-bn-refresh], .toc').forEach(el => el.remove());
+    clone.querySelectorAll('[aria-current]').forEach(el => el.removeAttribute('aria-current'));
+    const html = clone.outerHTML;
+    let hash = 2166136261;
+    for (let i=0;i<html.length;i++) hash=Math.imul(hash^html.charCodeAt(i),16777619);
+    return `${(hash>>>0).toString(16)}:${html.length}:${marker}`;
+  }
+  if (probeToken) {
+    addEventListener('message', e => {
+      const d=e.data;
+      if(e.source!==parent||e.origin!=='null'||!d||d.type!=='BN_HASH_REQUEST'||d.token!==probeToken)return;
+      parent.postMessage({type:'BN_HASH_RESULT',token:probeToken,digest:digest(),end:marker},'*');
+    });
+    return;
+  }
+  if(location.protocol!=='file:'||window.top!==window||document.visibilityState==='prerender')return;
+  const stateKey='__bnHtmlRefresh';
+  function getState(){try{return history.state?.[stateKey]||{enabled:true,scroll:null}}catch{return{enabled:true,scroll:null}}}
+  function setState(patch){try{const old=history.state;const base=old&&typeof old==='object'?old:{__bnPreviousState:old};history.replaceState({...base,[stateKey]:{...getState(),...patch}},'')}catch{}}
+  const button=document.createElement('button');button.type='button';button.dataset.bnRefresh='';button.hidden=true;button.setAttribute('aria-pressed','true');button.textContent='自动刷新：开';
+  Object.assign(button.style,{position:'fixed',left:'12px',bottom:'10px',zIndex:'2147483647',border:0,padding:'4px',background:'transparent',font:'12px sans-serif',color:'#888',cursor:'pointer'});
+  document.body.append(button);
+  button.addEventListener('click',()=>{const enabled=!getState().enabled;setState({enabled});button.textContent=`自动刷新：${enabled?'开':'关'}`;button.setAttribute('aria-pressed',String(enabled))});
+  const iframe=document.createElement('iframe');iframe.hidden=true;iframe.setAttribute('sandbox','allow-scripts');
+  const token=`${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;iframe.src=location.pathname+`?__bn_probe=${token}`;document.body.append(iframe);
+  let baseline=null,busy=false,printing=false,reloading=false,initialized=false;
+  function request(){if(!initialized||!getState().enabled||busy||printing||reloading||document.visibilityState!=='visible'||!iframe.contentWindow)return;busy=true;iframe.contentWindow.postMessage({type:'BN_HASH_REQUEST',token},'*')}
+  iframe.addEventListener('load',request);
+  addEventListener('message',e=>{const d=e.data;if(e.source!==iframe.contentWindow||e.origin!=='null'||!d||d.type!=='BN_HASH_RESULT'||d.token!==token||d.end!==marker||typeof d.digest!=='string')return;busy=false;if(baseline===null){baseline=d.digest;initialized=true;const st=getState();button.textContent=`自动刷新：${st.enabled?'开':'关'}`;button.setAttribute('aria-pressed',String(st.enabled));button.hidden=false;if(st.scroll!==null){setState({scroll:null});scrollTo(0,Number(st.scroll)||0)}return}if(d.digest!==baseline&&!reloading){reloading=true;setState({scroll:scrollY});location.reload()}});
+  const timer=setInterval(request,1000);
+  addEventListener('beforeprint',()=>{printing=true;button.hidden=true;clearInterval(timer)});
+  addEventListener('afterprint',()=>{printing=false;button.hidden=false});
+})();
+</script></body><!-- BN_HTML_DOCUMENT_END -->
+</html>

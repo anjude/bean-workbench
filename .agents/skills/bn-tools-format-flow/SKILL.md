@@ -20,7 +20,7 @@ python3 .agents/skills/bn-tools-format-flow/scripts/formatter.py "$TOPIC/publish
 `TOPIC` 为当前选题目录。输出固定为 `article.md`、`article_wechat.html`、`preview.html` 和可选的 `article_seo.md`，再次执行会覆盖这些排版产物。原始发布稿不改。重新排版只更新本地文件，不会修改已入草稿箱或已设置定时发布的远端稿件；如远端已有稿件，生成新版本后交由 `bn-tools-publish-flow` 核对并同步。
 
 - 默认在微信正文 HTML 和本地预览中注入账号固定头尾：`templates/beannote-header.html` 与 `templates/beannote-footer.html`。头部包含关注引导、公众号名片和单线菱形分隔装饰；中间点缀使用可保留的文字图形 `◇ ● ◇`，不依赖 flex 或空元素。尾部默认包含「鹅懂个啥」微信小程序卡片、`—— E N D ——` 与点赞提示；`article.md` 保留纯文章内容，不混入头尾。
-- 特殊文章需要关闭或替换时，使用 `--no-header`、`--no-footer`，或通过 `--header-template`、`--footer-template` 指定其他 HTML 片段。头尾属于账号包装，不写入 `发布稿.md`。
+- 特殊文章需要关闭或替换时，使用 `--no-header`、`--no-footer`，或通过 `--header-template`、`--footer-template` 指定其他 HTML 片段。头尾属于账号包装，不写入公众号正文稿。
 - 本地浏览器无法渲染微信自定义公众号名片 `<mp-common-profile>`；它能保留在生成的 HTML 中，但最终须在公众号编辑器或草稿预览里核对名片显示。
 - 固定尾部小程序内容可用 `--mini-program-link`、`--mini-program-title`、`--mini-program-copy` 覆盖链接、显示文案和尾部提示；`--mini-program-path` 与 `--mini-program-image` 可同步覆盖备用页面路径和封面。参数未提供时沿用 formatter 中固定的账号默认值。要在公众号显示真正的小程序卡片，使用 `--mini-program-mode card` 输出 `<mp-common-miniprogram>`，并以公众号草稿预览的实际显示作为验收标准；本地浏览器不显示此卡片不影响公众号稿件。`text` 模式仅用于明确需要文字链接的场景。接口对 `draft/add` 曾返回 45166，但本篇通过 `draft/update` 成功保存卡片标记；不要据一次接口报错推断所有接口或更新场景均不支持。新的全局默认值通过 `templates/beannote-footer.html` 与 formatter 常量维护。
 - 模板：微信绿、经典红、商务蓝、清新绿、优雅紫、温暖橙、质感风、杂志风；beannote 默认使用微信绿，其他主题沿用用户指定或账号已有模板。新增两套版式不替换原有模板。

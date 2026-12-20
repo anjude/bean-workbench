@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="workbench-document" content="1">
+<title>小红书 AI 创作工具研究</title>
+<style>
+:root{color-scheme:light;--paper:#f8f7f2;--ink:#202321;--muted:#666b68;--line:#d5d8d2;--blue:#274ba8;--wash:#edf1f9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.8}
+main{width:min(920px,calc(100% - 64px));margin:auto;padding:48px 0 100px}
+header{padding:0 0 27px;border-bottom:2px solid var(--ink)}
+.meta{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.1em}
+.meta span{color:var(--blue)}
+.meta time{margin-left:auto}
+h1,h2,h3,p,figure{margin:0}
+h1{margin:16px 0 12px;font-family:"Songti SC","STSong",serif;font-size:clamp(36px,5vw,58px);line-height:1.2;letter-spacing:.01em;font-weight:700}
+h1 em{color:var(--blue);font-style:normal}
+.lead{max-width:760px;font-size:18px;line-height:1.65;color:#424945}
+.done{margin-top:14px;color:var(--muted);font-size:13px}
+.done::before{content:'●';color:var(--blue);font-size:9px;margin-right:8px}
+section{padding:42px 0;border-bottom:1px solid var(--line)}
+section h2{font-family:"Songti SC","STSong",serif;font-size:27px;line-height:1.35;letter-spacing:.02em;margin-bottom:20px}
+section h3{font-size:17px;line-height:1.45;margin:25px 0 8px}
+section p{margin:10px 0;overflow-wrap:anywhere}
+#focus{padding:28px 0 24px}
+#focus h2{font-family:inherit;font-size:13px;letter-spacing:.12em;color:var(--blue);margin-bottom:12px}
+.choices{list-style:none;counter-reset:choice;margin:0;padding:0}
+.choices li{counter-increment:choice;display:flex;align-items:flex-start;gap:20px;padding:15px 0;border-top:1px solid var(--line)}
+.choices li::before{content:counter(choice,decimal-leading-zero);color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.04em;line-height:1.7}
+.choices li>div{flex:1;min-width:0}
+.choices h3{margin:0 0 3px;font-size:17px}
+.choices p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.thumb{width:110px;max-height:70px;object-fit:cover;border:1px solid var(--line)}
+nav{display:flex;gap:10px 22px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line)}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+nav a{font-size:13px;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;line-height:1.65;table-layout:auto}
+th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere;word-break:break-word}
+th{border-top:1px solid var(--ink);color:var(--muted);font-size:12px;font-weight:650}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650;color:var(--ink)}
+details>div{padding:8px 0 4px;color:#444b47}
+figure{margin:24px 0}
+figure img{display:block;max-width:100%;height:auto}
+figcaption{margin-top:8px;color:var(--muted);font-size:12px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+@media(max-width:600px){main{width:calc(100% - 36px);padding:28px 0 60px}
+h1{font-size:36px}
+.lead{font-size:16px}
+section{padding:30px 0}
+section h2{font-size:23px}
+.choices li{gap:12px}
+.thumb{width:72px;max-height:58px}
+table{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+th,td{min-width:110px}
+nav{gap:8px 16px}
+}
+@media print{body{background:white;color:#111;font-size:11pt}
+main{width:100%;padding:0}
+nav{display:none}
+a{color:inherit}
+section{break-inside:auto}
+h2,h3,summary{break-after:avoid}
+tr,figure,.choices li{break-inside:avoid}
+details::details-content{content-visibility:visible}
+figure img{max-height:78vh;object-fit:contain}
+}
+
+.choices p{font-size:16px;margin:6px 0;color:#484d50}
+.choices strong,td strong{color:var(--blue)}
+.choices h3{font-size:20px}
+.thumb{height:auto;max-height:none;object-fit:contain;width:112px}
+.choices li{padding:19px 0}
+summary:hover{color:var(--blue)}
+details h3{color:var(--ink)}
+figure{overflow:auto}
+figure img{background:white}
+nav a:last-child{margin-left:auto}
+section:target>h2{color:var(--blue)}
+.meta{flex-wrap:wrap;gap:8px}
+h1{font-family:inherit;letter-spacing:-.035em}
+h2{font-family:inherit!important}
+section>p{max-width:46em}
+td:first-child{font-weight:600}
+summary{padding:3px 0}
+pre{overflow:auto}
+
+@media(max-width:600px){.choices li{flex-wrap:wrap}
+.choices li>div{flex-basis:80%}
+.thumb{margin-left:30px;width:90px}
+.choices h3{font-size:18px}
+.choices p{font-size:15px}
+h1{font-size:clamp(24px,7.4vw,36px)}
+nav a:last-child{margin-left:0}
+figure img{width:100%}
+.meta{letter-spacing:0}
+#changes td,#changes th{min-width:0;padding:9px 5px}
+#changes td:first-child{width:23%}
+}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+}
+</style></head>
+<body><main id="top"><header><div class="meta"><span>QCK1 · 项目研究</span><time>2026-12-20</time></div><h1>小红书 AI 创作工具<em>值得借鉴什么</em></h1><p class="lead">优先研究真实测高、溢出提示和编辑保护，让现有逐页工作区更好用；内容取舍继续由人决定。</p><p class="done">依据公众号原文、公开仓库代码及工作台文档；未启动项目。</p></header><nav><a href="#project">项目</a><a href="#mechanism">核心机制</a><a href="#comparison">工作台对照</a><a href="#next">建议</a><a href="#sources">资料</a></nav>
+<section id="project"><h2>项目是什么</h2><p>鱼皮的 <a href="https://github.com/yuyuanweb/xhs-ai-creator">xhs-ai-creator</a> 是全栈教学项目：导入 Markdown，生成结构化卡片稿，在网页中编辑、排版并导出 PNG。仓库包含 React 编辑台、NestJS 后端、MCP 服务和共享类型包。</p><p>文章称支持五套主题、在线编辑、局部改写、撤销重做、AI 封面和批量导出；本次没有逐项运行体验。</p></section>
+<section id="mechanism"><h2>核心机制：先量尺寸，再调整</h2><h3>浏览器真实测高</h3><p>把文字和图片按实际样式放在屏幕外渲染，测量每块高度，再按页面空间分页。标题跟正文、图片跟说明尽量放在一起。</p><h3>修版循环</h3><p>初稿生成后计算拥挤或过空等指标；Agent 对内容块打补丁、重新测量并评分。代码保留最好版本，连续多轮没有改善就停止；过空页面还会尝试补充原文截图。</p><h3>MCP 的实际依赖</h3><p>外部 AI 可以请求读取排版和修改内容，但测量由网页编辑台执行。代码要求打开对应稿件并让标签页留在前台；数据未更新时会等待并提示。</p></section>
+<section id="comparison"><h2>与工作台的关系</h2><table><thead><tr><th>方面</th><th>工作台目前的文档描述</th><th>可借鉴的方向</th></tr></thead><tbody><tr><td>内容决定</td><td>用户确定分页文案、风格与素材；逐页编辑。</td><td>提供可选的结构和排版建议，保留人工决定。</td></tr><tr><td>排版检查</td><td>已有逐页排版、预览与导出；文案过长会指出页码。</td><td>研究浏览器测量与逐页溢出提示。</td></tr><tr><td>批量制作</td><td>支持截图、本机插画、PNG 和 ZIP。</td><td>研究共享渲染、编辑保护和局部调整。</td></tr><tr><td>技术架构</td><td>现有自媒体工作台采用 Python 标准库应用及本地工具。</td><td>对方使用 React、NestJS、PostgreSQL，整套接入会引入新技术栈。</td></tr></tbody></table><p>对方以自动改写和压缩为主要流程；工作台内容质量与取舍由用户掌握，因此自动改写应由用户明确选择。</p></section>
+<section id="next"><h2>建议与待验证</h2><ol><li>用同一份已确认分页稿分别试两套工具，比较改一页、处理超长文字、导出结果和所需步骤。</li><li>若当前工作区在溢出定位或预览一致性上有具体痛点，先做小范围原型，再决定实现。</li><li>人工编辑保护、撤销重做、按块调整可作为交互参考；自动改写、截图自动补充和填充率评分需由用户决定。</li><li>项目 README 要求 Node 20+、pnpm、PostgreSQL；内置 AI 需配置模型服务。仓库当前根目录未见许可证文件，复制代码前需确认授权。</li></ol><p>本次只做源码抽查和文档对照，未安装依赖、运行项目或评估真实排版质量。</p></section>
+<section id="sources"><h2>资料与版本</h2><ul><li><a href="https://mp.weixin.qq.com/s/hvAS4AtM_9vbGy6-jiOiBQ?scene=1&amp;click_id=1288051461">公众号原文</a>（微信直读）</li><li><a href="https://github.com/yuyuanweb/xhs-ai-creator/tree/53ac60956063f495891d09d0a4d3f561c31191dd">项目仓库，代码版本 53ac609</a></li><li><a href="https://github.com/yuyuanweb/xhs-ai-creator/blob/53ac60956063f495891d09d0a4d3f561c31191dd/apps/web/src/render/Measurer.tsx">真实测高</a>、<a href="https://github.com/yuyuanweb/xhs-ai-creator/blob/53ac60956063f495891d09d0a4d3f561c31191dd/apps/web/src/layout/paginate.ts">分页</a>、<a href="https://github.com/yuyuanweb/xhs-ai-creator/blob/53ac60956063f495891d09d0a4d3f561c31191dd/apps/web/src/agent/runner.ts">修版循环</a>、<a href="https://github.com/yuyuanweb/xhs-ai-creator/blob/53ac60956063f495891d09d0a4d3f561c31191dd/apps/mcp/src/layout.ts">MCP 测量等待</a></li><li>工作台：<code>tools/media-workbench/README.md</code> 与 <code>.agents/skills/bn-tools-format-flow/SKILL.md</code>。</li></ul></section><nav><a href="#top">回到开头 ↑</a></nav></main>
+
+<script>
+(() => {
+  const marker = 'BN_HTML_PROBE_V1';
+  const probeToken = new URLSearchParams(location.search).get('__bn_probe');
+  function digest() {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('[data-bn-refresh], .toc').forEach(el => el.remove());
+    clone.querySelectorAll('[aria-current]').forEach(el => el.removeAttribute('aria-current'));
+    const html = clone.outerHTML;
+    let hash = 2166136261;
+    for (let i=0;i<html.length;i++) hash=Math.imul(hash^html.charCodeAt(i),16777619);
+    return `${(hash>>>0).toString(16)}:${html.length}:${marker}`;
+  }
+  if (probeToken) {
+    addEventListener('message', e => {
+      const d=e.data;
+      if(e.source!==parent||e.origin!=='null'||!d||d.type!=='BN_HASH_REQUEST'||d.token!==probeToken)return;
+      parent.postMessage({type:'BN_HASH_RESULT',token:probeToken,digest:digest(),end:marker},'*');
+    });
+    return;
+  }
+  if(location.protocol!=='file:'||window.top!==window||document.visibilityState==='prerender')return;
+  const stateKey='__bnHtmlRefresh';
+  function getState(){try{return history.state?.[stateKey]||{enabled:true,scroll:null}}catch{return{enabled:true,scroll:null}}}
+  function setState(patch){try{const old=history.state;const base=old&&typeof old==='object'?old:{__bnPreviousState:old};history.replaceState({...base,[stateKey]:{...getState(),...patch}},'')}catch{}}
+  const button=document.createElement('button');button.type='button';button.dataset.bnRefresh='';button.hidden=true;button.setAttribute('aria-pressed','true');button.textContent='自动刷新：开';
+  Object.assign(button.style,{position:'fixed',left:'12px',bottom:'10px',zIndex:'2147483647',border:0,padding:'4px',background:'transparent',font:'12px sans-serif',color:'#888',cursor:'pointer'});
+  document.body.append(button);
+  button.addEventListener('click',()=>{const enabled=!getState().enabled;setState({enabled});button.textContent=`自动刷新：${enabled?'开':'关'}`;button.setAttribute('aria-pressed',String(enabled))});
+  const iframe=document.createElement('iframe');iframe.hidden=true;iframe.setAttribute('sandbox','allow-scripts');
+  const token=`${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;iframe.src=location.pathname+`?__bn_probe=${token}`;document.body.append(iframe);
+  let baseline=null,busy=false,printing=false,reloading=false,initialized=false;
+  function request(){if(!initialized||!getState().enabled||busy||printing||reloading||document.visibilityState!=='visible'||!iframe.contentWindow)return;busy=true;iframe.contentWindow.postMessage({type:'BN_HASH_REQUEST',token},'*')}
+  iframe.addEventListener('load',request);
+  addEventListener('message',e=>{const d=e.data;if(e.source!==iframe.contentWindow||e.origin!=='null'||!d||d.type!=='BN_HASH_RESULT'||d.token!==token||d.end!==marker||typeof d.digest!=='string')return;busy=false;if(baseline===null){baseline=d.digest;initialized=true;const st=getState();button.textContent=`自动刷新：${st.enabled?'开':'关'}`;button.setAttribute('aria-pressed',String(st.enabled));button.hidden=false;if(st.scroll!==null){setState({scroll:null});scrollTo(0,Number(st.scroll)||0)}return}if(d.digest!==baseline&&!reloading){reloading=true;setState({scroll:scrollY});location.reload()}});
+  const timer=setInterval(request,1000);
+  addEventListener('beforeprint',()=>{printing=true;button.hidden=true;clearInterval(timer)});
+  addEventListener('afterprint',()=>{printing=false;button.hidden=false});
+})();
+</script></body><!-- BN_HTML_DOCUMENT_END -->
+</html>
