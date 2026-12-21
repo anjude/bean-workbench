@@ -6,6 +6,7 @@
 
 | 任务 | 目录 | 资源范围 | 状态 |
 | -- | -- | -- | -- |
+| QCM1 心理咨询日常 | `task/daily/QCM1_psychological-support/` | 心理咨询、情绪梳理和个人成长，按主题续接脱敏记录 | 长期按需维护 |
 | QBK1 投资日常 | `task/daily/QBK1_investment/` | 使用 `finance-tools-investment`，维护仓位、估值档位和权利金流水 | 美股日报每天上海时间 22:50 |
 | QAQ1 健身与睡眠日常 | `task/daily/QAQ1_health-sleep-sell-put/` | 训练、睡眠与恢复 | 保留训练提醒和训练打卡 |
 | QCK2 躺平大鹅日常 | `task/daily/QCK2_chill-goose-daily/` | `business-repo/uni-chill-goose` 的功能反馈、体验优化与缺陷修复；内容维护归 QBF1 | 新建，待具体维护事项 |
