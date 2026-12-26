@@ -1,0 +1,134 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大鹅游乐场 · 主玩法对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091525;color:#edf6ff;font:14px system-ui;font-variant-numeric:tabular-nums}header,main,footer{max-width:1280px;margin:auto;padding:14px}header,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:6px}h1{font-size:23px;margin:0}p,footer,a{color:#adc4dc;line-height:1.6;margin:6px 0}main{display:flex;gap:14px;overflow:auto;scroll-snap-type:x mandatory}article{flex:1;min-width:0;padding:14px;border-radius:21px;background:#162841;scroll-snap-align:center;border:1px solid #314763}button{font:bold 14px system-ui;color:white;background:#304865;border:none;cursor:pointer;touch-action:manipulation;padding:10px;border-radius:11px}button:hover{filter:brightness(1.18)}button:disabled{opacity:.48}b{font-size:18px}strong{color:#ffda73}canvas{display:block;width:100%;border-radius:14px}section{text-align:center;margin-top:10px}section canvas{width:min(100%,224px);margin:auto;touch-action:none;cursor:pointer}.gold{background:#ffda73;color:#14243b;font-size:16px;width:100%;margin:6px 0}small{color:#7ff3d6}.buy{width:100%;margin:5px auto;text-align:left;display:flex;align-items:center;justify-content:space-between}.buy span{font-weight:400;color:#d0dff0}footer{margin:auto;flex-wrap:wrap}.focus article:not(.active){display:none}.focus article{max-width:480px;margin:auto}@media(max-width:940px){article{flex:none;width:min(90vw,404px)}header{flex-wrap:wrap}h1{font-size:20px}main{padding-top:0}}
+</style>
+<header><div><h1>大鹅游乐场</h1><p>点靶 5 次 → 选强化 → 自动闯关。也可以直接看三场演示。</p></div><button id="demo">同时演示首波</button></header><main></main>
+<footer><span>每局 5 波 · 各自独立 · 窄屏横滑比较 · 演示不消耗积分</span><a href="13-大鹅弹射队.html">原版打砖块 ↗</a></footer><script>
+function dot(c,x,y,r,f){c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
+function text(c,str,x,y,size,color='white'){c.fillStyle=color;c.font='bold '+size+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(str,x,y)}
+function box(c,x,y,w,h,f,r=6){c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+const main=document.querySelector('main'),tau=2*Math.PI
+function goose(c,x,y,dir=1){
+ {c.save();c.translate(x,y);c.scale(dir*.78,.78);const a=c
+ box(a,-22,-3,43,20,'#fff',10);box(a,1,-20,13,30,'#fff');dot(a,8,-19,12,'white');dot(a,13,-21,2.4,'#11223a');box(a,17,-18,13,6,'#ffaa34',3);box(a,-20,0,22,11,'#c4ddee');box(a,-26,-6,8,9,'white');box(a,-13,15,10,3,'orange');box(a,5,15,10,3,'orange');a.restore()
+ }}
+const names=['守住鹅蛋','跳过浮木','大鹅搬家'],goals=['击退狐狸，别让它们碰到蛋','踩稳浮木，在倒计时结束前到对岸','把左边的箱子全部运到右边']
+const options=[
+ [['长喙','扩大攻击范围',50],['旋风','每次多打 1 只',90],['快攻','提高攻击频率',70]],
+ [['宽木','浮木更宽',50],['长腿','一次多跳 1 格',90],['稳脚','减小落点偏差',70]],
+ [['跑鞋','加快往返速度',50],['推车','每趟多运 2 箱，减速',90],['搭档','多一只鹅帮忙',110]]]
+function create(i){
+ const el=document.createElement('article');main.append(el)
+ el.innerHTML='<div class="line"><b>0'+(i+1)+'　'+names[i]+'</b><button class="zoom">放大</button></div><p>'+goals[i]+'</p><canvas width="800" height="424"></canvas><p class="line"><span></span><strong></strong></p><section></section><div class="line"><small></small><button class="reset">重开</button></div>'
+ const $=sel=>el.querySelector(sel),a=$('canvas').getContext('2d'),panel=$('section');a.scale(2,2)
+ $('.zoom').onclick=e=>{let on=main.classList.toggle('focus');el.classList.toggle('active');e.target.textContent=on?'返回':'放大';if(!on)el.scrollIntoView({block:'nearest',inline:'center'})}
+ let wave,hp,money,levels,phase,angle,shots,zones,d,lock,sim,demo
+ function hud(){
+ $('span').textContent='第 '+wave+' / 5 波　♥ '+hp
+ $('strong').textContent=money+' 积分'
+ $('small').textContent=levels.map((n,k)=>n?options[i][k][0]+' ×'+n:'').filter(Boolean).join(' · ')||'本局强化可叠加'
+ }
+ function reset(){wave=1;hp=3;money=0;levels=[0,0,0];demo=null;aim()}
+ function aim(){
+ phase='aim';angle=-1.57;shots=5;lock=0;money+=20;zones=[[0,1.48,10,'#60e8bf'],[2.18,.92,30,'#ffda68'],[3.91,.47,80,'#ff7979']].map(([mid,width,value,color])=>({mid:mid+.48*(wave-1),width,value,color}))
+ panel.innerHTML='<p>点靶赚分 · 白点进入色区时点一下</p><canvas width="560" height="560"></canvas><button class="gold">点击命中</button><p>保底 +20 · 点空也消耗机会</p>'
+ d=panel.querySelector('canvas').getContext('2d');d.scale(2,2)
+ function tap(e){if(demo||phase!=='aim'||performance.now()<lock||e.button!==0)return
+ let z=zones.find(z=>Math.abs(Math.atan2(Math.sin(angle-z.mid),Math.cos(angle-z.mid)))<=z.width/2)
+ money+=z?.value||0;shots--;hud();panel.lastChild.textContent=z?'命中 +'+z.value:'点空了';lock=performance.now()+220
+ zones.forEach(z=>z.mid+=Math.PI)
+ if(!shots){phase='wait';lock+=220}}
+ d.canvas.onpointerdown=tap;$('.gold').onpointerdown=tap;hud();sim=init(wave,levels)
+ }
+ function shop(){
+ phase='shop';panel.innerHTML='<p>买一张卡，立即出发 · 余额留到下一波</p>'
+ options[i].forEach(([name,desc,cost],k)=>{
+ let b=document.createElement('button');b.className='buy';b.disabled=money<cost;b.innerHTML='<div>'+name+'<br><span>'+desc+'</span></div><strong>'+cost+' 分</strong>'
+ b.onclick=()=>{money-=cost;levels[k]++;run(name)};panel.append(b)})
+ panel.insertAdjacentHTML('beforeend','<button class="gold">存分出发</button>');$('.gold').onclick=()=>run('保留积分')
+ }
+ function run(n){phase='run';sim=init(wave,levels);hud();panel.innerHTML='<h3>'+n+' · 自动闯关中</h3><p></p>'}
+ function finish(ok){phase='done';if(!ok)hp--;hud();let end=!hp||wave===5
+ panel.innerHTML='<h3>'+(ok?'本波成功':'本波失手，生命 −1')+'</h3><p>'+sim.info+'</p><button class="gold">'+(end?(hp?'闯关成功':'生命耗尽')+' · 再开一局':'下一波')+'</button>'
+ $('.gold').onclick=()=>{if(end)reset();else{wave++;aim()}}}
+ function init(w,l){
+ return {t:0,w,l:[...l],foes:[],spawn:0,hit:0,egg:3,beam:[],pos:0,prev:0,jump:0,bad:false,off:0,del:0,info:'',ok:false}
+ }
+ function scene(o,dt){
+ o.t+=dt;let {t,w,l:[u,v,k]}=o,T=8,remaining=Math.max(0,T-t)
+ a.fillStyle=['#235949','#166080','#564239'][i];a.fillRect(0,0,400,212)
+ for(let n=0;n<46;n++)box(a,(n*97)%395,32+n*n%177,i===1?16:5,3,'#ffffff1b')
+ if(i===0){
+ let r=80+u*23,total=7+w*2
+ if(!dt&&!o.spawn&&!o.end){for(let j=0;j<4;j++)o.foes.push({x:200+139*Math.cos(j*1.65+.2),y:115+65*Math.sin(j*1.65+.2),life:2});o.spawn=4}
+ while(o.spawn<total&&t>=o.spawn*5/total){let h=o.spawn++*2.39;o.foes.push({x:200+176*Math.cos(h),y:115+85*Math.sin(h),life:2+Math.floor((w-1)/2)})}
+ dot(a,200,115,r,'#a5ffc425');a.strokeStyle='#c8ffac88';a.beginPath();a.arc(200,115,r,0,tau);a.stroke()
+ for(let f of o.foes){let h=Math.atan2(115-f.y,200-f.x);f.x+=Math.cos(h)*dt*(37+w*4);f.y+=Math.sin(h)*dt*(37+w*4);f.dist=Math.hypot(115-f.y,200-f.x)}
+ if(dt&&t>=o.hit){
+ let victims=o.foes.filter(f=>f.dist<r).sort((x,y)=>x.dist-y.dist).slice(0,1+v)
+ if(victims.length){o.hit=t+.34/(1+k*.5);o.beam=victims.map(f=>{f.life--;f.x+=(f.x-200)*.18;f.y+=(f.y-115)*.18;return [f.x,f.y,t]})}}
+ o.foes=o.foes.filter(f=>{if(f.life<=0)return false;if(f.dist<20){o.egg--;return false}return true})
+ for(let [x,y,start] of o.beam)if(t-start<.13){a.strokeStyle='#ffe777';a.lineWidth=4;a.beginPath();a.moveTo(200,115);a.lineTo(x,y);a.stroke();a.lineWidth=1}
+ for(let f of o.foes)text(a,'🦊',f.x,f.y,26)
+ text(a,'🥚',185,126,25);goose(a,210,108)
+ o.info='鹅蛋耐久 '+Math.max(0,o.egg)+' / 3 · 剩余狐狸 '+(total-o.spawn+o.foes.length)
+ o.ok=o.egg>0&&o.spawn===total&&!o.foes.length;o.end=o.ok||o.egg<=0
+ }else if(i===1){
+ let n=7+w,step=350/n,period=.58,spread=28+u*6
+ for(let j=0;j<=n;j++){
+ let x=25+j*step,y=114+Math.sin(j*1.8)*28
+ box(a,x-13,y-(j===0||j===n?58:spread),26,j===0||j===n?116:spread*2,j===0||j===n?'#84ca76':'#d69052')
+ box(a,x-9,y-14,4,29,'#fff4')}
+ let progress=Math.min(1,(t-o.jump)/period),target=Math.min(n,o.pos+1+v)
+ let off=Math.sin(target*9.2+w*5.4+(o.miss||0)*1.6)*(23+w*4)/(1+k*.42)
+ let x=25+(o.pos+(target-o.pos)*progress)*step,y=114+Math.sin(o.pos*1.8)*28*(1-progress)+(Math.sin(target*1.8)*28+off)*progress-37*Math.sin(progress*Math.PI)
+ goose(a,x,y-9)
+ if(progress>=1){o.jump=t;if(target===n||Math.abs(off)<=spread){o.pos=target;o.bad=false}else{o.bad=true;o.pos=Math.max(0,o.pos-1);o.miss=(o.miss||0)+1}}
+ o.info=(o.bad?'落水退一格 · ':'')+'已过 '+o.pos+' / '+n+' 格';o.ok=o.pos>=n;o.end=o.ok
+ }else{
+ let goal=Math.min(15,1+w*3),cap=1+v*2,period=2.2*(1+v*.28)/(1+u*.46)
+ box(a,10,63,70,125,'#322e31');box(a,320,63,70,125,'#263c42')
+ text(a,'货场',45,47,15);text(a,'仓库',355,47,15)
+ let done=0
+ for(let j=0;j<=k;j++){
+ let cycles=Math.max(0,t/period-j*.16),p=cycles%1,dir=p<.5?1:-1,x=93+214*(1-Math.cos(p*tau))/2,y=121+(j-k/2)*Math.min(45,110/(k||1))
+ done+=Math.floor(cycles+.5)*cap
+
+ goose(a,x,y,dir)
+ if(dir>0)for(let m=0;m<cap;m++)text(a,'📦',x-9+m%3*12,y-22-14*Math.floor(m/3),15)
+ }
+ o.del=Math.min(goal,done)
+ for(let m=0;m<goal;m++)text(a,'📦',(m<o.del?335:25)+m%3*20,171-22*Math.floor(m/3),20)
+ o.info='已入库 '+o.del+' / '+goal+' 箱';o.ok=o.del>=goal;o.end=o.ok
+ }
+ box(a,0,0,400,28,'#081828aa');text(a,o.info,164,14,14);text(a,remaining.toFixed(1)+'s',364,14,14,'#ffda73')
+ return o.end||t>=T
+ }
+ function dial(){
+ d.clearRect(0,0,280,280);d.save();d.translate(140,140)
+ function arc(r,x,y,w,f){d.strokeStyle=f;d.lineWidth=w;d.beginPath();d.arc(0,0,r,x,y);d.stroke()}
+ arc(116,0,tau,26,'#344961')
+ for(let z of zones){arc(116,z.mid-z.width/2,z.mid+z.width/2,26,z.color);text(d,'+'+z.value,82*Math.cos(z.mid),82*Math.sin(z.mid),15,z.color)}
+ for(let i=14;i>0;i--)dot(d,116*Math.cos(angle-i*.035),116*Math.sin(angle-i*.035),10-i*.65,'#ffffff55')
+ dot(d,116*Math.cos(angle),116*Math.sin(angle),13,'#132840');dot(d,116*Math.cos(angle),116*Math.sin(angle),10,'white')
+ text(d,shots,0,-6,44);text(d,'剩余次数',0,29,12,'#b4cadf');d.restore()
+ }
+ $('.reset').onclick=()=>{panel.hidden=false;reset()}
+ let last=performance.now()
+ function frame(t){
+ let dt=Math.min(.05,(t-last)/1000);last=t
+ if(demo){
+ if(scene(demo,dt)){demo=null;panel.hidden=false;hud();if(phase==='done')scene(sim,0)}
+ }else{
+ if(phase==='run'){if(scene(sim,dt))finish(sim.ok)}
+ else if(phase!=='done')scene(sim,0)
+ if(phase==='aim'||phase==='wait'){if(phase==='aim')angle+=dt*(2.05+.085*wave);dial();if(phase==='wait'&&t>=lock)shop()}
+ }
+ requestAnimationFrame(frame)
+ }
+ reset();requestAnimationFrame(frame)
+ return ()=>{if(phase==='run')return;demo=init(1,[0,1,0]);panel.hidden=true;$('small').textContent='演示中 · '+options[i][1][0]}
+}
+let demos=[0,1,2].map(create)
+document.querySelector('#demo').onclick=()=>{if(main.classList.contains('focus'))main.querySelector('.active .zoom').click();demos.forEach(f=>f())}
+</script></html>

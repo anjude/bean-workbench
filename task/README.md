@@ -7,11 +7,11 @@
 - `task/registry.md`：热任务、冷任务、任务目录和资源范围索引。
 - `task/daily/`：长期日常任务的常驻上下文；事项可持续记录、直接开发，或转入 / 衍生为 `dev-flow` 项目。
 - `task/workbench/`：工作台固定长期维护上下文，`README.md`、`process/`、`handoff/` 等直接放在此目录下。
-- `task/archive/dev-flow/`：归档的业务开发任务；归档时状态与资源范围见 `task/registry.md`，恢复时按登记路径读取。
-- `task/archive/workbench/`：已归档的工作台专项任务，保留原任务目录和记录；需要恢复时按 `task/registry.md` 定位。
-- `task/dev-flow/`：业务仓开发 / 接入类任务。
+- `task/projects/archive/dev-flow/`：归档的业务开发任务；归档时状态与资源范围见 `task/registry.md`，恢复时按登记路径读取。
+- `task/projects/archive/workbench/`：已归档的工作台专项任务，保留原任务目录和记录；需要恢复时按 `task/registry.md` 定位。
+- `task/projects/`：开发、研究和其他有明确目标的专项任务；归档保存在 `task/projects/archive/`。
 - `task/beannote`：豆小匠内容与工具代码子模块；其中 `topics/` 的选题目录是内容工作单元，不按工作台任务目录管理。
-- `task/{任务编号}_{slug}/`：单个工作台任务目录，统一使用新版任务编号。
+- `task/projects/{任务编号}_{slug}/`：单个工作台任务目录，统一使用新版任务编号。
 - `task/daily/{任务编号}_{slug}/`：长期日常任务目录；`README.md` 为目标、职责范围、状态、待办和专项索引。
 
 ## 长期日常任务
@@ -20,19 +20,19 @@
 
 - 没有代码的跟进、研究、运营或维护直接记在 daily 任务中。
 - 小型、连续的代码改动可以直接在 daily 任务上下文中按需走 `dev-flow` 的需求、设计、实现和交付环节；过程记录保留在 daily 目录。
-- 目标独立、范围较大或需要单独方案/验收/交付时，从 daily 任务衍生一个 `task/dev-flow/{任务编号}_{主题}/`，在双方 README 中互相链接；daily 继续作为长期索引，不复制专项过程。
-- 现有事项整体转为一次性开发项目时，完整迁移任务目录及其记录到 `task/dev-flow/`，并更新登记和所有路径引用。
-- 仅因涉及代码不自动迁移到 `dev-flow`；有明确项目边界时由用户意图和任务范围决定。
+- 目标独立、范围较大或需要单独方案/验收/交付时，从 daily 任务衍生一个 `task/projects/{任务编号}_{主题}/`，在双方 README 中互相链接；daily 继续作为长期索引，不复制专项过程。
+- 现有事项整体转为一次性开发项目时，完整迁移任务目录及其记录到 `task/projects/`，并更新登记和所有路径引用。
+- 仅因涉及代码不自动迁移到 `projects/`；有明确项目边界时由用户意图和任务范围决定。
 
 ## 工作台固定上下文
 
-工作台日常维护统一使用 `task/workbench/`，不再为工作台本身新建带任务编号的日常目录。`process/` 按阶段累积过程，`handoff/` 保存跨会话交接；有独立目标、范围或验收标准的工作台专项仍新建独立任务，完成或暂停后移入 `task/archive/workbench/` 并在登记中保留状态。
+工作台日常维护统一使用 `task/workbench/`，不再为工作台本身新建带任务编号的日常目录。`process/` 按阶段累积过程，`handoff/` 保存跨会话交接；有独立目标、范围或验收标准的工作台专项仍新建独立任务，完成或暂停后移入 `task/projects/archive/workbench/` 并在登记中保留状态。
 
 ## 任务命名
 
 所有任务目录和 beannote 选题目录统一使用新版任务编号；`slug` 用短英文或拼音，保持可搜索。
 
-beannote 的发布工具、平台适配等开发任务仍使用 `task/dev-flow/{任务编号}_{slug}/`，在任务文档中指向 `task/beannote` 的代码位置。新增文章或笔记主题直接进入 `task/beannote/topics/{任务编号}_{主题}/`，不登记为开发任务；新建或继续选题时按选题目录名绑定并自动改当前会话名，单会话只自动绑定一次。
+beannote 的发布工具、平台适配等开发任务仍使用 `task/projects/{任务编号}_{slug}/`，在任务文档中指向 `task/beannote` 的代码位置。新增文章或笔记主题直接进入 `task/beannote/topics/{任务编号}_{主题}/`，不登记为开发任务；新建或继续选题时按选题目录名绑定并自动改当前会话名，单会话只自动绑定一次。
 
 ## 任务目录建议
 

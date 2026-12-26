@@ -36,6 +36,10 @@
 ## 关联任务
 
 - `task/daily/QBT1_douliu-notes-maintenance/`：原日常维护记录，保留既有进展及待验收事项。
-- `task/dev-flow/QBQ1_douliu-notes-miniprogram/`：检查清单执行页专项。
-- `task/dev-flow/QCH1_superone-mcp-douliu/`：Superone MCP 扩展专项。
-- `task/dev-flow/QCG1_utools-superone-refactor/`：桌面端重构专项。
+- `task/projects/QBQ1_douliu-notes-miniprogram/`：检查清单执行页专项。
+- `task/projects/QCH1_superone-mcp-douliu/`：Superone MCP 扩展专项。
+- `task/projects/QCG1_utools-superone-refactor/`：桌面端重构专项。
+
+## 2026-12-24 用户确认
+
+用户于 2026-12-24 确认年度目标入口和首页样式的微信端验收已完成。

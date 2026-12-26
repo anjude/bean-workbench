@@ -6,7 +6,7 @@
 
 ## 做了什么
 
-- 新建 `task/dev-flow/QB12_gknow-minigame/` 并登记后，发现当前会话标题未同步任务目录名；依据 `.agents/skills/wb-handoff/SKILL.md` 立即将当前会话改名为 `QB12_gknow-minigame`。
+- 新建 `task/projects/QB12_gknow-minigame/` 并登记后，发现当前会话标题未同步任务目录名；依据 `.agents/skills/wb-handoff/SKILL.md` 立即将当前会话改名为 `QB12_gknow-minigame`。
 - 在 `dev-flow` 入口初始化步骤补充：新建及登记完成后必须依照 `wb-handoff` 会话绑定规则改名；进入既有任务时也提示执行绑定与改名。
 
 ## 得到的结论

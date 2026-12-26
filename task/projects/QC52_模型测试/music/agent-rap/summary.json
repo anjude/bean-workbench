@@ -1,0 +1,68 @@
+{
+  "status": "complete",
+  "audio_path": "/Users/bean/workspace/bean-workbench/task/projects/QC52_模型测试/music/agent-rap/song/audio.flac",
+  "score_path": null,
+  "song_dir": "/Users/bean/workspace/bean-workbench/task/projects/QC52_模型测试/music/agent-rap/song",
+  "plan_dir": "/Users/bean/workspace/bean-workbench/task/projects/QC52_模型测试/music/agent-rap/plan",
+  "sample_rate": 48000,
+  "seconds": 63.998666666666665,
+  "timing": {
+    "abc": {},
+    "semantic": {
+      "seconds": 30.665755124762654,
+      "prefill_seconds": 0.8229239587672055,
+      "ttft_seconds": 0.8540781671181321,
+      "output_tokens": 1600,
+      "content_tokens": 1600,
+      "output_tps": 52.175463917012664,
+      "prefix_tokens": 354,
+      "cfg_branches": 2,
+      "execution": "pipelined-paired",
+      "attention": "sdpa",
+      "backend": "mlx"
+    },
+    "nar_seconds": 36.00039054220542,
+    "vae_seconds": 5.384534874930978,
+    "load": {
+      "ar_load_events_seconds": [
+        1.1798323751427233
+      ],
+      "ar_load_seconds": 1.1798323751427233,
+      "conditioning_load_events_seconds": [
+        1.1192298326641321
+      ],
+      "conditioning_load_seconds": 1.1192298326641321,
+      "nar_load_events_seconds": [
+        0.6988987503573298
+      ],
+      "nar_load_seconds": 0.6988987503573298,
+      "vae_load_events_seconds": [
+        0.4553002496249974
+      ],
+      "vae_load_seconds": 0.4553002496249974
+    },
+    "e2e_seconds": 73.2641278328374,
+    "stages": {
+      "Loading 8bit AR model": 1.18,
+      "Generating song": 30.671,
+      "Loading BF16 acoustic conditioning": 1.119,
+      "Conditioning acoustic model": 2.359,
+      "Loading acoustic model": 0.699,
+      "Synthesizing audio": 31.729,
+      "Loading MLX audio decoder": 0.455,
+      "Decoding audio": 4.873
+    }
+  },
+  "truncated": {
+    "abc": false,
+    "semantic": true
+  },
+  "identity": "a28b7742129c0bcf5310c901d37ff4e7dfa5517ba7809885fbb391af07320bd3",
+  "preset": "fast",
+  "precision": "8bit",
+  "ode_steps": 8,
+  "fast_numerics": true,
+  "low_memory": true,
+  "seed": 1205,
+  "loras": []
+}

@@ -29,7 +29,7 @@ def candidates(root):
     workbench = (task / 'workbench').resolve()
     if workbench.is_relative_to(task) and (workbench / 'README.md').is_file():
         all_paths.add(workbench)
-    for folder in ['.', 'daily', 'dev-flow', 'archive/dev-flow', 'archive/workbench', 'beannote/topics']:
+    for folder in ['daily', 'projects', 'projects/archive/dev-flow', 'projects/archive/workbench', 'beannote/topics']:
         base = task / folder
         if not base.is_dir():
             continue

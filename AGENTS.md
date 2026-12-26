@@ -73,6 +73,7 @@ tools-{能力后缀}                             新增的可独立调用工具�
 | [tools-wechat-article-reader](.agents/skills/tools-wechat-article-reader/SKILL.md) | 读取公众号文章及正文图片；直读失败时可按授权使用得到大脑剪藏 |
 | [tools-weixin-docs](.agents/skills/tools-weixin-docs/SKILL.md) | 只读检索微信官方开发文档与 FAQ，回答附官方链接 |
 | [tools-music-generation](.agents/skills/tools-music-generation/SKILL.md) | 本机生成歌曲、说唱和背景音乐 |
+| [tools-personal-insight](.agents/skills/tools-personal-insight/SKILL.md) | 个人咨询与画像、优势探索、工作和心理状态复查、行动跟踪 |
 | [tools-personal-todos](.agents/skills/tools-personal-todos/SKILL.md) | 管理本机个人待办并生成每日计划 |
 | [tools-srt-whiteboard-animation](.agents/skills/tools-srt-whiteboard-animation/SKILL.md) | 将 SRT 字幕制作成白板动画 MP4；按需加入旁白和同步字幕 |
 | [tools-whiteboard-illustration](.agents/skills/tools-whiteboard-illustration/SKILL.md) | 生成暖米黄纸底的白板风格封面与插图，并提供动画共用的视觉规范 |
@@ -161,7 +162,7 @@ tools-{能力后缀}                             新增的可独立调用工具�
 | skill | 职责 |
 | --- | --- |
 | [superone-mcp-install](.agents/skills/superone-mcp-install/SKILL.md) | 微信扫码授权、Codex 远程 MCP 配置与只读验收；仅按用户要求同步私有 Skill |
-| [tools-superone](.agents/skills/tools-superone/SKILL.md) | 通过 Superone MCP 管理 Skill、查询近期任务、创建和执行清单；`so` 为唤起词 |
+| [tools-superone](.agents/skills/tools-superone/SKILL.md) | 通过 Superone MCP 管理任务、目标、主题记录、物品、清单、组织和 Skill；`so` 为唤起词 |
 
 ### wb 工作台基建
 
@@ -177,7 +178,7 @@ tools-{能力后缀}                             新增的可独立调用工具�
 
 ## 工作台入口
 
-以 `#` 开头的工作台命令统一按 [命令清单与路由规则](.agents/commands/README.md) 识别，命中后由对应 Skill 执行。
+HR 插件是工作台唯一的快捷命令入口，命令清单为 `$hr:help`、`$hr:command`、`$hr:todo`、`$hr:capture`、`$hr:task`、`$hr:so`。源码与命令规则见 [`tools/hr-plugin/README.md`](tools/hr-plugin/README.md)。
 
 - [工作台说明](README.md)
 - [工作台介绍](docs/workspace.md)
@@ -231,7 +232,7 @@ tools-{能力后缀}                             新增的可独立调用工具�
 - `docs/`：工作台介绍类文档，平铺不分层。
 - `kb/`：业务仓、系统和公共知识沉淀，含知识库规范与条目模板。
 - `task/`：工作台任务记录、热任务索引、上下文登记。
-- `task/daily/`：长期日常事项的常驻上下文，可直接跟进非代码事项或小型连续开发；独立专项在 `task/dev-flow/` 建档并互链。
+- `task/daily/`：长期日常事项的常驻上下文，可直接跟进非代码事项或小型连续开发；独立专项在 `task/projects/` 建档并互链。
 - `script/`：工作台常用脚本。
 - `tools/`：工作台通用可执行工具，包括来源采集器与浏览器插件；业务仓通过标准资料包消费。
 - `source/`：共享原始素材入口；`source/local-source/` 只放不修改的本机原始素材，改造前先复制到任务或业务仓工作目录。
@@ -274,14 +275,14 @@ ln -s /Users/bean/workspace/bean-workbench/.agents ~/.agents
 {任务编号} {描述}
 ```
 
-- **任务编号**：所有独立任务目录、长期日常任务目录及 beannote 选题目录统一采用新版编号。独立任务使用 `task/{任务编号}_{主题}/`，长期日常任务使用 `task/daily/{任务编号}_{slug}/`；beannote 选题使用 `task/beannote/topics/{任务编号}_{主题}/`。三者共用任务编号规则：3 位日期码加当日序号。年份取后两位对 36 取模后转一位 36 进制，月份和日期分别转一位 36 进制，字符集为 `0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ`；当日序号从 1 起转为不补零的 36 进制。例：2026-11-08 的日期码为 `QB8`，当天第 1、2、10 个任务编号分别为 `QB81`、`QB82`、`QB8A`。日期码每 36 年循环。历史 Git 提交信息保留原文，不重写提交历史。
+- **任务编号**：所有独立任务目录、长期日常任务目录及 beannote 选题目录统一采用新版编号。独立任务使用 `task/projects/{任务编号}_{主题}/`，长期日常任务使用 `task/daily/{任务编号}_{slug}/`；beannote 选题使用 `task/beannote/topics/{任务编号}_{主题}/`。三者共用任务编号规则：3 位日期码加当日序号。年份取后两位对 36 取模后转一位 36 进制，月份和日期分别转一位 36 进制，字符集为 `0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ`；当日序号从 1 起转为不补零的 36 进制。例：2026-11-08 的日期码为 `QB8`，当天第 1、2、10 个任务编号分别为 `QB81`、`QB82`、`QB8A`。日期码每 36 年循环。历史 Git 提交信息保留原文，不重写提交历史。
 - **描述**：一句话说明本次改动，简洁直述，不加标点结尾。
 - 例：`QB81 移除flow模块`、`QB82 下线schedule老功能`。旧任务继续使用原编号提交，不回写历史。
 
 约定：
 
 1. 一条提交尽量只解决一个任务目录内的同一类改动；跨任务的改动拆开提交。
-2. 任务编号必须存在对应的 `task/{任务编号}_{主题}/` 或 `task/daily/{任务编号}_{slug}/` 目录；临时探索性改动可用最近的相关任务编号。新建任务时先检查当天已有编号，分配尚未使用的当日序号。
+2. 任务编号必须存在对应的 `task/projects/{任务编号}_{主题}/` 或 `task/daily/{任务编号}_{slug}/` 目录；临时探索性改动可用最近的相关任务编号。新建任务时先检查当天已有编号，分配尚未使用的当日序号。
 3. 需要多行补充细节时，首行写「任务编号 描述」，空一行后接正文，正文不强制首行格式。
 4. 业务仓（如 `business-repo/backend-superone`）的提交同样遵守本规范；开发阶段未明确要求不提交、不推送。
 5. 业务仓默认在 `release` 开发，`business-repo/backend-superone` 默认在 `dev` 开发。开始开发前检查当前分支；切到默认分支前核对并保留已有提交和未提交改动。用户明确指定其他分支时按指定执行，未指定时不新建任务分支。

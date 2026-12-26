@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>大鹅弹射队</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#26445c,#0b1425 75%);min-height:100vh;color:#effbff;font:14px system-ui;font-variant-numeric:tabular-nums}main{width:min(100%,448px);margin:auto;padding:12px 14px 22px;text-align:center}header,nav,footer,.between{display:flex;justify-content:space-between;align-items:center;gap:6px}h1{font-size:21px;margin:0;letter-spacing:1px}strong{color:#ffda70;font-size:18px}button{font:bold 14px system-ui;color:inherit;background:#304460;border:0;border-radius:12px;padding:9px 12px;cursor:pointer;touch-action:manipulation}button:active{transform:translateY(2px)}button:disabled{opacity:.48;cursor:default}nav,footer{font-size:13px;margin:9px 0;color:#bbd1e4}nav b{color:#ff9091}canvas{display:block;width:100%}#arena{border-radius:17px;background:#112137;box-shadow:0 0 0 2px #455d79}#panel{background:#15253b;border-radius:20px;padding:12px;margin-top:10px}h2{margin:0;font-size:17px}p{margin:7px 0;line-height:1.5;color:#bed0e2;font-size:13px}#dial{width:min(100%,32vh,274px);margin:auto;touch-action:none;cursor:pointer}.gold{width:100%;background:#ffda68;color:#182235;font-size:17px;box-shadow:0 4px #ca852f;padding:12px;margin:4px 0;touch-action:none}#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}.card{padding:9px 3px;border:2px solid #70e5ce;background:linear-gradient(#225760,#172f44);display:grid;justify-items:center;align-content:space-between;gap:6px}.card.tech{border-color:#c2a1ff;background:linear-gradient(#514482,#292948)}.card i{font:normal 32px system-ui}.card small{font-size:12px;color:#d2e2ed;min-height:36px}.card b{color:#ffda70}.card:disabled{opacity:.68}.card:disabled b{color:#ffaba1}#bag{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0}#bag span{background:#304460;padding:5px 8px;border-radius:9px;font-size:12px}#note{color:#7bedd9;min-height:20px}#dial[hidden],[hidden]{display:none!important}a{color:#a8bdd4}details{text-align:left;color:#b5c9df;font-size:13px;line-height:1.7}summary{cursor:pointer} @media(max-height:740px){main{padding-top:6px}#panel{padding:8px}#dial{width:28vh}nav,footer,p{margin:5px 0}#arena{max-width:52vh;margin:auto}}
+</style>
+<main><header><h1>大鹅弹射队</h1><strong id="cash"></strong><button id="sound">音效 开</button></header>
+<nav><b id="hp"></b><span id="wave"></span><span id="power"></span></nav>
+<canvas id="arena" width="800" height="424"></canvas>
+<section id="panel"><div class="between"><h2 id="title"></h2><strong id="right"></strong></div>
+<p id="desc"></p><canvas id="dial" width="560" height="560" aria-label="白点进入彩色区域时点击"></canvas><div id="cards" hidden></div><div id="note" aria-live="polite"></div>
+<button id="go" class="gold"></button><div id="bag"></div></section>
+<footer><button id="reset">重新开局</button><a href="12-正中靶心每日挑战.html">原版靶心</a><button id="speed">战斗 ×1</button></footer>
+<details><summary>玩法和结算规则</summary>每波先点靶，再买卡，最后自动发射。白点可多转几圈，点空也会消耗机会。每波保底 20 分，剩余积分可以留到下一波。绿色卡强化弹射，紫色卡强化下次挑战。每波最多买一张。<br>10 秒内清空砖块，每剩一块扣 1 点生命。撑过 10 波即获胜。积分和卡牌只在本局有效。按空格也能点靶。</details></main>
+<script>
+const $=s=>document.getElementById(s),ctx=id=>{let c=$(id).getContext('2d');c.scale(2,2);return c},a=ctx('arena'),d=ctx('dial'),tau=Math.PI*2
+let s,phase,angle,shots,zones,won,flash,deck,blocks,balls,fx,time,cool,now=0,fast=1,sound=true,ac,last=performance.now(),lock=0
+function beep(f){if(!sound)return;try{ac??=new AudioContext();ac.resume();let o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.frequency.value=f;v.gain.value=.042;v.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(v);v.connect(ac.destination);o.start();o.stop(t+.13)}catch{}}
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent='音效 '+(sound?'开':'关');beep(600)}
+$('speed').onclick=()=>{fast=3-fast;$('speed').textContent='战斗 ×'+fast}
+const cards=[
+['多发','⚪','每轮多发 1 球',90,()=>s.num++],
+['重击','🔨','每球伤害 +1',110,()=>s.dmg++],
+['火花','💥','溅射附近砖块 +1',120,()=>s.splash++],
+['急速','⚡','发射频率 +25%',75,()=>s.rate+=.25],
+['修补','❤️','立即恢复 4 生命',45,()=>s.hp+=4],
+['穿透','🏹','每球多穿 1 块砖',65,()=>s.pierce++],
+['加时','⏳','每波多打 2 秒',60,()=>s.extra+=2],
+['大靶','🎯','色区扩大 20%',65,()=>s.wide+=.2],
+['慢镜','🐌','转速降低 15%',40,()=>s.slow*=.85],
+['加投','🎟️','每波多点 1 次',80,()=>s.plus++],
+['聚财','💎','命中多得 10 分',55,()=>s.bonus+=10],
+['保底','🪙','每波多领 25 分',35,()=>s.base+=25]]
+function hud(){
+ $('hp').textContent='♥ '+s.hp+' 生命';$('cash').textContent='● '+s.money+' 分';$('wave').textContent='第 '+s.wave+' / 10 波';$('power').textContent=s.num+' 球 × '+s.dmg+' 伤害'
+ $('bag').innerHTML=Object.keys(s.got).map(i=>'<span>'+cards[i][0]+' ×'+s.got[i]+'</span>').join('')
+}
+function panel(p,t,r,desc,n,b){
+ phase=p;$('title').textContent=t;$('right').textContent=r;$('desc').textContent=desc;$('note').textContent=n;$('go').textContent=b;$('go').hidden=!b;$('cards').hidden=p!=='shop';$('dial').hidden=p!=='aim';hud()
+}
+function start(){s={hp:10,money:0,wave:1,num:1,dmg:2,rate:1,splash:0,extra:0,pierce:0,plus:0,wide:1,slow:1,bonus:0,base:20,got:{}};prepare()}
+function prepare(){
+ blocks=[];balls=[];fx=[];won=0;shots=5+s.plus;flash=0;angle=-1.57;let w=s.wave
+ for(let i=0;i<Math.min(18,5+w);i++){
+ let row=Math.floor(i/6),cols=Math.min(6,5+w-row*6),v=Math.ceil((1+w*.48+w*w*.23)*(1+(i%3)*.16))
+ blocks.push({x:200+(i%6-(cols-1)/2)*62,y:32+row*36,hp:v,color:(row+i+w)%4})
+ }
+ s.money+=s.base;zones=[[0,1.48,10,'#60e8bf'],[2.18,.92,30,'#ffda68'],[3.91,.47,80,'#ff7979']].map(([mid,width,value,color])=>({mid:mid+(w-1)*.48,width:width*s.wide,value:value+s.bonus,color}))
+ panel('aim','① 点靶赚积分','剩 '+shots+' 次','白点进色区就点。每点一次，色区换位。','本波已领 '+s.base+' 分 · 点空也消耗一次','点一下命中')
+}
+function tap(){
+ if(phase!=='aim'||performance.now()<lock)return
+ let z=zones.find(z=>Math.abs(Math.atan2(Math.sin(angle-z.mid),Math.cos(angle-z.mid)))<=z.width/2)
+ let n=z?.value||0;s.money+=n;won+=n;shots--;flash=.22;hud();beep(n?450+5*n:130)
+ $('note').textContent=(n?'命中 +'+n:'点空了')+' · 本轮命中共 '+won+' 分';$('right').textContent='剩 '+shots+' 次'
+ if(shots){lock=performance.now()+240;zones.forEach(z=>z.mid+=Math.PI)}
+ if(!shots){phase='wait';$('go').disabled=true;lock=performance.now()+450}
+}
+function shop(){
+ $('go').disabled=false
+ let pool=cards.map((_,i)=>i).filter(i=>!(i>=7&&s.wave===10)&&!(i===7&&s.wide>=1.4)&&!(i===8&&s.slow<.7)&&!(i===9&&s.plus>=2)&&!(i===4&&s.hp>12))
+ function pick(fn){let options=pool.filter(fn);let i=options[Math.floor(Math.random()*options.length)];pool=pool.filter(j=>j!==i);return i}
+ deck=s.wave===1?[0,6,10]:[pick(i=>i<4),pick(i=>i>=4&&i<=6),pick(i=>s.wave===10||i>=7)]
+ panel('shop','② 选一张强化','可用 '+s.money+' 分','本局持续生效 · 绿卡强化战斗，紫卡强化点靶。','本波收入 +'+(s.base+won)+' · 余额能留到下一波','存下积分，直接开打')
+ $('cards').replaceChildren()
+ for(let i of deck){
+ let [name,icon,desc,cost,apply]=cards[i],b=document.createElement('button')
+ b.className='card'+(i>=7?' tech':'');b.disabled=s.money<cost;b.innerHTML='<i>'+icon+'</i>'+name+'<small>'+desc+'</small><b>'+cost+' 分</b>'
+ b.onclick=()=>{if(phase!=='shop'||s.money<cost)return;s.money-=cost;apply();s.got[i]=(s.got[i]||0)+1;beep(880);battle(name+' · '+desc)}
+ $('cards').append(b)
+ }
+}
+function battle(n){
+ time=10+s.extra;cool=0;panel('fight','③ 自动弹射','','每剩一块砖扣 1 点生命。',n,'')
+}
+function damage(b,v){
+ if(b.hp<=0)return;b.hp-=v;b.hit=.1
+ if(b.hp<=0)for(let i=0;i<10;i++)fx.push({x:b.x,y:b.y,vx:Math.random()*180-90,vy:Math.random()*180-130,life:.45,color:colors[b.color]})
+}
+function tick(dt){
+ time-=dt;cool-=dt
+ if(cool<=0){
+ cool=.67/s.rate
+ for(let i=0;i<s.num;i++){
+ let b=blocks[(Math.floor(Math.random()*blocks.length)+i)%blocks.length],dir=Math.atan2(b.y-169,b.x-200)
+ balls.push({x:200,y:169,u:Math.cos(dir)*330,v:Math.sin(dir)*330,p:s.pierce,life:2.4})
+ }}
+ for(let q of balls){
+ q.life-=dt;q.x+=q.u*dt;q.y+=q.v*dt
+ if(q.x<6||q.x>394){q.u*=-1;q.x=Math.max(6,Math.min(394,q.x))}
+ if(q.y<6){q.v=Math.abs(q.v);q.y=6}
+ for(let b of blocks){
+ if(b.hp<=0||Math.abs(q.x-b.x)>33||Math.abs(q.y-b.y)>19||q.last===b)continue
+ q.last=b;damage(b,s.dmg)
+ if(s.splash)for(let h of blocks)if(h!==b&&Math.hypot(h.x-b.x,h.y-b.y)<74)damage(h,s.splash)
+ if(q.p>0)q.p--;else if(Math.abs(q.x-b.x)>30)q.u*=-1;else q.v*=-1
+ break
+ }}
+ balls=balls.filter(q=>q.life>0&&q.y<211);blocks=blocks.filter(b=>b.hp>0)
+ $('right').textContent=Math.max(0,time).toFixed(1)+' 秒'
+ if(!blocks.length||time<=0){
+ s.hp=Math.max(0,s.hp-blocks.length);balls=[];let end=!s.hp||s.wave===10
+ beep(!s.hp?120:820)
+ panel(end?'end':'next',!s.hp?'防线失守':end?'守住了全部 10 波！':blocks.length?'本波结束':'全部击碎！','第 '+s.wave+' 波',blocks.length?'剩 '+blocks.length+' 块砖，扣除 '+blocks.length+' 点生命。':'没有损失生命。',end?'本局结束，重新开局会清空积分和卡牌。':'保留 '+s.money+' 分和全部强化',end?'再来一局':'下一波 · 继续点靶')
+ }}
+function action(){if(phase==='aim')tap();else if(phase==='shop')battle('已存下积分');else if(phase==='next'){s.wave++;prepare()}else if(phase==='end')start()}
+$('go').onpointerdown=e=>{if(phase==='aim'&&e.button===0)tap()}
+$('go').onclick=e=>{if(phase!=='aim'||!e.detail)action()}
+$('dial').onpointerdown=e=>{if(e.button===0)tap()}
+document.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)action()}}
+$('reset').onclick=()=>{if(confirm('清空本局积分和强化，重新开始？')){$('go').disabled=false;lock=0;start()}}
+const colors=['#ff9267','#70dfcb','#ffce62','#ad9bf9']
+function dot(c,x,y,r,f){c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
+function text(c,str,x,y,size,color='white'){c.fillStyle=color;c.font='bold '+size+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(str,x,y)}
+function box(c,x,y,w,h,f,r=6){c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function draw(dt){
+ a.clearRect(0,0,400,212)
+ for(let x=10;x<400;x+=20)for(let y=10;y<210;y+=20)dot(a,x,y,1,'#29405a')
+ for(let b of blocks){
+ b.hit=(b.hit||0)-dt;box(a,b.x-28,b.y-13,56,30,'#071625');box(a,b.x-28,b.y-14,56,27,b.hit>0?'white':colors[b.color]);box(a,b.x-24,b.y-12,48,3,'#ffffff66',2);text(a,b.hp,b.x,b.y+1,16,'#192945')
+ }
+ for(let q of balls){dot(a,q.x-q.u*.018,q.y-q.v*.018,4,'#95ffee88');dot(a,q.x,q.y,5,'#fff')}
+ fx=fx.filter(f=>(f.life-=dt)>0);for(let f of fx){f.vy+=dt*220;box(a,f.x+=dt*f.vx,f.y+=dt*f.vy,5,5,f.color,1)}
+ box(a,153,198,94,7,'#59dcc7')
+ a.save();a.translate(200,180+Math.sin(now*4)*1.6)
+ box(a,-22,-3,43,20,'#fff',10);box(a,1,-20,13,30,'#fff');dot(a,8,-19,12,'white');dot(a,13,-21,2.4,'#11223a');box(a,17,-18,13,6,'#ffaa34',3);box(a,-20,0,22,11,'#c4ddee');box(a,-26,-6,8,9,'white');box(a,-13,15,10,3,'orange');box(a,5,15,10,3,'orange');a.restore()
+ if(phase!=='aim'&&phase!=='wait')return
+ d.clearRect(0,0,280,280);d.save();d.translate(140,140)
+ function arc(r,x,y,w,f){d.strokeStyle=f;d.lineWidth=w;d.beginPath();d.arc(0,0,r,x,y);d.stroke()}
+ arc(116,0,tau,26,'#344961')
+ for(let z of zones){arc(116,z.mid-z.width/2,z.mid+z.width/2,26,z.color);text(d,'+'+z.value,82*Math.cos(z.mid),82*Math.sin(z.mid),15,z.color)}
+ for(let i=14;i>0;i--)dot(d,116*Math.cos(angle-i*.035),116*Math.sin(angle-i*.035),10-i*.65,'#ffffff55')
+ dot(d,116*Math.cos(angle),116*Math.sin(angle),13,'#132840');dot(d,116*Math.cos(angle),116*Math.sin(angle),10,'white')
+ text(d,shots,0,-6,flash>0?51:44);text(d,'剩余次数',0,29,12,'#b4cadf');d.restore()
+}
+function frame(t){
+ let dt=Math.min(.06,(t-last)/1000);last=t;now=t/1000;flash-=dt
+ if(phase==='aim')angle+=dt*(2.05+.085*s.wave)*s.slow
+ if(phase==='wait'&&t>=lock)shop()
+ if(phase==='fight')for(let r=dt*fast;r>0&&phase==='fight';r-=1/120)tick(Math.min(r,1/120))
+ draw(dt);requestAnimationFrame(frame)
+}
+start();requestAnimationFrame(frame)
+</script></html>

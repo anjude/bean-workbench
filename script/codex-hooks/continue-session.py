@@ -175,7 +175,7 @@ def task_name_from_title(text: str, cwd: str, fallback: str) -> str:
     value = re.sub(r"[`*_#]", "", re.sub(r"\s+", " ", text)).strip()
     root = Path(cwd) / "task"
     candidates: list[str] = []
-    for parent in (root / "dev-flow", root / "workbench", root / "daily", root / "beannote" / "topics"):
+    for parent in (root / "projects", root / "projects" / "archive" / "dev-flow", root / "projects" / "archive" / "workbench", root / "workbench", root / "daily", root / "beannote" / "topics"):
         try:
             candidates.extend(path.name for path in parent.iterdir() if path.is_dir())
         except OSError:

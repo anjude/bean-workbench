@@ -19,7 +19,7 @@
 - **backup 是线上跑着的代码，默认按「它是对的」处理**（2026-10-02 纠）。说「既有实现有 bug」前必须把原文核到具体行、确认依赖链真断了；推断出的 bug 基本是漏看隐式前提（如 `reactive()` 深代理）。判断错了要在 process 文档与记忆里明确更正。
 
 ## 目录与文档约定
-- **走 dev-flow 的需求，方案文档一律落 `task/dev-flow/{任务编号}_{主题}/README.md`**（不是 `task/` 根；`task/dev-flow/README.md` 只做索引，`task/registry.md` 是完整登记表）。建目录前先核对两个索引并按 `AGENTS.md` 分配编号。不往业务仓 docs/ 新增。活跃文档改名须同步 `AGENTS.md`/SKILL.md/引用并跑 `make check`。
+- **走 dev-flow 的需求，方案文档一律落 `task/projects/{任务编号}_{主题}/README.md`**（不是 `task/` 根；`task/projects/README.md` 只做索引，`task/registry.md` 是完整登记表）。建目录前先核对两个索引并按 `AGENTS.md` 分配编号。不往业务仓 docs/ 新增。活跃文档改名须同步 `AGENTS.md`/SKILL.md/引用并跑 `make check`。
 - `handoff/` 一屏快照（最新一份）；`process/` topic 维度思考过程（做了什么/结论/被推翻判断/待核），纵向只增不改。
 
 ## carbon / 边界
@@ -29,7 +29,7 @@
 - 微信绿 #07C160；令牌 `--so-*`，主题类 `.theme-light`/`.theme-dark`。视觉以 carbon 首页为样板（rail+swiper+底部操作栏+主按钮遥控+反受控弹层+高度链），不自创。
 - **首页高度链**（塌陷两次，改这块必查）：`.so-index` 必须 `display:flex; flex-direction:column`，否则 `.so-index__workspace` 的 `flex:1` 静默失效 → swiper 撑不开 → 面板裁成空白（不报错）。链：so-index(flex column,100vh-nav)→workspace(flex1)→main(flex1)→swiper(flex1)→swiper-item(100%)→面板 scroll-view(px)。**flex:1 的父级必须真是 flex 容器**。
 - **真机坑**：① 令牌只挂 `page` 与主题类，**禁 `:root`**；② `page` 不设主题背景，交给页面根容器；③ 用 `background: var(...)`，不写硬编码兜底；④ 不支持 `<component :is>`；⑤ 弃用 `uni.getSystemInfoSync()`，用 getWindowInfo/getAppBaseInfo/getDeviceInfo。
-- 页面包 `<so-page>` 门禁（profile 除外）；原生全局对象声明在 `src/types/platform.d.ts`（裸 `wx` 在此补，别另建 d.ts）。设计见 `task/archive/dev-flow/QA21_superone-modules/`。
+- 页面包 `<so-page>` 门禁（profile 除外）；原生全局对象声明在 `src/types/platform.d.ts`（裸 `wx` 在此补，别另建 d.ts）。设计见 `task/projects/archive/dev-flow/QA21_superone-modules/`。
 - **契约子仓**：`uni-superone/src/contracts` 是自己的子模块（release），父仓 `git submodule status` 看不到。更新：`cd business-repo/uni-superone/src/contracts && git fetch origin release && git merge --ff-only origin/release`，改完 uni-superone 多一个「M src/contracts」。**查契约前先确认这个指针**。
 - **子日志四条接口边界**（2026-10-02）：① 列表只返「纯根」或「纯某父的子」，total 只数当前层级；② `TopicLogListItem` 无 child_count → 详情页不显示跟进数；③ `UpdateTopicLogReq` 无 parentLogId → 层级创建后固定不能挪；④ `DeleteTopicLog` 不级联 → 删根留孤儿子记录，删除功能没做。后端支持任意层级，UI 只做两层。
 - **登录只在响应返回未登录码时触发**（2026-10-02 定）：`utils/request.ts` 的 `handleLoginExpired` 命中 `LOGIN_EXPIRED_CODE(-100004)` 才 `reloginOnce()` 换 token 重放（并发去重）。**任何地方都不要主动调 `getLoginAdapter().login()`**。

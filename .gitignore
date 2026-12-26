@@ -81,7 +81,7 @@ business-repo/uni-superone-backup/
 !.agents/vendor/product-video/assets/audio/sfx/*.wav
 
 # 宣传样片渲染出的预览帧
-/task/dev-flow/*/promo-sample/preview/
+/task/projects/*/promo-sample/preview/
 
 # Python 临时产物
 __pycache__/

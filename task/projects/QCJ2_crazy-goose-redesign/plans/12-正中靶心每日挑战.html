@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>正中靶心 · 每日挑战</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:890px;padding:4vh 20px;background:radial-gradient(ellipse at 25% 35%,#152e47,transparent 65%),#090f1e;color:#f5faff;min-height:100vh;font:15px system-ui;font-variant-numeric:tabular-nums}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding-bottom:20px;border-bottom:1px solid #ffffff21}h1,h2,p{margin:0}h1{font-size:23px}h1:before{content:'◎';color:#64ffe0;margin-right:9px}small,footer,nav{color:#a0b4cc;font-size:13px}button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{border:1px solid #ffffff26;border-radius:14px;background:#ffffff08;padding:10px 16px}button:hover{border-color:#67efd4}main{display:grid;grid-template-columns:1.45fr 1fr;gap:38px;margin:24px 0}section{text-align:center;user-select:none}nav{padding:0 7px}nav b{color:#ffda6e;font-size:16px}canvas{display:block;width:100%;max-width:min(450px,57vh);margin:auto;cursor:pointer;touch-action:none}#hint{min-height:30px;color:#d4e2f2;font-size:14px}#action{width:100%;font-weight:800;font-size:18px;background:#ffda6e;color:#172031;border:0;padding:15px;box-shadow:0 4px #ba802a;touch-action:none}#action:active{transform:translateY(3px);box-shadow:none}aside{align-self:center;border-radius:23px;background:#142139;border:1px solid #ffffff16;padding:22px}h2{font-size:19px}em{font-style:normal;color:#a6bad2;font-size:12px}#goal{color:#6cf5de;margin:15px 0;font-weight:600}.row{padding:11px 10px;border-radius:11px;margin:3px 0}.row span{flex:1}.row i{font:14px monospace;color:#a3b6cf}.me{background:#234748;color:#77fce3}#share{width:100%;margin:16px 0 10px;color:#86ffe5}#stats{line-height:1.8;display:block;text-align:center}footer{line-height:1.7}a{white-space:nowrap}textarea{width:100%;background:#0b1527;color:white;padding:8px;height:82px} @media(max-width:730px){body{padding:14px 16px}main{display:block;margin:14px auto;max-width:460px}aside{margin-top:22px;padding:16px}header{padding-bottom:12px}h1{font-size:19px}canvas{max-width: min(47vh,400px)}footer{flex-wrap:wrap}#hint{font-size:13px}}
+</style>
+<header><h1>正中靶心</h1><small id="day"></small><button id="sound">音效 开</button></header>
+<main><section><nav><b>每日挑战</b><span id="record"></span></nav><canvas width="900" height="900" aria-label="白点进入金色弧线时点击，或按空格"></canvas><p id="hint"></p><button id="action">开始挑战</button></section>
+<aside><nav><h2 style="color:white">今日好友榜</h2><em>好友为模拟成绩</em></nav><p id="goal"></p><div id="list"></div><button id="share">复制挑战文案</button><textarea hidden readonly></textarea><small id="stats"></small></aside></main>
+<footer><span>按本机日期每天换题 · 同一天每局顺序相同 · 成绩存在本机</span><a href="11-三款单指试玩.html">回看原版 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),can=$('canvas'),c=can.getContext('2d'),tau=2*Math.PI,act=$('#action'),hint=$('#hint')
+c.scale(2,2);c.translate(225,225)
+let key,data,course=[],state='ready',angle,count,flash=0,stamp=0,particles=[],last=performance.now(),audio,sound=true,local=true
+function today(){let d=new Date;return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
+function load(){
+ key=today();let seed=Number(key.replaceAll(''))>>>0, a=-.35
+ function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ course=[];for(let i=0;i<256;i++){a=i?a+1.85+random()*2.1:a+random()*.65;course.push({a,w:Math.max(.45,1.16*.935**i),speed:Math.min(4.1,2+.12*i+random()*.12)})}
+ data={best:0,tries:0,all:0}
+ try{let v=JSON.parse(localStorage.getItem('qcj2-ring-v1'));if(v)data=v.key===key?v:{...data,all:v.all}}catch{local=false}
+ $('#day').textContent=key.split('-').slice(1).join(' / ')+'　同题赛'
+ reset();board()
+}
+function board(){
+ let rows=[['阿岚',22],['小满',14],['木木',9],['小七',5],['你',data.best]].sort((a,b)=>b[1]-a[1])
+ $('#list').innerHTML=rows.map(([name,n])=>'<div class="row '+(name==='你'?'me':'')+'"><i>0'+(rows.findIndex(r=>r[1]===n)+1)+'</i><span>'+name+'</span><b>'+n+' 次</b></div>').join('')
+ let target=rows.filter(r=>r[0]!=='你'&&r[1]>=data.best).pop()
+ $('#goal').textContent=target?'连中 '+(target[1]+1)+' 次就能超过'+target[0]:'已领先 · 连中 '+(data.best+1)+' 次刷新纪录'
+ $('#record').textContent='最佳 '+data.best+'　·　'+(target?'超'+target[0]+'还差 '+(target[1]+1-data.best)+' 次':'今日领先')
+ $('#stats').textContent='今日已玩 '+data.tries+' 局　·　历史最佳 '+data.all+' 次'+(local?'':' · 仅本次有效')
+}
+function reset(){state='ready';angle=-2.3;count=0;particles=[];flash=0;act.textContent='开始挑战';hint.textContent='白点进入金色弧线时，点圆盘或按空格'}
+function tone(f){if(!sound)return;try{audio??=new AudioContext();audio.resume();let o=audio.createOscillator(),v=audio.createGain(),t=audio.currentTime;o.frequency.value=f;o.connect(v);v.connect(audio.destination);v.gain.value=.07;v.gain.exponentialRampToValueAtTime(.001,t+.17);o.start();o.stop(t+.18)}catch{}}
+$('#sound').onclick=()=>{sound=!sound;$('#sound').textContent='音效 '+(sound?'开':'关');tone(620)}
+function play(){
+ if(key!==today()){load();return}
+ let t=performance.now()
+ if(state==='end'&&t-stamp<250)return
+ if(state!=='run'){
+ if(state==='end')reset()
+ state='run';last=t;act.textContent='点击命中';hint.textContent='错过可以等下一圈，点错才结束';tone(350);return
+ }
+ let {a,w}=course[count%256],err=Math.atan2(Math.sin(angle-a),Math.cos(angle-a))
+ if(Math.abs(err)<=w/2){
+ count++;flash=t;let perfect=Math.abs(err)<w*.12
+ tone(430+Math.min(count,16)*38+(perfect?120:0))
+ for(let i=0;i<20;i++)particles.push({x:169*Math.cos(angle),y:169*Math.sin(angle),u:Math.random()*210-105,v:Math.random()*210-105,life:.38})
+ hint.textContent=(perfect?'正中！':'命中！')+(count>data.best?' 已超过今日最佳':' 还差 '+(data.best-count+1)+' 次破纪录')
+ }else{
+ state='end';stamp=t;tone(145);let old=data.best
+ data.tries++;data.best=Math.max(old,count);data.all=Math.max(data.all,count)
+ try{localStorage.setItem('qcj2-ring-v1',JSON.stringify({...data,key}))}catch{local=false}
+ board();hint.textContent=(err<0?'点早了':'点晚了')+' · 离金色边缘差 '+Math.ceil((Math.abs(err)-w/2)*180/Math.PI)+'°'+(count>old?' · 今日新纪录！':'')
+ act.textContent='再来一局'
+ }
+}
+for(let el of [can,act])el.onpointerdown=e=>{if(e.isPrimary&&e.button===0){e.preventDefault();play()}}
+act.onclick=e=>{if(!e.detail)play()}
+document.onkeydown=e=>{if(e.code==='Space'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();if(!e.repeat)play()}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=performance.now();if(today()!==key)load()}})
+$('#share').onclick=async()=>{
+ let text='正中靶心 '+key+'｜'+(data.best?'我连中了 '+data.best+' 次，你能超过我吗？':'今天这圈你能连中几次？')
+ try{await navigator.clipboard.writeText(text);$('#share').textContent='文案已复制';setTimeout(()=>$('#share').textContent='复制挑战文案',1500)}catch{let box=$('textarea');box.hidden=false;box.value=text;box.select()}
+}
+function arc(r,a,b,w,color){c.beginPath();c.arc(0,0,r,a,b);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+function dot(x,y,r,f){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=f;c.fill()}
+function text(s,y,n,color){c.font='bold '+n+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillStyle=color;c.fillText(s,0,y)}
+function frame(t){
+ let dt=Math.max(0,Math.min(.08,(t-last)/1000));last=t
+ let {a,w,speed}=course[count%256]
+ if(state==='run')angle=(angle+dt*speed)%tau
+ c.clearRect(-225,-225,450,450)
+ dot(0,0,157,'#101e34');arc(137,0,tau,1,'#293a56')
+ for(let i=0;i<80;i++)arc(i%5?198:201,i*tau/80,i*tau/80+.008,i%5?5:11,i%5?'#36516d':'#7b94a9')
+ arc(169,0,tau,27,'#293e5b');c.shadowColor='#ffca41';c.shadowBlur=21;arc(169,a-w/2,a+w/2,27,'#ffd362');c.shadowBlur=0
+ arc(169,a-.009,a+.009,27,'#fff9d3')
+ for(let i=24;i>0;i--)dot(169*Math.cos(angle-i*.022),169*Math.sin(angle-i*.022),12-i*.48,'#6effdf66')
+ c.shadowBlur=25;c.shadowColor='#64ffed';dot(169*Math.cos(angle),169*Math.sin(angle),14,state==='end'?'#ff817d':'white');c.shadowBlur=0
+ let pop=flash?Math.max(0,1-(t-flash)/270):0
+ text(state==='end'?'本局连中':'连续命中',-69,18,'#9fb6d1');text(count,0,86+pop*13,pop?'#68ffdc':'white')
+ text(state==='end'?'本局结束':state==='ready'?'顺时针 ↻':'第 '+(count+1)+' 拍',73,19,state==='end'?'#ff9686':'#73f6df')
+ particles=particles.filter(p=>(p.life-=dt)>0)
+ for(let p of particles)dot(p.x+=p.u*dt,p.y+=p.v*dt,p.life*8,'#ffde70')
+ requestAnimationFrame(frame)
+}
+setInterval(()=>{if(today()!==key)load()},1000);load();requestAnimationFrame(frame)
+</script></html>

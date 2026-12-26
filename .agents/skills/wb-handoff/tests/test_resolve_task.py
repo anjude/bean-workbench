@@ -13,7 +13,8 @@ class ResolveTaskReplay(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         for path in ['task/daily/QA11_alpha', 'task/daily/QA12_alphabet',
-                     'task/archive/dev-flow/QA13_old', 'task/workbench']:
+                     'task/projects/archive/dev-flow/QA13_old', 'task/projects/QA15_project',
+                     'task/projects/archive/workbench/QA16_archive', 'task/workbench']:
             folder = self.root / path
             folder.mkdir(parents=True)
             (folder / 'README.md').write_text('# 测试任务')
@@ -36,6 +37,8 @@ class ResolveTaskReplay(unittest.TestCase):
         self.assertEqual(self.resolve('missing')['status'], 'not_found')
         self.assertEqual(self.resolve('')['status'], 'missing')
         self.assertEqual(self.resolve('QA13')['candidates'][0]['title'], 'QA13_old')
+        self.assertEqual(self.resolve('QA15')['candidates'][0]['path'], 'task/projects/QA15_project')
+        self.assertEqual(self.resolve('QA16')['candidates'][0]['path'], 'task/projects/archive/workbench/QA16_archive')
         self.assertEqual(self.resolve('workbench')['candidates'][0]['title'], 'workbench')
 
     def test_paths_and_boundary(self):

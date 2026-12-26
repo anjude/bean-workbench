@@ -126,7 +126,7 @@ hr models download qwen3-tts-12hz-1.7b-customvoice-8bit
 hr models list
 ```
 
-按需把下载命令中的 ASR 模型 ID 替换成 Whisper 模型。TTS 与 ASR/ForcedAligner 共用 `mlx-audio` 运行依赖，但推理完全在本机执行。也可以把 `HR_MODEL_CACHE_DIR` 或 `HR_TTS_MODEL_CACHE_DIR` 指向容量充足的本机磁盘。Qwen ASR 的样本对比记录见任务 `task/archive/dev-flow/QAO3_beannote-source-collector/process/03-本地模型对比.md`；目前优先依据中文样本抽查选择默认模型，不能据此宣称跨语言或所有场景的普遍准确性。
+按需把下载命令中的 ASR 模型 ID 替换成 Whisper 模型。TTS 与 ASR/ForcedAligner 共用 `mlx-audio` 运行依赖，但推理完全在本机执行。也可以把 `HR_MODEL_CACHE_DIR` 或 `HR_TTS_MODEL_CACHE_DIR` 指向容量充足的本机磁盘。Qwen ASR 的样本对比记录见任务 `task/projects/archive/dev-flow/QAO3_beannote-source-collector/process/03-本地模型对比.md`；目前优先依据中文样本抽查选择默认模型，不能据此宣称跨语言或所有场景的普遍准确性。
 
 ## 数据迁移
 

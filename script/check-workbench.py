@@ -29,7 +29,7 @@ REQUIRED_FILES = [
     "kb/common/README.md",
     "task/registry.md",
     "task/daily/README.md",
-    "task/archive/workbench/Q6E3_workbench-init/README.md",
+    "task/projects/archive/workbench/Q6E3_workbench-init/README.md",
     ".agents/skills/tools-editable-diagrams/SKILL.md",
     ".agents/skills/tools-article-illustration/SKILL.md",
     ".agents/skills/wb-router/SKILL.md",

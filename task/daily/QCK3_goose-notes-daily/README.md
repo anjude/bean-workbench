@@ -24,6 +24,6 @@
 
 - `task/daily/QCI1_goose-notes-maintenance/`：原有大鹅便签日常维护记录。
 - `task/daily/QBT1_douliu-notes-maintenance/`：更早期的维护记录。
-- `task/dev-flow/QBQ1_douliu-notes-miniprogram/`：检查清单执行页专项。
-- `task/dev-flow/QCH1_superone-mcp-douliu/`：Superone MCP 扩展专项。
-- `task/dev-flow/QCG1_utools-superone-refactor/`：桌面端重构专项。
+- `task/projects/QBQ1_douliu-notes-miniprogram/`：检查清单执行页专项。
+- `task/projects/QCH1_superone-mcp-douliu/`：Superone MCP 扩展专项。
+- `task/projects/QCG1_utools-superone-refactor/`：桌面端重构专项。

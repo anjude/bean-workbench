@@ -1,8 +1,6 @@
 ---
 name: wb-handoff
 description: 当用户明确要求 handoff、交接、收工、记进度、下次继续、切新会话，或任务需要跨会话续接、中断交接时使用；也用于新建/绑定任务目录、会话任务绑定和提交前过程记录核对。开发阶段的常规 process 记录由 dev-flow 推进，按需参考本 skill 的过程记录模板。
-metadata:
-  command-actions: enter
 ---
 
 # 任务交接与过程记录
@@ -21,27 +19,27 @@ metadata:
 
 ## 一、定位任务目录
 
-工作台命令 `#enter 任务` 由 `wb-router` 路由到本 Skill 的 `enter` 动作。将参数原文交给 `python3 .agents/skills/wb-handoff/scripts/resolve_task.py` 的标准输入，读取定位结果。定位器只查 BN 的 `task/`，并核对解析后的路径。唯一命中时按下方已有任务流程读取 README 和最新交接，调用当前会话标题工具并核对返回标题。多候选时列出路径请用户选择，未找到或越界时说明结果。缺参只提示用法。以上情况保留原绑定。进入后等待用户下一步，不新建或执行任务。
+HR 插件 `$hr:task` 负责启动任务创建或进入流程；实际目录定位、上下文读取、会话绑定和改名规则以本 Skill 下文为准。定位器只查 BN 的 `task/`，并核对解析后的路径。唯一命中时按下方已有任务流程读取 README 和最新交接，调用当前会话标题工具并核对返回标题。多候选时列出路径请用户选择，未找到或越界时说明结果。以上情况保留原绑定。进入后等待用户下一步，不新建或执行任务。
 
-新建独立任务使用 `task/{任务编号}_{主题}/`，新建长期日常任务使用 `task/daily/{任务编号}_{slug}/`；编号算法以工作台根目录 `AGENTS.md` 的「Git 提交规范」为准。先查当天已有任务并分配未使用的 36 进制序号。beannote 选题也使用同一编号算法，按 `task/beannote/README.md` 分配序号，不登记工作台任务。
+新建独立任务使用 `task/projects/{任务编号}_{主题}/`，新建长期日常任务使用 `task/daily/{任务编号}_{slug}/`；编号算法以工作台根目录 `AGENTS.md` 的「Git 提交规范」为准。先查当天已有任务并分配未使用的 36 进制序号。beannote 选题也使用同一编号算法，按 `task/beannote/README.md` 分配序号，不登记工作台任务。
 
 1. 用户明确说「新建任务 / 创建任务目录」时，创建新的任务目录；查 `task/registry.md` 和当日已有任务只用于分配唯一编号、选择目录名和避免路径冲突，不能据此复用已有目录。用户明确提出创建要求即视为已确认，不要重复询问；README 用 `wb-router` 的 `references/task-readme.md`，并登记进 `task/registry.md` 热任务。
-2. 用户说「进入 / 继续已有任务」或指定已有任务目录时，读 `task/registry.md`，从热任务里找目标目录；命中不了再扫 `task/dev-flow/`、`task/archive/dev-flow/`、`task/daily/` 与 `task/beannote/topics/` 下统一格式的 `{任务编号}_*` 目录。工作台固定上下文使用 `task/workbench/`；归档任务按登记路径从 `task/archive/dev-flow/` 或 `task/archive/workbench/` 查找。这些表达才触发查找并复用。
+2. 用户说「进入 / 继续已有任务」或指定已有任务目录时，读 `task/registry.md`，从热任务里找目标目录；命中不了再扫 `task/projects/`、`task/projects/archive/dev-flow/`、`task/projects/archive/workbench/`、`task/daily/` 与 `task/beannote/topics/` 下统一格式的 `{任务编号}_*` 目录。工作台固定上下文使用 `task/workbench/`；归档任务按登记路径从 `task/projects/archive/dev-flow/` 或 `task/projects/archive/workbench/` 查找。这些表达才触发查找并复用。
 3. 用户没有明确说新建或进入时，按当前上下文继续；只有需要新目录且目录归属或范围无法合理判断时才询问。不得把“新建任务”解释成“找一个相似的已有任务”。
 4. 目录里必须有 `handoff/` 和 `process/`：没有就建；已有就直接写。
-5. 新建任务目录并完成登记，或进入 / 继续时确认目标已有目录并确定为本次上下文后，直接调用当前环境提供的会话标题工具，将当前会话标题改为任务目录末级名称（例如目录 `task/dev-flow/QB81_gknow-config-test/` 对应标题 `QB81_gknow-config-test`；日常目录 `task/daily/QAQ1_health-sleep-sell-put/` 对应标题 `QAQ1_health-sleep-sell-put`）。核对工具返回的标题与目标名称一致后，才算绑定完成；不能只在任务文档中记录标题或在回复里声称已改名。工具调用失败时，停止后续任务工作并如实说明改名未完成，不依赖文件系统钩子。
+5. 新建任务目录并完成登记，或进入 / 继续时确认目标已有目录并确定为本次上下文后，直接调用当前环境提供的会话标题工具，将当前会话标题改为任务目录末级名称（例如目录 `task/projects/QB81_gknow-config-test/` 对应标题 `QB81_gknow-config-test`；日常目录 `task/daily/QAQ1_health-sleep-sell-put/` 对应标题 `QAQ1_health-sleep-sell-put`）。核对工具返回的标题与目标名称一致后，才算绑定完成；不能只在任务文档中记录标题或在回复里声称已改名。工具调用失败时，停止后续任务工作并如实说明改名未完成，不依赖文件系统钩子。
 
 ### 用户要求进入或继续已有任务目录时
 
-用户输入“进入 / 继续 {任务目录}”、明确要求将当前会话绑定到已有任务，或提供已有任务目录并同时提出具体工作时，均视为本会话要进入该任务上下文。此规则适用于 `task/dev-flow/`、`task/daily/` 和 `task/beannote/topics/` 下统一格式的任务目录，不因 daily 任务是长期目录而省略绑定或改名。工作台固定上下文是例外：进入 `task/workbench/` 时读取其 `README.md` 和最新 handoff，标题使用 `workbench`；归档专项仍按原任务目录名绑定。
+用户输入“进入 / 继续 {任务目录}”、明确要求将当前会话绑定到已有任务，或提供已有任务目录并同时提出具体工作时，均视为本会话要进入该任务上下文。此规则适用于 `task/projects/`、`task/daily/` 和 `task/beannote/topics/` 下统一格式的任务目录，不因 daily 任务是长期目录而省略绑定或改名。工作台固定上下文是例外：进入 `task/workbench/` 时读取其 `README.md` 和最新 handoff，标题使用 `workbench`；归档专项仍按原任务目录名绑定。
 
 1. 解析并确认目标任务目录；读取该任务的 `README.md` 和最新 handoff（若存在），再结合 `task/registry.md` 建立当前会话的任务上下文。
-2. 将当前会话绑定到该任务，并把会话标题改为目录末级名称；例如开发任务 `task/archive/dev-flow/QA92_gknow-daily/` 对应标题 `QA92_gknow-daily`，日常任务 `task/daily/QAQ1_health-sleep-sell-put/` 对应标题 `QAQ1_health-sleep-sell-put`。直接调用当前环境提供的会话标题工具，并核对返回标题与目标名称一致；未确认成功前不能声称已完成绑定或继续任务内容。不依赖文件系统钩子。
+2. 将当前会话绑定到该任务，并把会话标题改为目录末级名称；例如开发任务 `task/projects/archive/dev-flow/QA92_gknow-daily/` 对应标题 `QA92_gknow-daily`，日常任务 `task/daily/QAQ1_health-sleep-sell-put/` 对应标题 `QAQ1_health-sleep-sell-put`。直接调用当前环境提供的会话标题工具，并核对返回标题与目标名称一致；未确认成功前不能声称已完成绑定或继续任务内容。不依赖文件系统钩子。
 3. 用户只要求“进入”或只要求读取上下文时，完成绑定和改名后简短告知并等待下一步，不主动开展其他工作，也不新建 handoff/process 记录。用户同时给出具体续接工作时，完成上下文读取、绑定和改名后直接执行该工作，不额外要求确认方向。
 4. 普通路由每个会话只自动绑定一次：用户后续只是提到或输入另一个任务目录时，不自动切换绑定或改名。但用户明确要求「新建任务」或「进入 / 切换 / 重新绑定到某任务」属于显式指令，必须将当前会话绑定并改名到新建或指定的目标，即使此前已经自动绑定过其他任务。
 5. 用户明确要求进入或继续的目录不存在或无法确定时，才询问缺失信息；不能把自动换绑限制当作目录有效性问题。
 
-> `process/` 在两个地方出现：工作台任务目录（`task/{任务编号}_{主题}/`）和 beannote 选题目录（`task/beannote/topics/{主题编号}_{主题}/`）。前者记录任务推进，后者记录该主题的讨论与判断过程。beannote 当前目录约定见 `task/beannote/README.md`；旧 bn skill 已归档。
+> `process/` 在两个地方出现：工作台任务目录（`task/projects/{任务编号}_{主题}/`）和 beannote 选题目录（`task/beannote/topics/{主题编号}_{主题}/`）。前者记录任务推进，后者记录该主题的讨论与判断过程。beannote 当前目录约定见 `task/beannote/README.md`；旧 bn skill 已归档。
 
 beannote 新增或继续选题属于内容创作，不登记开发任务；选题进度记在选题 `README.md` 与 `process/`。新建选题或在新会话中继续已有选题时，读取选题上下文、绑定当前会话，并将会话标题改为选题目录名 `{任务编号}_主题`。新主题使用统一任务编号格式。同一会话只自动绑定一次；已绑定后仅在用户明确要求切换主题时换绑并改名。只要求进入选题时，改名后等待下一步；同时给出创作需求时继续执行。beannote 工具开发仍按工作台开发任务处理。
 
@@ -130,7 +128,7 @@ beannote 新增或继续选题属于内容创作，不登记开发任务；选�
 ```markdown
 # {环节名} · 过程记录
 
-- 任务目录：`task/{任务编号}_{主题}/`
+- 任务目录：`task/projects/{任务编号}_{主题}/`
 - 阶段：{阶段号} {阶段名}
 - 时间：YYYY-MM-DD
 

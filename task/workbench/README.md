@@ -50,11 +50,11 @@
 
 ## 工具 skill 命名与图片上传
 
-后续新增独立工具统一使用 `tools-{能力}`，已有族群工具保留原名；通用图片上传见 [tools-image-upload](../../.agents/skills/tools-image-upload/SKILL.md)。变更依据与验证见 [可配置测试专项过程](../dev-flow/QB84_gknow-configurable-assessment/process/02-功能与系统设计.md)。
+后续新增独立工具统一使用 `tools-{能力}`，已有族群工具保留原名；通用图片上传见 [tools-image-upload](../../.agents/skills/tools-image-upload/SKILL.md)。变更依据与验证见 [可配置测试专项过程](../projects/QB84_gknow-configurable-assessment/process/02-功能与系统设计.md)。
 
 ## Superone MCP skill
 
-新增 `tools-superone`，以「so」为唤起词，支持 Skill 管理、近期任务查询、清单创建和执行；已同步工作台 skill 清单、命名检查和任务路由。过程记录见 `process/15-Superone-MCP操作skill.md`。
+`tools-superone` 以「so」为唤起词，能力说明按当前 MCP 工具清单维护，覆盖近期任务、目标、主题记录、物品、清单、组织和 Skill。最近一次校准见 `process/38-SuperoneMCP能力与Skill校准.md`；早期接入记录见 `process/15-Superone-MCP操作skill.md`。
 
 ## 回答依据与不确定性
 
@@ -70,7 +70,7 @@
 
 ## 全量任务编号统一
 
-`task/workbench/`、`task/dev-flow/` 和 `task/beannote/topics/` 下的 42 个旧日期编号目录已迁移为统一新版编号，所有现有新版编号保持不变。目录内 README、任务索引、路由文档、工作台记忆和路径引用已同步；续接脚本只按新版任务目录定位和规范标题。过程记录见 `process/20-任务编号统一迁移.md`。
+`task/workbench/`、`task/projects/` 和 `task/beannote/topics/` 下的 42 个旧日期编号目录已迁移为统一新版编号，所有现有新版编号保持不变。目录内 README、任务索引、路由文档、工作台记忆和路径引用已同步；续接脚本只按新版任务目录定位和规范标题。过程记录见 `process/20-任务编号统一迁移.md`。
 
 ## IMA OpenAPI skill
 
@@ -98,10 +98,14 @@ Codex 默认用通俗中文先说结论和动作，必要时顺手解释专业�
 
 ## 个人待办与每日计划
 
-使用 `tools-personal-todos` 处理 `#todo`、`#done`、`#capture` 和 `#` 帮助。待办保存在本机私有 SQLite，计划读取 BN 热任务与交接，每天上海时间 09:55 生成供阅读的计划。实现与验收见 [个人待办记录](process/29-个人待办与每日计划.md)。
+HR 插件是工作台唯一的快捷命令入口，提供 `$hr:help`、`$hr:command`、`$hr:todo`、`$hr:capture`、`$hr:task`、`$hr:so`。源码见 [`tools/hr-plugin/README.md`](../../tools/hr-plugin/README.md)。Superone 命令使用当前 Codex 已连接的 MCP；每日计划继续由 `tools-personal-todos` 从本机 SQLite 和 BN 热任务生成，每天上海时间 09:55 供阅读。每日计划实现与验收见 [个人待办记录](process/29-个人待办与每日计划.md)。
 
 ## 新写正式评审文档使用 HTML
 
 需求分析、PRD 审查、技术方案、架构/业务分析、测试设计和复盘等正式人读文档，新写时默认使用原生单文件 HTML；README、handoff、process、AGENTS、Skill 和规则文档继续用 Markdown，已有 Markdown 不迁移。由 [`tools-html-document`](../../.agents/skills/tools-html-document/SKILL.md) 统一提供模板与离线检查；本次取舍和验收见 [过程记录](process/30-正式评审文档HTML规则.md)。
 
 新技术方案默认使用居中正文加左侧固定目录的 HTML，理解和评审材料按需紧跟相关正文；窄屏目录在正文前，打印时隐藏目录。已交付文档不迁移。其他新评审文档仍使用通用 HTML 模板。技术方案模板见 Skill 文档，检查命令见 Skill 的离线检查章节。
+
+## 专项任务目录收敛
+
+各类专项统一放入 `task/projects/`，归档放入其 `archive/`；任务定位、引用及验证见 [过程记录](process/36-专项任务目录收敛.md)。

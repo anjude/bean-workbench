@@ -27,9 +27,9 @@ python3 tools/media-workbench/media_workbench/server.py
 
 ## 任务与方案
 
-- 开发任务：[QBL2 工作台管理界面](../../task/dev-flow/QBL2_workbench-admin-ui/README.md)
-- 首版方案：[工作台管理界面首版方案](../../task/dev-flow/QBL2_workbench-admin-ui/plans/工作台管理界面首版方案.md)
-- 开源项目参考：[参考仓库索引](../../task/dev-flow/QBL2_workbench-admin-ui/plans/开源项目参考索引.md)
+- 开发任务：[QBL2 工作台管理界面](../../task/projects/QBL2_workbench-admin-ui/README.md)
+- 首版方案：[工作台管理界面首版方案](../../task/projects/QBL2_workbench-admin-ui/plans/工作台管理界面首版方案.md)
+- 开源项目参考：[参考仓库索引](../../task/projects/QBL2_workbench-admin-ui/plans/开源项目参考索引.md)
 
 
 ## 数据采集与复盘
