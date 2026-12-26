@@ -5,7 +5,11 @@ description: 维护鹅懂个啥（Gknow）的每日一问、测试与副本内�
 
 # 鹅懂个啥内容维护
 
-用户要求新建、编辑、调整、预览或维护鹅懂个啥的每日一问、测试题目、测试结果、副本故事、场景或相关图片时使用。先读 `business-repo/uni-chill-goose/docs/README.md` 和 `docs/content/README.md`，再根据涉及的测试或副本读取对应任务的最新方案、配置和状态：测试见 `task/dev-flow/QB84_gknow-configurable-assessment/`，副本配置化见 `task/dev-flow/QB82_gknow-story-config/`；日常内容维护任务见 `task/daily/QBF1_gknow-content-maintenance/`。实际接口、配置格式、环境与上线状态以代码、契约和最新记录为准，未实现的副本接口不得当作已可调用。
+用户要求新建、编辑、调整、预览或维护鹅懂个啥的每日一问、测试题目、测试结果、副本故事、场景或相关图片时使用。先读 `business-repo/uni-chill-goose/docs/README.md` 和 `docs/content/README.md`，再根据涉及的测试或副本读取对应任务的最新方案、配置和状态：测试见 `task/projects/QB84_gknow-configurable-assessment/`，副本配置化见 `task/projects/QB82_gknow-story-config/`；日常内容维护任务见 `task/daily/QBF1_gknow-content-maintenance/`。实际接口、配置格式、环境与上线状态以代码、契约和最新记录为准，未实现的副本接口不得当作已可调用。
+
+## 内容状态
+
+- 测一测和转一转使用独立状态：0 草稿、1 已发布、2 已下架。下架内容对普通用户和管理员均不在使用页面展示；草稿保留管理员预览。其他后续设计的内容类型也应提供独立下架状态和相同的页面可见性规则，具体数值遵循各自契约。部署前以目标环境实际接口为准，不自动把历史草稿批量当作下架。
 
 ## 内容与本地备份
 
@@ -38,7 +42,7 @@ description: 维护鹅懂个啥（Gknow）的每日一问、测试与副本内�
 
 新增题目时，先根据情境和选项判断大家可能偏向哪一项，按选项顺序手填 `content.extra.initial_distribution`，合计 18～30 票。允许热门选项明显领先，有分歧的题也可以接近均分。运行 `prepare` 后核对票数与选项对应关系。预设分布属于编辑估计。
 
-日常增题、校对、启用和下架由 QBF1 维护。题库规则见 [QCC1 方案](../../../task/dev-flow/QCC1_gknow-redesign/plans/每日一问·产品与实施设计.md)。抽题、计票、试算模板和接口变更走开发流程。题库启用后按日期自动抽取，无需每天手工指定题目。
+日常增题、校对、启用和下架由 QBF1 维护。题库规则见 [QCC1 方案](../../../task/projects/QCC1_gknow-redesign/plans/每日一问·产品与实施设计.md)。抽题、计票、试算模板和接口变更走开发流程。题库启用后按日期自动抽取，无需每天手工指定题目。
 
 1. 在 `business-repo/uni-chill-goose/docs/content/daily-question/` 按批次保存 JSON，沿用[题库格式](../../../business-repo/backend-superone/scripts/gknow_daily_question/README.md)。从后端仓执行 `node scripts/gknow_daily_question/manage.mjs preview <批次文件>`，核对情境、选项、笔记、试算和分享标题。维护已有题目先备份当前配置、版本与状态。
 2. 用下方管理员身份和 `tools-backend-auth` 调用 `/api/so/gknow/daily_question`。先查 POST `list` 和 GET `detail?question_key=...`。确认目标服务支持 extra 后，新增先用 `node scripts/gknow_daily_question/manage.mjs prepare <批次文件>` 固定预设分布，再用 POST `create` 建草稿。编辑已有题目保留回读的 content.extra，核对内容后按授权用 POST `update` 传题键、最新 `content_version` 和 `question_status`（1 草稿或下架，2 已发布）。重复题键或版本冲突先回读，避免覆盖。最后逐题核对内容、状态和版本，记录到 QBF1。
