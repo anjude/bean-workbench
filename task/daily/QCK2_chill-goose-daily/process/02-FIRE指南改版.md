@@ -17,3 +17,16 @@ Chrome 检查两版放大、阅读、下一篇、返回、示例填入和剪贴�
 ## 栏目滑动和参谋标题
 
 沿用大转盘的 swiper 与导航高度处理，知识和找 AI 参谋支持点按及左右滑动，详情导航固定为找 AI 参谋，问题在正文顶部换行。类型检查和微信构建通过，模拟编译产物事件验证滑动、点击、失败重试、重复切换、标题和复制。真机手势待验。
+
+
+## FIRE 小圈子二维码
+
+- 在 `business-repo/uni-chill-goose/src/pages/fire/index.vue` 沿用现有 swiper 和页签结构增加小圈子；支持 `pages/fire/index?tab=circle` 直达、左右滑动及图片长按菜单，样式见 `src/styles/06-pages/_fire.scss`。
+- 原图和使用版本均为 `../utools_1797789252948.png`，未裁剪；通过 live 图片上传接口获得 `https://mmbiz.qpic.cn/sz_mmbiz_png/ukEzL1MVZzKCVlZC3pDibUklFqnXFo6eKYQqvM6PVzezYVv6oTFIndDpZb0JeQPf2sxicFsOib7GEB7IFonMaq7SKtJwjAYEM1ibmzq3vibJibA7A/0?from=appmsg`。原上传工具凭证返回无图片数据，改用 `tools-backend-auth` 短时鉴权上传成功；HTTP 读取内容与原图 SHA-256 一致。
+- 交互预览：`../plans/FIRE小圈子·交互预览.html`。`npm run type-check` 和 `npm run build:mp-weixin` 通过；微信开发者工具与真机长按识别、直达和图片域名访问待验收，未部署。
+
+- 根据用户反馈，二维码下方提示调整为「长按识别二维码，加我时请备注 FIRE」，同步更新交互预览。
+
+## 2026-12-22 右上角分享
+
+对照 src/pages/tools/easy/index.vue 的两个分享钩子和品牌头像。指南按 tab 分享，文章与参谋按 key 分享，不带用户输入。新增页面默认由 scripts/default-page-share.mjs 在构建时补齐，保留已有自定义分享，排除工具网页。类型检查、微信构建和隔离新增页面构建通过，真机收发待验。

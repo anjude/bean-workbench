@@ -10,14 +10,14 @@ description: 通过工作台接入的后端上传本地图片并取得 HTTPS URL
 ## 使用
 
 1. 确认图片的用途、目标环境和目标账号。图片生成使用 `imagegen`，裁剪和压缩按目标项目的尺寸、比例、透明度及清晰度要求处理；保留原图，使用处理后的副本上传。本 skill 不自动生成、裁剪或压缩图片。
-2. 凭证从 `.agents/local-config/image-upload/admin.jwt` 读取，或通过 `--token-file` 指向权限受限的文件。目录权限 700、凭证文件权限 600；不在日志、文档、命令参数或 Git 中记录 token。微信图片是多小程序和公众号公共的，不需要考虑appid一致。
+2. 默认使用 `.agents/local-config/backend-superone/live-admin-openid` 中的身份，由 `tools-backend-auth` 依据目标环境签发短时 JWT。也可用 `--openid-file` 指定身份文件，或用 `--token-file` 指定仍有效、带有效期的身份 JWT 文件，由鉴权工具验签后签发短时 JWT。身份文件和凭证文件应权限 600、目录权限 700；不在日志、文档、命令参数或 Git 中记录身份内容和 token。微信图片是多小程序和公众号公共的，不需要考虑appid一致。
 3. 用户已经授权上传或上传属于当前授权任务的必要步骤时，明确选择 `test` 或 `live` 后执行：
 
 ```bash
 python3 .agents/skills/tools-image-upload/scripts/upload.py /absolute/path/image.png --env test
 ```
 
-输出 JSON 包含 `environment` 和 `url`；接口按 multipart `file` 上传，脚本检查 HTTP、业务返回码及 HTTPS URL。支持 PNG、JPEG、GIF、WebP，工具本地上限 10 MiB，实际服务器和微信端支持范围以验证结果为准。脚本使用随机安全文件名、不自动重试、不跟随重定向。遇到超时等结果不明时，先核对已有回执或服务状态再决定是否重传。
+输出 JSON 包含 `environment` 和 `url`；接口按 multipart `file` 上传，脚本检查 HTTP、业务返回码及 HTTPS URL。支持 PNG、JPEG、GIF、WebP，鉴权工具的文件上限为 4 MiB，实际服务器和微信端支持范围以验证结果为准。脚本使用安全文件名、不自动重试、不跟随重定向。遇到超时等结果不明时，先核对已有回执或服务状态再决定是否重传。
 
 4. 将 URL 用于配置或内容前，按实际用途验证读取、目标客户端及域名许可；需要 Canvas、分享卡、公众号正文或长期引用时分别验证。HTTP 能下载不代表这些场景或长期访问均已通过。失败时保留本地素材，说明失败步骤，不编造 URL。
 

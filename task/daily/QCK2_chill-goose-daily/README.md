@@ -10,7 +10,13 @@
 - 小型连续改动在本任务推进，按需走 `dev-flow`；有独立目标和验收标准的事项另建专项并双向链接。
 - 内容与素材维护仍归 QBF1；本任务聚焦功能反馈、体验与缺陷。
 
+- 新增页面默认开启右上角转发给朋友、分享到朋友圈，参数页保留公开定位信息，按业务仓 AGENTS.md 核验分享落点。
+
 ## 当前状态
+
+- 测一测与转一转新增独立下架状态的本地后端与契约已实现，未部署、未修改历史内容；详见[下架状态记录](process/03-内容下架状态.md)。
+
+- FIRE 指南新增「FIRE 小圈子」二维码页签，支持长按识别；直达路径为 `pages/fire/index?tab=circle`。图片已上传 live，构建和类型检查通过，微信端交互待验收。见[交互预览](plans/FIRE小圈子·交互预览.html)和[改版记录](process/02-FIRE指南改版.md)。
 
 - [FIRE 指南 Easy 手账预览](plans/FIRE指南·Easy手账.html) 沿用第二版，展示同一页面的知识与「找 AI 参谋」双栏卡片，Banner 沿用首页 Easy 文案。已确认并完成本地开发，系统提示词下方可选填补充，未设置 Easy 时沿用默认金额。见[改版记录](process/02-FIRE指南改版.md)。
 
@@ -42,4 +48,9 @@
 
 - `task/daily/QB81_gknow/`：既有躺平大鹅功能日常上下文，保留历史记录。
 - `task/daily/QBF1_gknow-content-maintenance/`：每日一问、测试、副本、转盘与素材维护。
-- `task/dev-flow/QCC1_gknow-redesign/`：产品定位、功能取舍与 UI 重构专项。
+- [QCM2 好好说话 · 首页社交话术](../../projects/QCM2_fire-family-talk/README.md)
+- `task/projects/QCC1_gknow-redesign/`：产品定位、功能取舍与 UI 重构专项。
+
+## 2026-12-24 用户确认
+
+用户于 2026-12-24 确认 Easy 模式、FIRE 指南和每日一问的微信端体验验收已完成。
