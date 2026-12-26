@@ -10,7 +10,7 @@ import time
 HERE = Path(__file__).resolve().parent
 TASKS = {
     "prototype": "按要求生成单文件交互原型，内联 CSS 和 JS，使用原生按钮，支持键盘操作。",
-    "poster": "按要求生成单文件中文海报，内联 CSS，禁止脚本，保留全部指定文案。",
+    "poster": "按要求生成单文件中文海报，内联 CSS，禁止脚本、SVG、外链和外部字体，保留全部指定文案。用不超过 1500 字符的简洁 HTML，必须有 html、style、body 和结束标签。",
     "illustration": "",
 }
 
