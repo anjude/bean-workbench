@@ -5,6 +5,8 @@ description: 将已选定的 beannote 公众号稿件排成微信 HTML 和预览
 
 # beannote 排版
 
+HTML 海报排版与配图可分别按 [本地辅助开关](../../../tools/local-assist/README.md) 试跑。关闭、失败、对照模式或复核未通过时沿用原排版与配图流程。
+
 执行代码随本 skill 落盘，不依赖用户级安装或外部排版网站。下列命令在工作台根目录执行；从其他目录调用时按本 skill 的实际位置解析 scripts/。
 
 ## 公众号排版

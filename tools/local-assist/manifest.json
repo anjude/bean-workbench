@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "timeout": 120,
+  "stages": {
+    "prototype": "off",
+    "poster": "off",
+    "illustration": "off"
+  }
+}
