@@ -8,8 +8,8 @@
 
 - 主要业务仓：`business-repo/uni-gnotes`（大鹅便签微信小程序）。
 - 长期承接大鹅便签的功能反馈、体验优化、缺陷修复与维护。
-- 独立目标、验收标准或单独交付的工作，另建 `task/dev-flow/` 专项任务，并在此处建立双向索引。
-- 既有专项：`task/dev-flow/QBQ1_douliu-notes-miniprogram/`（检查清单执行页改造与验收）。
+- 独立目标、验收标准或单独交付的工作，另建 `task/projects/` 专项任务，并在此处建立双向索引。
+- 既有专项：`task/projects/QBQ1_douliu-notes-miniprogram/`（检查清单执行页改造与验收）。
 
 ## 边界
 
@@ -23,9 +23,9 @@
 
 ## 专项任务
 
-- `task/dev-flow/QCH1_superone-mcp-douliu/`：扩展 MCP 对大鹅便签内容和操作的覆盖。
+- `task/projects/QCH1_superone-mcp-douliu/`：扩展 MCP 对大鹅便签内容和操作的覆盖。
 
-- `task/dev-flow/QBQ1_douliu-notes-miniprogram/`：检查清单执行页逐项跳过功能与验收。
+- `task/projects/QBQ1_douliu-notes-miniprogram/`：检查清单执行页逐项跳过功能与验收。
 
 ## 沉淀候选
 
