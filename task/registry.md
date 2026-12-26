@@ -24,7 +24,7 @@
 | 任务                   | 目录                                                   | 资源范围                                                                                                | 状态  |
 | -------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --- |
 | QCM2 躺平大鹅 · 好好说话 | `task/projects/QCM2_fire-family-talk/` | 首页社交话术、后端配置、春节专题（T7） | A 版已开发，本地联调通过，待部署和真机验证 |
-| QCJ2 微信小游戏新方向 | `task/projects/QCJ2_crazy-goose-redesign/` | 学习轻量小游戏爆款逻辑，关联 QCG2 | 暂停原型，已整理 33 款市场样本，下一步比较真实游戏画面 |
+| QCJ2 微信小游戏新方向 | `task/projects/QCJ2_crazy-goose-redesign/` | 学习轻量小游戏爆款逻辑，关联 QCG2 | 一碰成瓜五关试玩，观察消除与合成的吸引力 |
 | QCJ1 AI 金融 GitHub 项目研究 | `task/projects/QCJ1_ai-finance-github-research/` | GitHub 上 AI 与金融相关项目的研究和记录 | daily_stock_analysis 已生成 SOXX 试跑报告，待评估新闻及持仓接入 |
 | QCI2 AI 金融调研 | `task/projects/QCI2_ai-finance-research/` | AI 与金融相关资料、调研记录和研究成果 | 已建档，待明确调研方向 |
 | QCH2 鹅懂个啥改为躺平大鹅、豆流便签改为大鹅便签及两款 Logo | `task/projects/QCH2_douliu-to-goose-notes/` | `uni-chill-goose`、`uni-gnotes`、`utools-gnotes` 和后端来源显示 | 两款名称及 Logo 已确认，本地客户端与后端来源显示已更新并检查；平台头像、部署及真机验证待完成 |
