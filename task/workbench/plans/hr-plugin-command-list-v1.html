@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="workbench-document" content="1">
+<title>HR 插件命令清单 v1</title>
+<style>
+:root{color-scheme:light;--paper:#f8f7f2;--ink:#202321;--muted:#666b68;--line:#d5d8d2;--blue:#274ba8;--wash:#edf1f9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.8}
+main{width:min(920px,calc(100% - 64px));margin:auto;padding:48px 0 100px}
+header{padding:0 0 27px;border-bottom:2px solid var(--ink)}
+.meta{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.1em}
+.meta span{color:var(--blue)}
+.meta time{margin-left:auto}
+h1,h2,h3,p,figure{margin:0}
+h1{margin:16px 0 12px;font-family:"Songti SC","STSong",serif;font-size:clamp(36px,5vw,58px);line-height:1.2;letter-spacing:.01em;font-weight:700}
+h1 em{color:var(--blue);font-style:normal}
+.lead{max-width:760px;font-size:18px;line-height:1.65;color:#424945}
+.done{margin-top:14px;color:var(--muted);font-size:13px}
+.done::before{content:'●';color:var(--blue);font-size:9px;margin-right:8px}
+section{padding:42px 0;border-bottom:1px solid var(--line)}
+section h2{font-family:"Songti SC","STSong",serif;font-size:27px;line-height:1.35;letter-spacing:.02em;margin-bottom:20px}
+section h3{font-size:17px;line-height:1.45;margin:25px 0 8px}
+section p{margin:10px 0;overflow-wrap:anywhere}
+#focus{padding:28px 0 24px}
+#focus h2{font-family:inherit;font-size:13px;letter-spacing:.12em;color:var(--blue);margin-bottom:12px}
+.choices{list-style:none;counter-reset:choice;margin:0;padding:0}
+.choices li{counter-increment:choice;display:flex;align-items:flex-start;gap:20px;padding:15px 0;border-top:1px solid var(--line)}
+.choices li::before{content:counter(choice,decimal-leading-zero);color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.04em;line-height:1.7}
+.choices li>div{flex:1;min-width:0}
+.choices h3{margin:0 0 3px;font-size:17px}
+.choices p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.thumb{width:110px;max-height:70px;object-fit:cover;border:1px solid var(--line)}
+nav{display:flex;gap:10px 22px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line)}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+nav a{font-size:13px;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;line-height:1.65;table-layout:auto}
+th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere;word-break:break-word}
+th{border-top:1px solid var(--ink);color:var(--muted);font-size:12px;font-weight:650}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650;color:var(--ink)}
+details>div{padding:8px 0 4px;color:#444b47}
+figure{margin:24px 0}
+figure img{display:block;max-width:100%;height:auto}
+figcaption{margin-top:8px;color:var(--muted);font-size:12px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+@media(max-width:600px){main{width:calc(100% - 36px);padding:28px 0 60px}
+h1{font-size:36px}
+.lead{font-size:16px}
+section{padding:30px 0}
+section h2{font-size:23px}
+.choices li{gap:12px}
+.thumb{width:72px;max-height:58px}
+table{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+th,td{min-width:110px}
+nav{gap:8px 16px}
+}
+@media print{body{background:white;color:#111;font-size:11pt}
+main{width:100%;padding:0}
+nav{display:none}
+a{color:inherit}
+section{break-inside:auto}
+h2,h3,summary{break-after:avoid}
+tr,figure,.choices li{break-inside:avoid}
+details::details-content{content-visibility:visible}
+figure img{max-height:78vh;object-fit:contain}
+}
+
+.choices p{font-size:16px;margin:6px 0;color:#484d50}
+.choices strong,td strong{color:var(--blue)}
+.choices h3{font-size:20px}
+.thumb{height:auto;max-height:none;object-fit:contain;width:112px}
+.choices li{padding:19px 0}
+summary:hover{color:var(--blue)}
+details h3{color:var(--ink)}
+figure{overflow:auto}
+figure img{background:white}
+nav a:last-child{margin-left:auto}
+section:target>h2{color:var(--blue)}
+.meta{flex-wrap:wrap;gap:8px}
+h1{font-family:inherit;letter-spacing:-.035em}
+h2{font-family:inherit!important}
+section>p{max-width:46em}
+td:first-child{font-weight:600}
+summary{padding:3px 0}
+pre{overflow:auto}
+
+@media(max-width:600px){.choices li{flex-wrap:wrap}
+.choices li>div{flex-basis:80%}
+.thumb{margin-left:30px;width:90px}
+.choices h3{font-size:18px}
+.choices p{font-size:15px}
+h1{font-size:clamp(24px,7.4vw,36px)}
+nav a:last-child{margin-left:0}
+figure img{width:100%}
+.meta{letter-spacing:0}
+#changes td,#changes th{min-width:0;padding:9px 5px}
+#changes td:first-child{width:23%}
+}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+}
+</style></head>
+<body><main id="top">
+<header><div class="meta"><span>HR 插件 · 命令清单 v1</span><time>2026-12-26</time></div>
+<h1>用 <em>$hr:</em> 接替工作台命令</h1>
+<p class="lead">HR 插件提供六个工作台命令入口。用户直接调用 `$hr:命令`；任务上下文由 `$hr:task` 按需读写，Superone 操作使用当前会话已连接的 MCP。</p>
+<p class="done">六个命令已安装到本机 Codex；Superone MCP 沿用当前本机连接。</p></header>
+<nav aria-label="方案目录"><a href="#commands">命令映射</a><a href="#behavior">职责边界</a><a href="#migration">迁移结果</a></nav>
+<section id="commands"><h2>第一版命令映射</h2>
+<table>
+<tr><th>命令</th><th>用途</th><th>数据与操作</th></tr>
+<tr><td><code>$hr:help</code></td><td>展示 HR 插件的命令菜单和简短用法。</td><td>只读插件命令说明。</td></tr>
+<tr><td><code>$hr:command</code></td><td>按用户描述新增插件命令，生成对应 Skill 文件并校验。</td><td>写入工作台中的 HR 插件源码；不改 Superone 数据。</td></tr>
+<tr><td><code>$hr:todo</code></td><td>查询、新增、更新、完成或取消待办。</td><td>使用 Superone MCP 的近期任务。</td></tr>
+<tr><td><code>$hr:capture</code></td><td>收集当前会话里用户明确要求跟进、尚未完成的行动。</td><td>将确认有依据的行动写成 Superone 近期任务；按行动内容查重。</td></tr>
+<tr><td><code>$hr:task</code></td><td>先确定用户要创建任务还是进入已有任务。进入时读任务 README 和最新 handoff，绑定会话并改标题；创建时建立新工作台任务目录。</td><td>按工作台编号、模板和登记规则执行。</td></tr>
+<tr><td><code>$hr:so</code></td><td>通用 Superone MCP 入口，按请求选择具体操作。</td><td>近期任务、目标、主题记录、物品、清单、组织和 Skill；常用待办交给 `$hr:todo` 和 `$hr:capture`。</td></tr>
+</table>
+</section>
+<section id="behavior"><h2>命令职责边界</h2>
+<p><code>$hr:task</code> 管理工作台里的任务目录。<code>$hr:todo</code> 和 <code>$hr:capture</code> 管理 Superone 里的待办。<code>$hr:so</code> 处理其他 Superone MCP 能力，也能直接处理近期任务。</p>
+<p><code>$hr:command</code> 扩展 HR 插件本身。命令内容保存在工作台的 HR 插件源码中，运行时不读取工作台命令索引。</p>
+<p>插件源码位于 <code>tools/hr-plugin/</code>，包含可安装清单和六个 Skill 文件。</p>
+</section>
+<section id="migration"><h2>迁移结果</h2>
+<p>迁移已完成：六个命令 Skill 已安装到本机 Codex，工作台旧命令路由文件已移除。Superone MCP 沿用本机已连接的 `superone` 服务。</p>
+</section>
+<nav><a href="#top">回到开头 ↑</a></nav></main><script>
+(() => {
+  const marker = 'BN_HTML_PROBE_V1';
+  const probeToken = new URLSearchParams(location.search).get('__bn_probe');
+  function digest() {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('[data-bn-refresh], .toc').forEach(el => el.remove());
+    clone.querySelectorAll('[aria-current]').forEach(el => el.removeAttribute('aria-current'));
+    const html = clone.outerHTML;
+    let hash = 2166136261;
+    for (let i=0;i<html.length;i++) hash=Math.imul(hash^html.charCodeAt(i),16777619);
+    return `${(hash>>>0).toString(16)}:${html.length}:${marker}`;
+  }
+  if (probeToken) {
+    addEventListener('message', e => {
+      const d=e.data;
+      if(e.source!==parent||e.origin!=='null'||!d||d.type!=='BN_HASH_REQUEST'||d.token!==probeToken)return;
+      parent.postMessage({type:'BN_HASH_RESULT',token:probeToken,digest:digest(),end:marker},'*');
+    });
+    return;
+  }
+  if(location.protocol!=='file:'||window.top!==window||document.visibilityState==='prerender')return;
+  const stateKey='__bnHtmlRefresh';
+  function getState(){try{return history.state?.[stateKey]||{enabled:true,scroll:null}}catch{return{enabled:true,scroll:null}}}
+  function setState(patch){try{const old=history.state;const base=old&&typeof old==='object'?old:{__bnPreviousState:old};history.replaceState({...base,[stateKey]:{...getState(),...patch}},'')}catch{}}
+  const button=document.createElement('button');button.type='button';button.dataset.bnRefresh='';button.hidden=true;button.setAttribute('aria-pressed','true');button.textContent='自动刷新：开';
+  Object.assign(button.style,{position:'fixed',left:'12px',bottom:'10px',zIndex:'2147483647',border:0,padding:'4px',background:'transparent',font:'12px sans-serif',color:'#888',cursor:'pointer'});
+  document.body.append(button);
+  button.addEventListener('click',()=>{const enabled=!getState().enabled;setState({enabled});button.textContent=`自动刷新：${enabled?'开':'关'}`;button.setAttribute('aria-pressed',String(enabled))});
+  const iframe=document.createElement('iframe');iframe.hidden=true;iframe.setAttribute('sandbox','allow-scripts');
+  const token=`${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;iframe.src=location.pathname+`?__bn_probe=${token}`;document.body.append(iframe);
+  let baseline=null,busy=false,printing=false,reloading=false,initialized=false;
+  function request(){if(!initialized||!getState().enabled||busy||printing||reloading||document.visibilityState!=='visible'||!iframe.contentWindow)return;busy=true;iframe.contentWindow.postMessage({type:'BN_HASH_REQUEST',token},'*')}
+  iframe.addEventListener('load',request);
+  addEventListener('message',e=>{const d=e.data;if(e.source!==iframe.contentWindow||e.origin!=='null'||!d||d.type!=='BN_HASH_RESULT'||d.token!==token||d.end!==marker||typeof d.digest!=='string')return;busy=false;if(baseline===null){baseline=d.digest;initialized=true;const st=getState();button.textContent=`自动刷新：${st.enabled?'开':'关'}`;button.setAttribute('aria-pressed',String(st.enabled));button.hidden=false;if(st.scroll!==null){setState({scroll:null});scrollTo(0,Number(st.scroll)||0)}return}if(d.digest!==baseline&&!reloading){reloading=true;setState({scroll:scrollY});location.reload()}});
+  const timer=setInterval(request,1000);
+  addEventListener('beforeprint',()=>{printing=true;button.hidden=true;clearInterval(timer)});
+  addEventListener('afterprint',()=>{printing=false;button.hidden=false});
+})();
+</script></body><!-- BN_HTML_DOCUMENT_END -->

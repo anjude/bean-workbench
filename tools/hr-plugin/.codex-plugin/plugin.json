@@ -1,0 +1,6 @@
+{
+  "name": "hr",
+  "version": "1.0.0",
+  "description": "通过简短命令处理工作台任务、Superone 事项和任务清单。",
+  "skills": "./skills/"
+}

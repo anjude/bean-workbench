@@ -47,9 +47,9 @@ class TodoReplay(unittest.TestCase):
             ('用户', '请把确认样稿记下来，我明天跟进。'),
             ('助手', '例如也可以整理封面。'),
             ('用户', '封面已经完成。另一个由同事负责。'),
-            ('用户', '#capture'),
+            ('用户', 'capture'),
         ]
-        self.assertEqual(conversation[-1][1], '#capture')
+        self.assertEqual(conversation[-1][1], 'capture')
         candidate = {'text': '确认样稿', 'explicit': True, 'state': 'pending',
                      'owner': 'self', 'kind': 'action'}
         first = self.run_cli('capture', data=[candidate])

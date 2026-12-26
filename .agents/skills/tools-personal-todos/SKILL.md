@@ -1,25 +1,15 @@
 ---
 name: tools-personal-todos
-description: "管理 BN 本机个人待办和每日计划。由工作台命令层、用户明确请求或 BN 每日计划定时任务触发。"
-metadata:
-  command-actions: todo, capture, done
+description: "管理 BN 每日计划及兼容本机个人待办数据。由用户明确请求或 BN 每日计划定时任务触发。"
 ---
 
 # 个人待办与每日计划
 
 通过本目录的 `scripts/todos.py` 操作本机 SQLite。数据默认放在 `.agents/local-config/personal-todos/todos.sqlite3`。从工作台根目录执行命令，读取输出中的编号、内容、日期和关联。
 
-## 执行
+## 本机个人待办数据
 
-工作台命令层传入 `todo`、`capture` 或 `done` 动作和参数。菜单由 `.agents/commands/index.yaml` 提供。
-
-- `#todo 内容` 或明确要求记录待办，执行 `python3 .agents/skills/tools-personal-todos/scripts/todos.py add '内容'`。用户给出日期时加 `--due YYYY-MM-DD`。按 BN 的登记填写 `--category` 和 `--ref`，关联已有任务编号或路径。
-- `#todo` 或查看待办，执行同一脚本的 `list`，展示未完成项及编号。
-- `#done T3` 或明确要求完成对应待办，执行 `done T3`。保留记录并移出未完成列表。编号不清楚时先列出让用户选。
-- `#capture [范围]` 或明确要求把刚才事项记下来时，从指定范围或当前会话最近内容提取用户明确要求跟进、尚未完成的个人行动。排除举例、未采纳建议、已完成或取消事项及仅由他人负责的事项。讨论命令名称不触发记录。
-- `#capture` 先运行 `list`，按行动含义查重，再把候选数组以 JSON 经标准输入传给 `capture`。每项包含 `text`、`explicit`、`state`、`owner`、`kind`，可附 `due`、`category`、`ref`。仅传有依据的事项，脚本还会按文字去重。回复新增编号及已有编号，空收集时说明没有新增。
-
-这些命令在消息发送后识别。
+本 Skill 保留本机 SQLite 读写脚本供历史数据整理和每日计划自动化使用。新的快捷待办入口 `$hr:todo` 与 `$hr:capture` 使用 Superone MCP，不再路由到本机 SQLite。
 
 ## 每日计划
 

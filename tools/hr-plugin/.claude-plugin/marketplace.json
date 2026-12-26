@@ -1,0 +1,13 @@
+{
+  "name": "bean-workbench",
+  "owner": {"name": "Bean Workbench"},
+  "description": "Bean Workbench local plugins",
+  "plugins": [
+    {
+      "name": "hr",
+      "source": "./",
+      "description": "工作台任务与 Superone 命令入口",
+      "version": "1.0.0"
+    }
+  ]
+}
