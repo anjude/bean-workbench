@@ -9,7 +9,7 @@
 - `uni-carbon-space`：carbon 品牌 uni-app 前端业务仓，位置为 `business-repo/uni-carbon-space`。
 - `uni-chill-goose`：鹅懂个啥趣味测试与小游戏小程序，位置为 `business-repo/uni-chill-goose`。
   - [产品功能地图与组织建议](uni-chill-goose-产品功能地图.md)：当前模块、功能组织判断、维护方向与候选扩展。
-- `crazy-goose`：疯狂大鹅独立小游戏客户端，使用 Cocos Creator，首发微信小游戏，位置为 `business-repo/crazy-goose`，服务端用 `backend-superone`；任务入口为 `task/projects/QB12_gknow-minigame/`。
+- `crazy-goose`：拯救大鹅原生微信小游戏，唯一工程在 `business-repo/crazy-goose/`，任务入口为 `task/projects/QCJ2_crazy-goose-redesign/`。
 - `frontend-contracts`：前后端协议仓，位置为 `business-repo/frontend-contracts`。
 - `frontend-superone`：Nuxt / Web 前端业务仓，位置为 `business-repo/frontend-superone`。
 - `frontend-investment-platform`：投资相关 Web 前端业务仓，位置为 `business-repo/frontend-investment-platform`。

@@ -24,7 +24,7 @@
 | 任务                   | 目录                                                   | 资源范围                                                                                                | 状态  |
 | -------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --- |
 | QCM2 躺平大鹅 · 好好说话 | `task/projects/QCM2_fire-family-talk/` | 首页社交话术、后端配置、春节专题（T7） | A 版已开发，本地联调通过，待部署和真机验证 |
-| QCJ2 微信小游戏新方向 | `task/projects/QCJ2_crazy-goose-redesign/` | 学习轻量小游戏爆款逻辑，关联 QCG2 | 一碰成瓜五关试玩，观察消除与合成的吸引力 |
+| QCJ2 拯救大鹅 | `task/projects/QCJ2_crazy-goose-redesign/` | 原生微信小游戏 | 微信开发者工具直接导入 `business-repo/crazy-goose/` |
 | QCJ1 AI 金融 GitHub 项目研究 | `task/projects/QCJ1_ai-finance-github-research/` | GitHub 上 AI 与金融相关项目的研究和记录 | daily_stock_analysis 已生成 SOXX 试跑报告，待评估新闻及持仓接入 |
 | QCI2 AI 金融调研 | `task/projects/QCI2_ai-finance-research/` | AI 与金融相关资料、调研记录和研究成果 | 已建档，待明确调研方向 |
 | QCH2 鹅懂个啥改为躺平大鹅、豆流便签改为大鹅便签及两款 Logo | `task/projects/QCH2_douliu-to-goose-notes/` | `uni-chill-goose`、`uni-gnotes`、`utools-gnotes` 和后端来源显示 | 两款名称及 Logo 已确认，本地客户端与后端来源显示已更新并检查；平台头像、部署及真机验证待完成 |
@@ -41,7 +41,7 @@
 | 鹅懂个啥可配置测试 | `task/projects/QB84_gknow-configurable-assessment/` | 后端测试配置与发布、小程序通用模板、投资方式首测及公众号入口 | 开发迭代中，Go 与微信小程序编译通过；test 库表已创建，待真实接口联调 |
 | 鹅懂个啥副本配置化 | `task/projects/QB82_gknow-story-config/` | 后端副本管理状态与不透明 JSON 存取；前端定义内容结构、解析与播放；现有故事迁移 | 首版实现、test 建表及 8 篇草稿导入完成；待部署和微信端预览 |
 | 鹅懂个啥大转盘配置化 | `task/projects/QB91_gknow-wheel-config/` | `business-repo/uni-chill-goose` 大转盘与 `business-repo/backend-superone` 后端配置托管；wheel 与 option 两表；option 单条/批量写入；`where-to-go` 使用筛选优先模式并可扩展全国/全球地点 | 后端/小程序实现、test 建表及 3 盘 202 项配置导入完成；后端 QB91 代码已在 release；契约与小程序提交已推送；live 表结构已创建并从 test 同步 3 个转盘、202 条选项；微信平台代码版本 0.1.1 已上传，待公众平台提交审核并发布 |
-| 疯狂大鹅微信小游戏项目（原方向） | `task/projects/QB12_gknow-minigame/` | `business-repo/crazy-goose`（Cocos Creator 微信小游戏客户端），后端用 `backend-superone` | 方向重选中；人生模拟与 1in8b 复刻的历史实现保留，当前讨论转入 QBE1 |
+| 疯狂大鹅微信小游戏项目（原方向） | `task/projects/QB12_gknow-minigame/` | 历史记录 | 当前开发转入 QCJ2 |
 | 鹅游戏方向重选 | `task/projects/QBE1_gknow-game-direction/` | 「疯狂大鹅」以大鹅冲刺逻辑重做 Cocos 版本；当前先做本地教练模式，双人对抗暂缓 | 进行中：教练模式已重做并生成微信构建包，待目标端玩法验收 |
 | 鹅懂个啥公司副本 | `task/projects/QB11_gknow-company-copy/` | `business-repo/uni-chill-goose`（复用现有副本组件讲述真实公司特殊事件；候选清单已整理，首发选题待确认） | 进行中（任务已建立） |
 | 鹅懂个啥「大鹅快划」双人小游戏 | `task/projects/QBG1_gknow-goose-dash/` | `business-repo/uni-chill-goose`（五赛道队伍对抗，机器人练习与好友对战，现新增独立 Three.js 分包试玩入口） | 保持 v10 房间可续用；非房主只有准备操作，房主只有开始操作（对手准备后可开始）；缺失准备名单按未准备初始化；待类型检查、小程序构建和双客户端微信验收 |
@@ -101,7 +101,7 @@
 | 鹅懂个啥每日一问题库、测试、副本内容或素材维护 | 进入 `task/daily/QBF1_gknow-content-maintenance/` 并使用 `tools-content-maintenance`；内容与素材备份在 `business-repo/uni-chill-goose/docs/content/`，功能改造仍走 `dev-flow` |
 | `躺平大鹅`、`鹅懂个啥`、`uni-chill-goose`、`uni-gknow`、`gknow` | `business-repo/uni-chill-goose`；凡讨论鹅懂个啥先读 `business-repo/uni-chill-goose/docs/产品定位.md`，遵循长期原则；整体重构进入 `task/projects/QCC1_gknow-redesign/README.md`；新建功能日常入口见 `task/daily/QCK2_chill-goose-daily/README.md`，既有功能日常记录见 `task/daily/QB81_gknow/README.md`，内容维护见 `task/daily/QBF1_gknow-content-maintenance/README.md`；管理员内容工具见 `task/projects/archive/dev-flow/QAA1_gknow-content-studio/`，产品视频见 `task/projects/archive/dev-flow/QAF1_gknow-product-video/` |
 | `小红书内容研究`、`小红书帖子预发布`、`MediaCrawler`、`XHS-Downloader` | 使用 `xhs-tools-content-research`；鹅懂个啥图文生成与样本学习上下文见 `task/projects/archive/dev-flow/QAA1_gknow-content-studio/` |
-| `疯狂大鹅`、`crazy-goose` | 任务入口 `task/projects/QB12_gknow-minigame/README.md`；Cocos Creator 客户端在 `business-repo/crazy-goose`，后端用 `business-repo/backend-superone` |
+| `拯救大鹅`、`疯狂大鹅`、`crazy-goose` | 任务入口 `task/projects/QCJ2_crazy-goose-redesign/README.md`，唯一原生工程 `business-repo/crazy-goose/` |
 | 大鹅便签、豆流便签、gnotes | 新建日常入口见 `task/daily/QCK3_goose-notes-daily/README.md`；既有维护记录见 `task/daily/QCI1_goose-notes-maintenance/README.md`；微信小程序到 `business-repo/uni-gnotes`，桌面端到 `business-repo/utools-gnotes` |
 | `superone` | 先到 `business-repo/`，再按需求判断 `backend-superone`、`uni-gnotes`、`uni-carbon-space`、`frontend-superone`、`miniprogram-superone`、`frontend-contracts` 或 uTools 端 |
 | Superone MCP 安装、扫码登录或私有 Skill 同步 | 使用 `superone-mcp-install`；服务端功能开发仍进入 `task/projects/QB71_backend-superone-mcp/` |
